@@ -616,6 +616,15 @@ html[data-glass] .onb-card {
         <button type="button" class="btn btn-primary btn-block" id="auth-google">Teruskan dengan Google</button>
         <div class="auth-separator">atau gunakan e-mel</div>
         <input type="email" id="auth-email" autocomplete="email" placeholder="Alamat e-mel" />
+        <input type="password" id="auth-password" autocomplete="current-password" placeholder="Password" />
+
+<button type="button" class="btn btn-primary btn-block" id="auth-password-submit">
+  Log Masuk dengan Password
+</button>
+
+<button type="button" class="btn btn-block" id="auth-password-set">
+  Tetapkan Password Admin
+</button>
         <button type="button" class="btn btn-block" id="auth-email-submit">Hantar pautan log masuk</button>
         <div class="auth-error" id="auth-message" role="status" aria-live="polite"></div>
       </div>
@@ -951,7 +960,26 @@ html[data-glass] .onb-card {
             </div>
           </div>
 
+          <div id="admin-password-box" hidden>
+            <div class="section-title">Keselamatan Admin</div>
+            <div class="card">
+              <div class="setting-row">
+                <input
+                  type="password"
+                  id="admin-new-password"
+                  placeholder="Password baharu (minimum 8 aksara)"
+                  autocomplete="new-password"
+                />
+                <button type="button" class="btn btn-primary" id="admin-set-password">
+                  Simpan Password
+                </button>
+              </div>
+              <div id="admin-password-message"></div>
+            </div>
+          </div>
+
           <div class="section-title" data-i18n="sec_data"></div>
+          
           <div class="card">
             <div class="setting-row">
               <span class="lead"><svg class="ic"><use href="#i-download" /></svg><span data-i18n="export_csv"></span></span>
@@ -3771,6 +3799,9 @@ function showAuthGate(message = '') {
 async function startAppForSession(session) {
   if (!session?.user) return;
   currentAuthUser = session.user;
+
+  const isAdmin = (currentAuthUser.email || '').toLowerCase() === 'eaydellira@gmail.com';
+$('admin-password-box').hidden = !isAdmin;
   $('account-email').textContent = currentAuthUser.email || 'Akaun Google';
   $('auth-gate').style.display = 'none';
   $('app-shell').style.display = 'flex';
@@ -3811,6 +3842,59 @@ $('auth-email-submit').addEventListener('click', async () => {
   });
   $('auth-email-submit').disabled = false;
   $('auth-message').textContent = error ? error.message : 'Pautan log masuk telah dihantar. Semak peti masuk e-mel anda.';
+});
+
+$('auth-password-submit').addEventListener('click', async () => {
+  const email = $('auth-email').value.trim();
+  const password = $('auth-password').value;
+
+  if (!email || !password) {
+    $('auth-message').textContent = 'Sila masukkan email dan password.';
+    return;
+  }
+
+  $('auth-password-submit').disabled = true;
+  $('auth-message').textContent = 'Sedang log masuk...';
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  $('auth-password-submit').disabled = false;
+
+  if (error) {
+    $('auth-message').textContent = error.message;
+  }
+});
+
+$('admin-set-password').addEventListener('click', async () => {
+  const password = $('admin-new-password').value;
+  const message = $('admin-password-message');
+
+  if ((currentAuthUser?.email || '').toLowerCase() !== 'eaydellira@gmail.com') {
+    message.textContent = 'Akses tidak dibenarkan.';
+    return;
+  }
+
+  if (password.length < 8) {
+    message.textContent = 'Password mesti sekurang-kurangnya 8 aksara.';
+    return;
+  }
+
+  $('admin-set-password').disabled = true;
+  message.textContent = 'Sedang menyimpan password...';
+
+  const { error } = await supabaseClient.auth.updateUser({ password });
+
+  $('admin-set-password').disabled = false;
+
+  if (error) {
+    message.textContent = error.message;
+  } else {
+    $('admin-new-password').value = '';
+    message.textContent = 'Password Admin berjaya disimpan!';
+  }
 });
 
 $('auth-logout').addEventListener('click', async () => {
