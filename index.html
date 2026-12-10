@@ -3796,31 +3796,105 @@ function showAuthGate(message = '') {
   $('auth-message').textContent = message;
 }
 
-async function startAppForSession(session) {
-  if (!session?.user) return;
+
+async function startAppForSession(session, recordLogin = false) {
+  if (!session?.user || appStarted) return;
+
+  appStarted = true;
   currentAuthUser = session.user;
 
-  const isAdmin = (currentAuthUser.email || '').toLowerCase() === 'eaydellira@gmail.com';
-$('admin-password-box').hidden = !isAdmin;
-  $('account-email').textContent = currentAuthUser.email || 'Akaun Google';
+  // Semak status akaun di Supabase
+  const { data: active, error: activeError } =
+    await supabaseClient.rpc('my_account_is_active');
+
+  if (activeError || active !== true) {
+    appStarted = false;
+    currentAuthUser = null;
+    await supabaseClient.auth.signOut();
+    showAuthGate(
+      activeError
+        ? 'Tidak dapat mengesahkan status akaun. Sila cuba lagi.'
+        : 'Akaun anda telah disekat atau belum diaktifkan.'
+    );
+    return;
+  }
+
+  // Rekod log masuk hanya apabila sesi baharu diwujudkan
+  if (recordLogin) {
+    const { error: loginError } =
+      await supabaseClient.rpc('record_my_login');
+
+    if (loginError) {
+      console.error('Gagal merekod log masuk:', loginError);
+    }
+  }
+
+  const isAdmin =
+    (currentAuthUser.email || '').toLowerCase() ===
+    'eaydellira@gmail.com';
+
+  $('admin-password-box').hidden = !isAdmin;
+  $('account-email').textContent =
+    currentAuthUser.email || 'Akaun Google';
+
   $('auth-gate').style.display = 'none';
   $('app-shell').style.display = 'flex';
-  if (appStarted) return;
-  appStarted = true;
+
   let dbFailed = false;
+
   try {
     await DB.open();
     receipts = await loadReceiptsFromDB();
   } catch (e) {
     console.error('IndexedDB gagal:', e);
     dbFailed = true;
-    receipts = generateDemoReceipts(); // mod sandaran: memori sahaja
+    receipts = generateDemoReceipts();
   }
+
   receiptsInScope = receipts;
   init();
-  $('user-info').textContent = (currentAuthUser.email || '') + ' · ' + t('user_info');
+
+  $('user-info').textContent =
+    (currentAuthUser.email || '') + ' · ' + t('user_info');
+
   if (dbFailed) toast(t('db_unavailable'), { ms: 7000 });
 }
+
+
+let accountCheckRunning = false;
+
+async function checkAccountStatus() {
+  if (!currentAuthUser || accountCheckRunning) return;
+
+  accountCheckRunning = true;
+
+  try {
+    const { data: active, error } =
+      await supabaseClient.rpc('my_account_is_active');
+
+    if (error || active !== true) {
+      currentAuthUser = null;
+      appStarted = false;
+
+      await supabaseClient.auth.signOut();
+
+      showAuthGate(
+        active === false
+          ? 'Akaun anda telah disekat oleh Admin.'
+          : 'Tidak dapat mengesahkan status akaun. Sila log masuk semula.'
+      );
+    }
+  } catch (error) {
+    console.error('Semakan status akaun gagal:', error);
+  } finally {
+    accountCheckRunning = false;
+  }
+}
+
+setInterval(checkAccountStatus, 30000);
+window.checkAccountStatus = checkAccountStatus;
+console.log('VERSI TERKINI DIMUATKAN');
+
 
 $('auth-google').addEventListener('click', async () => {
   $('auth-message').textContent = 'Membuka log masuk Google...';
@@ -3907,9 +3981,10 @@ $('auth-logout').addEventListener('click', async () => {
 supabaseClient.auth.onAuthStateChange((event, session) => {
   if (session?.user) {
     // Elak kerja IndexedDB di dalam callback auth Supabase.
-    setTimeout(() => startAppForSession(session), 0);
+    setTimeout(() => startAppForSession(session, event === 'SIGNED_IN'), 0);
   } else if (event === 'SIGNED_OUT') {
     currentAuthUser = null;
+    appStarted = false;
     showAuthGate('Anda telah log keluar.');
   }
 });
