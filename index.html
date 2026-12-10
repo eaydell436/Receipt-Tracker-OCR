@@ -596,6 +596,9 @@ html[data-glass] .onb-card {
 .auth-card p { color: var(--text-muted); font-size: 13px; line-height: 1.5; margin-bottom: 18px; }
 .auth-card input { margin-bottom: 10px; }
 .auth-card .btn { margin-top: 8px; }
+.auth-google-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid #dadce0; background: #ffffff; color: #1f1f1f; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.auth-google-btn:active { background: #f1f3f4; }
+.auth-google-btn:disabled { opacity: .6; }
 .auth-error { min-height: 18px; margin-top: 12px; color: var(--danger); font-size: 13px; line-height: 1.45; }
 .auth-separator { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; color: var(--text-muted); font-size: 12px; }
 .auth-separator::before, .auth-separator::after { content: ''; flex: 1; height: 1px; background: var(--border-color); }
@@ -605,6 +608,7 @@ html[data-glass] .onb-card {
     </style>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   </head>
   <body>
@@ -613,19 +617,7 @@ html[data-glass] .onb-card {
       <div class="auth-card">
         <h1>Receipt Tracker</h1>
         <p>Log masuk untuk meneruskan ke aplikasi. Data resit kekal disimpan dalam pelayar ini.</p>
-        <button type="button" class="btn btn-primary btn-block" id="auth-google">Teruskan dengan Google</button>
-        <div class="auth-separator">atau gunakan e-mel</div>
-        <input type="email" id="auth-email" autocomplete="email" placeholder="Alamat e-mel" />
-        <input type="password" id="auth-password" autocomplete="current-password" placeholder="Password" />
-
-<button type="button" class="btn btn-primary btn-block" id="auth-password-submit">
-  Log Masuk dengan Password
-</button>
-
-<button type="button" class="btn btn-block" id="auth-password-set">
-  Tetapkan Password Admin
-</button>
-        <button type="button" class="btn btn-block" id="auth-email-submit">Hantar pautan log masuk</button>
+        <button type="button" class="auth-google-btn" id="auth-google"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Teruskan dengan Google</span></button>
         <div class="auth-error" id="auth-message" role="status" aria-live="polite"></div>
       </div>
     </section>
@@ -857,6 +849,9 @@ html[data-glass] .onb-card {
             <h2 data-i18n="scan_title"></h2>
             <p data-i18n="scan_sub"></p>
           </section>
+          <button class="btn btn-primary btn-block" id="ocr-scan-btn" style="margin-top: 14px; padding: 14px 16px" onclick="$('file-ocr').click()">
+            <svg class="ic"><use href="#i-scan" /></svg><span data-i18n="ocr_scan_receipt"></span>
+          </button>
           <div class="upload-actions">
             <button class="action-btn" onclick="openSheet()">
               <svg class="ic ic-lg"><use href="#i-pencil" /></svg><span data-i18n="manual"></span>
@@ -871,6 +866,7 @@ html[data-glass] .onb-card {
           <input type="file" id="file-camera" accept="image/*" capture="environment" hidden />
           <input type="file" id="file-gallery" accept="image/*,.heic,.heif,image/heic,image/heif" hidden />
           <input type="file" id="file-pdf" accept="application/pdf" hidden />
+          <input type="file" id="file-ocr" accept="image/*,.heic,.heif" hidden />
         </main>
 
         <!-- ===== SETTINGS ===== -->
@@ -991,10 +987,6 @@ html[data-glass] .onb-card {
               <input type="file" id="import-file" accept=".csv,text/csv" hidden />
             </div>
             <div class="setting-row">
-              <span class="lead"><svg class="ic"><use href="#i-repeat" /></svg><span data-i18n="reset_demo"></span></span>
-              <button class="btn" onclick="resetDemoData()" data-i18n="reset_btn"></button>
-            </div>
-            <div class="setting-row">
               <span class="lead"><svg class="ic"><use href="#i-trash" /></svg><span data-i18n="delete_all"></span></span>
               <button class="btn btn-danger" onclick="deleteAllData()" data-i18n="delete"></button>
             </div>
@@ -1052,6 +1044,7 @@ html[data-glass] .onb-card {
           <div class="image-box">
             <div id="image-preview"></div>
             <div class="img-actions">
+              <button type="button" class="btn btn-primary" id="ocr-btn" onclick="ocrFromSheet()"><svg class="ic ic-sm"><use href="#i-scan" /></svg><span id="ocr-btn-label" data-i18n="ocr_btn"></span></button>
               <button type="button" class="btn" onclick="$('file-camera').click()"><svg class="ic ic-sm"><use href="#i-camera" /></svg><span data-i18n="camera"></span></button>
               <button type="button" class="btn" onclick="$('file-gallery').click()"><svg class="ic ic-sm"><use href="#i-image" /></svg><span data-i18n="gallery"></span></button>
               <button type="button" class="btn" onclick="$('file-pdf').click()"><svg class="ic ic-sm"><use href="#i-file" /></svg>PDF</button>
@@ -1201,6 +1194,10 @@ const I18N = {
     by_category: 'Perbelanjaan mengikut kategori', by_payment: 'Perbelanjaan mengikut cara pembayaran', no_expense: 'Tiada perbelanjaan untuk tempoh ini.',
     add_receipt: 'Tambah resit', scan_info_sub: 'Ambil gambar resit, pilih dari galeri, lampirkan PDF, atau isi maklumat transaksi secara manual.',
     scan_title: 'Ambil gambar resit', scan_sub: 'Pilih gambar untuk dilampirkan dalam borang transaksi',
+    ocr_btn: 'Imbas OCR', ocr_scan_receipt: 'Imbas resit (OCR)', ocr_loading: 'Memuat enjin OCR...', ocr_scanning: 'Mengimbas',
+    ocr_pdf: 'OCR hanya untuk gambar, bukan PDF.', ocr_lib: 'Pustaka OCR belum dimuat. Sambung ke internet dan muat semula.',
+    ocr_fail: 'Imbasan OCR gagal. Cuba gambar yang lebih jelas.', ocr_none: 'Tiada maklumat dapat dikenal pasti. Cuba gambar yang lebih jelas.',
+    ocr_done: 'Imbasan siap. Sila semak maklumat sebelum simpan.',
     manual: 'Manual', gallery: 'Galeri', title_settings: 'Tetapan', settings_sub: 'Tetapan aplikasi (Mod Frontend)', sec_general: 'Umum',
     theme: 'Tema', theme_light: 'Cerah', theme_dark: 'Gelap', theme_auto: 'Auto (ikut peranti)', theme_night: 'Jadual (malam 7 mlm - 7 pagi)', palette_day: 'Warna tema siang', palette_night: 'Warna tema malam', bg_image: 'Gambar latar', bg_choose: 'Pilih dari galeri', bg_remove: 'Buang', bg_dim: 'Kekuatan lapisan', bg_err: 'Gambar tidak dapat digunakan.',
     language: 'Bahasa', currency: 'Mata wang', sec_category: 'Kategori', new_cat_ph: 'Nama kategori baharu', add: 'Tambah',
@@ -1274,6 +1271,10 @@ const I18N = {
     by_category: 'Expenses by category', by_payment: 'Expenses by payment method', no_expense: 'No expenses for this period.',
     add_receipt: 'Add receipt', scan_info_sub: 'Take a photo, pick from gallery, attach PDF, or enter transaction details manually.',
     scan_title: 'Take receipt photo', scan_sub: 'Select an image to attach to the transaction form',
+    ocr_btn: 'Scan OCR', ocr_scan_receipt: 'Scan receipt (OCR)', ocr_loading: 'Loading OCR engine...', ocr_scanning: 'Scanning',
+    ocr_pdf: 'OCR works on images only, not PDF.', ocr_lib: 'OCR library not loaded. Connect to the internet and reload.',
+    ocr_fail: 'OCR scan failed. Try a clearer image.', ocr_none: 'Could not detect any details. Try a clearer image.',
+    ocr_done: 'Scan complete. Please review the details before saving.',
     manual: 'Manual', gallery: 'Gallery', title_settings: 'Settings', settings_sub: 'App settings (Frontend Mode)', sec_general: 'General',
     theme: 'Theme', theme_light: 'Light', theme_dark: 'Dark', theme_auto: 'Auto (follow device)', theme_night: 'Schedule (dark 7 pm - 7 am)', palette_day: 'Day theme colour', palette_night: 'Night theme colour', bg_image: 'Background image', bg_choose: 'Choose from gallery', bg_remove: 'Remove', bg_dim: 'Overlay strength', bg_err: 'Could not use this image.',
     language: 'Language', currency: 'Currency', sec_category: 'Categories', new_cat_ph: 'New category name', add: 'Add',
@@ -1394,137 +1395,9 @@ function twoMonthsAgoDateStr(day) {
   return ymd(d);
 }
 
-// ---------- Data Contoh (dibenihkan sekali pada larian pertama) ----------
+// ---------- Data Contoh: DIKOSONGKAN (aplikasi bermula tanpa resit contoh) ----------
 function generateDemoReceipts() {
-  const n = new Date();
-  const y = n.getFullYear();
-  const m = n.getMonth();
-  const d1 = ymd(new Date(y, m, 1));
-  const d2 = ymd(new Date(y, m, Math.min(3, n.getDate())));
-  const d3 = ymd(new Date(y, m, Math.min(5, n.getDate())));
-  const d4 = todayStr();
-  const d5 = daysAgoStr(2);
-  const d6 = daysAgoStr(4);
-
-  return [
-    {
-      id: 'demo-1',
-      merchant_name: 'Gaji Bulanan (Syarikat Teknologi)',
-      receipt_date: d1,
-      total_amount: 5400.00,
-      category: 'Gaji',
-      payment_method: 'transfer',
-      type: 'income',
-      notes: 'Gaji bersih bulan semasa',
-      image_url: null,
-      file_type: null,
-      created_at: new Date().toISOString(),
-    },
-    {
-      id: 'demo-2',
-      merchant_name: 'Restoran Nasi Kandar Pelita',
-      receipt_date: d4,
-      total_amount: 24.50,
-      category: 'Makanan & Minuman',
-      payment_method: 'ewallet',
-      type: 'expense',
-      notes: 'Nasi Kandar Ayam Goreng - RM 14.50\nTeh Tarik Kurang Manis - RM 3.50\nRoti Canai Telur - RM 6.50',
-      image_url: null,
-      file_type: null,
-      created_at: new Date().toISOString(),
-    },
-    {
-      id: 'demo-3',
-      merchant_name: 'Petronas Stesen Servis',
-      receipt_date: d5,
-      total_amount: 65.00,
-      category: 'Pengangkutan',
-      payment_method: 'debit',
-      type: 'expense',
-      notes: 'RON95 Setel Refuel',
-      image_url: null,
-      file_type: null,
-      created_at: new Date().toISOString(),
-    },
-    {
-      id: 'demo-4',
-      merchant_name: 'Jaya Grocer',
-      receipt_date: d6,
-      total_amount: 148.90,
-      category: 'Rumah Tangga',
-      payment_method: 'credit',
-      type: 'expense',
-      notes: 'Barangan dapur mingguan, buah-buahan & susu segar',
-      image_url: null,
-      file_type: null,
-      created_at: new Date().toISOString(),
-    },
-    {
-      id: 'demo-5',
-      merchant_name: 'Tenaga Nasional Berhad (TNB)',
-      receipt_date: d2,
-      total_amount: 132.40,
-      category: 'Utiliti & Internet',
-      payment_method: 'transfer',
-      type: 'expense',
-      notes: 'Bil elektrik bulanan',
-      image_url: null,
-      file_type: null,
-      created_at: new Date().toISOString(),
-    },
-    {
-      id: 'demo-6',
-      merchant_name: 'Klinik Mediviron',
-      receipt_date: d3,
-      total_amount: 85.00,
-      category: 'Perubatan & Kesihatan',
-      payment_method: 'cash',
-      type: 'expense',
-      notes: 'Rawatan demam & vitamin',
-      image_url: null,
-      file_type: null,
-      created_at: new Date().toISOString(),
-    },
-    {
-      id: 'demo-7',
-      merchant_name: 'Bonus Projek Sambilan',
-      receipt_date: prevMonthDateStr(18),
-      total_amount: 850.00,
-      category: 'Pendapatan Lain',
-      payment_method: 'transfer',
-      type: 'income',
-      notes: 'Bayaran reka bentuk UI/UX',
-      image_url: null,
-      file_type: null,
-      created_at: new Date().toISOString(),
-    },
-    {
-      id: 'demo-8',
-      merchant_name: 'AEON Mall',
-      receipt_date: prevMonthDateStr(12),
-      total_amount: 210.00,
-      category: 'Gaya Hidup',
-      payment_method: 'credit',
-      type: 'expense',
-      notes: 'Pakaian kerja & kelengkapan',
-      image_url: null,
-      file_type: null,
-      created_at: new Date().toISOString(),
-    },
-    {
-      id: 'demo-9',
-      merchant_name: 'Kopi Kenangan',
-      receipt_date: twoMonthsAgoDateStr(15),
-      total_amount: 18.90,
-      category: 'Makanan & Minuman',
-      payment_method: 'ewallet',
-      type: 'expense',
-      notes: '2x Kenangan Latte',
-      image_url: null,
-      file_type: null,
-      created_at: new Date().toISOString(),
-    },
-  ];
+  return [];
 }
 
 // ==========================================
@@ -1632,6 +1505,13 @@ function persist(op) {
 // Bina semula `receipts` daripada IndexedDB (lampiran -> blob: URL untuk sesi ini).
 async function loadReceiptsFromDB() {
   let { records, files, seeded } = await DB.loadAll();
+
+  // Buang data contoh lama (id 'demo-*') yang mungkin sudah tersimpan dalam pelayar
+  const demoIds = records.filter((r) => String(r.id).startsWith('demo-')).map((r) => r.id);
+  if (demoIds.length) {
+    DB.deleteReceipts(demoIds).catch(() => {});
+    records = records.filter((r) => !demoIds.includes(r.id));
+  }
 
   // Kali pertama sahaja: benihkan data contoh (sama seperti sebelum ini). Selepas itu data pengguna dikekalkan.
   if (!records.length && !seeded) {
@@ -2609,13 +2489,152 @@ async function heicToJpeg(file) {
   return new File([blob], (file.name || 'resit').replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
 }
 
-async function handleFile(file) {
+async function handleFile(file, withOcr = false) {
   if (!file) return;
   if (file.size > 10 * 1024 * 1024) { toast(t('file_too_big')); return; }
   try { file = await heicToJpeg(file); }
   catch (e) { return toast('Gagal menukar HEIC kepada JPEG.'); }
   if (!$('sheet').classList.contains('open')) openSheet(null, file); else setPendingFile(file);
-  toast(t('file_attached'));
+  if (!withOcr) toast(t('file_attached'));
+  else if (isPdfFile(file)) toast(t('ocr_pdf'));
+  else runOcr(file);
+}
+
+// ---------- OCR (Tesseract.js) ----------
+let ocrBusy = false, ocrWorker = null, ocrProgress = null;
+
+async function getOcrWorker() {
+  if (ocrWorker) return ocrWorker;
+  const opts = { logger: (m) => { if (ocrProgress) ocrProgress(m); } };
+  try { ocrWorker = await Tesseract.createWorker(['eng', 'msa'], 1, opts); }
+  catch (e) { console.warn('Bahasa Melayu OCR gagal, guna English sahaja:', e); ocrWorker = await Tesseract.createWorker('eng', 1, opts); }
+  return ocrWorker;
+}
+
+// Gambar -> kanvas skala kelabu + regangan kontras (tingkatkan ketepatan OCR)
+async function ocrPrepare(blob) {
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    let w = img.naturalWidth, h = img.naturalHeight;
+    const longest = Math.max(w, h);
+    const sc = longest > 2200 ? 2200 / longest : longest < 1200 ? Math.min(2, 1200 / longest) : 1;
+    w = Math.round(w * sc); h = Math.round(h * sc);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, w, h);
+    const im = ctx.getImageData(0, 0, w, h), d = im.data, hist = new Array(256).fill(0);
+    for (let i = 0; i < d.length; i += 4) { const g = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]); d[i] = g; hist[g]++; }
+    const total = w * h; let acc = 0, lo = 0, hi = 255;
+    for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= total * 0.02) { lo = v; break; } }
+    acc = 0;
+    for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc >= total * 0.02) { hi = v; break; } }
+    const span = Math.max(1, hi - lo);
+    for (let i = 0; i < d.length; i += 4) {
+      const g = Math.max(0, Math.min(255, ((d[i] - lo) * 255) / span));
+      d[i] = d[i + 1] = d[i + 2] = g;
+    }
+    ctx.putImageData(im, 0, 0);
+    return c;
+  } finally { URL.revokeObjectURL(url); }
+}
+
+// Teks resit -> { merchant, amount, date }
+function parseReceiptText(text) {
+  const lines = String(text || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  const out = { merchant: '', amount: null, date: '' };
+
+  // Nama kedai: baris awal yang kebanyakannya huruf
+  for (const ln of lines.slice(0, 8)) {
+    const letters = (ln.match(/[A-Za-z]/g) || []).length;
+    if (letters >= 3 && letters / ln.length > 0.55 && !/(receipt|invoice|resit|tax|cukai|gst|sst|tel\b|phone|www\.|http|reg\.?\s*no|tarikh|date)/i.test(ln)) {
+      out.merchant = ln.replace(/[^A-Za-z0-9&.'()\- ]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+      if (out.merchant.length >= 3) break;
+      out.merchant = '';
+    }
+  }
+
+  // Jumlah
+  const amtRe = /(\d{1,3}(?:,\d{3})+|\d+)\.(\d{2})(?!\d)/g;
+  const lineAmts = (ln) => [...ln.matchAll(amtRe)].map((m) => parseFloat(m[1].replace(/,/g, '') + '.' + m[2])).filter((v) => v > 0 && v < 1e7);
+  const keyRe = /(grand\s*total|total\s*(amount|due|payable|incl)?|jumlah|amount\s*due|net\s*total|nett?\b|payable|jumlah\s*bayaran)/i;
+  const skipRe = /(sub\s*-?\s*total|subtotal|tax|cukai|sst|gst|service|change|baki|rounding|pembulatan|discount|diskaun|qty|kuantiti)/i;
+  const keyed = [];
+  lines.forEach((ln) => { if (keyRe.test(ln) && !skipRe.test(ln.replace(/(grand\s*total|total\s*incl[a-z.]*)/i, ''))) keyed.push(...lineAmts(ln)); });
+  if (keyed.length) out.amount = Math.max(...keyed);
+  else {
+    const others = [];
+    lines.forEach((ln) => { if (!/(cash|tunai|change|baki|tender|tel|phone|reg|no\.)/i.test(ln)) others.push(...lineAmts(ln)); });
+    if (others.length) out.amount = Math.max(...others);
+  }
+
+  // Tarikh
+  const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, mei: 5, jun: 6, jul: 7, aug: 8, ogo: 8, sep: 9, oct: 10, okt: 10, nov: 11, dec: 12, dis: 12 };
+  const maxY = new Date().getFullYear() + 1;
+  const mk = (y, m, d) => {
+    y = +y; m = +m; d = +d;
+    if (y < 100) y += 2000;
+    if (y < 2000 || y > maxY || m < 1 || m > 12 || d < 1 || d > 31) return '';
+    return `${y}-${pad2(m)}-${pad2(d)}`;
+  };
+  const flat = lines.join('\n');
+  let m;
+  if ((m = flat.match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/))) out.date = mk(m[1], m[2], m[3]);
+  if (!out.date && (m = flat.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4}|\d{2})(?!\d)/))) out.date = mk(m[3], m[2], m[1]);
+  if (!out.date && (m = flat.match(/(\d{1,2})[\s\-]*(jan|feb|mar|apr|may|mei|jun|jul|aug|ogo|sep|oct|okt|nov|dec|dis)[a-z]*[\s\-,.]*(\d{4}|\d{2})(?!\d)/i))) out.date = mk(m[3], MON[m[2].toLowerCase()], m[1]);
+  return out;
+}
+
+async function ocrSourceBlob() {
+  if (pendingFile) return isPdfFile(pendingFile) ? 'pdf' : pendingFile;
+  const r = editingId ? receipts.find((x) => x.id === editingId) : null;
+  if (r?.image_url && !removeImageFlag) {
+    if (r.file_type === 'pdf' || /\.pdf($|\?)/i.test(r.image_url)) return 'pdf';
+    try { return await (await fetch(r.image_url)).blob(); } catch { return null; }
+  }
+  return null;
+}
+
+// Butang dalam borang: imbas lampiran sedia ada, atau pilih gambar baharu jika tiada
+async function ocrFromSheet() {
+  if (ocrBusy) return;
+  const src = await ocrSourceBlob();
+  if (src === 'pdf') return toast(t('ocr_pdf'));
+  if (!src) return $('file-ocr').click();
+  runOcr(src);
+}
+
+async function runOcr(blob) {
+  if (ocrBusy || !blob) return;
+  if (!window.Tesseract) return toast(t('ocr_lib'));
+  ocrBusy = true;
+  const btn = $('ocr-btn'), label = $('ocr-btn-label');
+  btn.disabled = true;
+  label.textContent = t('ocr_loading');
+  ocrProgress = (m) => {
+    if (m.status === 'recognizing text') label.textContent = `${t('ocr_scanning')} ${Math.round((m.progress || 0) * 100)}%`;
+    else label.textContent = t('ocr_loading');
+  };
+  try {
+    const canvas = await ocrPrepare(blob);
+    const worker = await getOcrWorker();
+    const { data } = await worker.recognize(canvas);
+    const res = parseReceiptText(data.text);
+    let found = 0;
+    if (res.merchant && !$('f-merchant').value.trim()) { $('f-merchant').value = res.merchant; found++; if (!catTouched) applyLearned(); }
+    if (res.amount != null) { $('f-amount').value = res.amount.toFixed(2); found++; }
+    if (res.date) { $('f-date').value = res.date; found++; }
+    toast(t(found ? 'ocr_done' : 'ocr_none'), { ms: 3500 });
+  } catch (e) {
+    console.error('OCR gagal:', e);
+    ocrWorker = null;
+    toast(t('ocr_fail'));
+  } finally {
+    ocrProgress = null;
+    ocrBusy = false;
+    btn.disabled = false;
+    label.textContent = t('ocr_btn');
+  }
 }
 
 // Auto-belajar kategori
@@ -3584,20 +3603,6 @@ function exportReport() {
   w.document.close();
 }
 
-async function resetDemoData() {
-  // Data kini kekal, jadi tindakan ini mesti disahkan dahulu.
-  if (!(await confirmDialog(t('confirm_reset_demo')))) return;
-  receipts.forEach((r) => {
-    if (r.image_url && r.image_url.startsWith('blob:')) { try { URL.revokeObjectURL(r.image_url); } catch {} }
-  });
-  receipts = generateDemoReceipts();
-  persist(() => DB.replaceAll(receipts));
-  sortReceipts();
-  renderHistory();
-  renderDashboard();
-  toast(t('demo_restored'));
-}
-
 async function deleteAllData() {
   if (!receipts.length) return toast(t('no_delete'));
   if (!(await confirmDialog(t('confirm_delete_all', { n: receipts.length })))) return;
@@ -3685,6 +3690,7 @@ function init() {
   $('f-merchant').addEventListener('input', debounce(() => { if (!catTouched) applyLearned(); }, 250));
   $('f-category').addEventListener('change', () => { catTouched = true; });
   ['file-camera', 'file-gallery', 'file-pdf'].forEach((id) => $(id).addEventListener('change', (e) => { handleFile(e.target.files[0]); e.target.value = ''; }));
+  $('file-ocr').addEventListener('change', (e) => { handleFile(e.target.files[0], true); e.target.value = ''; });
   $('import-file').addEventListener('change', (e) => { importCSVFile(e.target.files[0]); e.target.value = ''; });
   $('bg-choose').addEventListener('click', () => $('bg-file').click());
   $('bg-file').addEventListener('change', (e) => { loadBgFile(e.target.files[0]); e.target.value = ''; });
@@ -3903,43 +3909,6 @@ $('auth-google').addEventListener('click', async () => {
     options: { redirectTo: window.location.origin + window.location.pathname }
   });
   if (error) $('auth-message').textContent = error.message;
-});
-
-$('auth-email-submit').addEventListener('click', async () => {
-  const email = $('auth-email').value.trim();
-  if (!email) { $('auth-message').textContent = 'Sila masukkan alamat e-mel.'; return; }
-  $('auth-email-submit').disabled = true;
-  $('auth-message').textContent = 'Sedang menghantar pautan log masuk...';
-  const { error } = await supabaseClient.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: window.location.origin + window.location.pathname }
-  });
-  $('auth-email-submit').disabled = false;
-  $('auth-message').textContent = error ? error.message : 'Pautan log masuk telah dihantar. Semak peti masuk e-mel anda.';
-});
-
-$('auth-password-submit').addEventListener('click', async () => {
-  const email = $('auth-email').value.trim();
-  const password = $('auth-password').value;
-
-  if (!email || !password) {
-    $('auth-message').textContent = 'Sila masukkan email dan password.';
-    return;
-  }
-
-  $('auth-password-submit').disabled = true;
-  $('auth-message').textContent = 'Sedang log masuk...';
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  $('auth-password-submit').disabled = false;
-
-  if (error) {
-    $('auth-message').textContent = error.message;
-  }
 });
 
 $('admin-set-password').addEventListener('click', async () => {
