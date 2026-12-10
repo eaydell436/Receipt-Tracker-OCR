@@ -26,6 +26,7 @@
           var bg = localStorage.getItem('bgImage');
           if (bg) { d.setAttribute('data-bgimg', ''); d.style.setProperty('--user-bg', 'url("' + bg + '")'); d.style.setProperty('--dim', localStorage.getItem('bgDim') || '30'); }
           if (p === 'asli' && !bg) d.removeAttribute('data-glass'); else d.setAttribute('data-glass', '');
+          var z = parseFloat(localStorage.getItem('uiZoom')); if (z >= 0.8 && z <= 1.5) d.style.setProperty('--ui-zoom', z);
         } catch (e) {}
       })();
     </script>
@@ -630,6 +631,17 @@ html[data-glass] .auth-card input { border-color: color-mix(in srgb, var(--text-
 .auth-account-email { min-width: 0; overflow-wrap: anywhere; color: var(--text-muted); font-size: 13px; }
 
 [hidden] { display: none !important; }
+
+/* ================= ZUM PAPARAN & ALAT PANTAS (LOG MASUK) ================= */
+.app-content, .bottom-nav, .sheet, .confirm-card, .onb-card, .auth-card { zoom: var(--ui-zoom, 1); }
+.seg button { display: inline-flex; align-items: center; justify-content: center; }
+.seg button:disabled { opacity: 0.4; cursor: default; }
+.seg.tools button { min-width: 40px; min-height: 40px; padding: 8px 10px; }
+.seg.tools .zoom-val { min-width: 58px; font-variant-numeric: tabular-nums; }
+.auth-wrap { width: 100%; max-width: 390px; display: flex; flex-direction: column; gap: 12px; }
+.auth-tools { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; }
+.auth-tools .seg { background: var(--bg-card); box-shadow: var(--shadow); }
+html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
@@ -638,20 +650,33 @@ html[data-glass] .auth-card input { border-color: color-mix(in srgb, var(--text-
   </head>
   <body>
     <!-- ===== PINTU LOG MASUK ===== -->
-    <section class="auth-gate" id="auth-gate" aria-label="Log masuk">
+    <section class="auth-gate" id="auth-gate" aria-label="Log masuk" data-i18n-aria="auth_aria">
+      <div class="auth-wrap">
+        <div class="auth-tools">
+          <div class="seg tools" role="group" aria-label="Zoom">
+            <button type="button" data-zoom="out" data-i18n-aria="zoom_out" aria-label="Zum keluar"><svg class="ic ic-sm"><use href="#i-minus" /></svg></button>
+            <button type="button" class="zoom-val" data-zoom="reset" data-zoom-label data-i18n-aria="zoom_reset" aria-label="Set semula">100%</button>
+            <button type="button" data-zoom="in" data-i18n-aria="zoom_in" aria-label="Zum masuk"><svg class="ic ic-sm"><use href="#i-plus" /></svg></button>
+          </div>
+          <div class="seg tools" role="group" aria-label="Language / Bahasa">
+            <button type="button" data-setlang="ms">BM</button>
+            <button type="button" data-setlang="en">EN</button>
+          </div>
+        </div>
       <div class="auth-card">
         <h1>Receipt Tracker</h1>
-        <p class="auth-sub">Log masuk untuk meneruskan ke aplikasi. Data resit kekal disimpan dalam pelayar ini.</p>
-        <button type="button" class="auth-google-btn" id="auth-google"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Teruskan dengan Google</span></button>
-        <div class="auth-or">atau guna e-mel</div>
-        <label for="auth-email">E-mel anda</label>
-        <input type="email" id="auth-email" placeholder="email@contoh.com" autocomplete="email" inputmode="email" />
-        <button type="button" class="btn btn-primary btn-block" id="auth-send-link">Hantar pautan log masuk</button>
+        <p class="auth-sub" data-i18n="auth_sub">Log masuk untuk meneruskan ke aplikasi. Data resit kekal disimpan dalam pelayar ini.</p>
+        <button type="button" class="auth-google-btn" id="auth-google"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i18n="auth_google">Teruskan dengan Google</span></button>
+        <div class="auth-or" data-i18n="auth_or">atau guna e-mel</div>
+        <label for="auth-email" data-i18n="auth_email_label">E-mel anda</label>
+        <input type="email" id="auth-email" placeholder="email@contoh.com" data-i18n-placeholder="auth_email_ph" autocomplete="email" inputmode="email" />
+        <button type="button" class="btn btn-primary btn-block" id="auth-send-link" data-i18n="auth_send">Hantar pautan log masuk</button>
         <div class="auth-note">
           <svg class="ic-note" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
-          <span>Tiada kata laluan diperlukan. Akaun baharu dicipta secara automatik jika e-mel belum didaftarkan.</span>
+          <span data-i18n="auth_note">Tiada kata laluan diperlukan. Akaun baharu dicipta secara automatik jika e-mel belum didaftarkan.</span>
         </div>
         <div class="auth-error" id="auth-message" role="status" aria-live="polite"></div>
+      </div>
       </div>
     </section>
 
@@ -942,9 +967,17 @@ html[data-glass] .auth-card input { border-color: color-mix(in srgb, var(--text-
             <div class="setting-row">
               <span data-i18n="language"></span>
               <div class="seg" role="group" aria-label="Language / Bahasa">
-                <button type="button" id="lang-ms" onclick="setLang('ms')">BM</button>
-                <button type="button" id="lang-en" onclick="setLang('en')">EN</button>
+                <button type="button" id="lang-ms" data-setlang="ms">BM</button>
+                <button type="button" id="lang-en" data-setlang="en">EN</button>
               </div>
+            </div>
+            <div class="setting-row">
+              <span data-i18n="zoom_label"></span>
+              <div class="seg tools" role="group" aria-label="Zoom">
+            <button type="button" data-zoom="out" data-i18n-aria="zoom_out" aria-label="Zum keluar"><svg class="ic ic-sm"><use href="#i-minus" /></svg></button>
+            <button type="button" class="zoom-val" data-zoom="reset" data-zoom-label data-i18n-aria="zoom_reset" aria-label="Set semula">100%</button>
+            <button type="button" data-zoom="in" data-i18n-aria="zoom_in" aria-label="Zum masuk"><svg class="ic ic-sm"><use href="#i-plus" /></svg></button>
+          </div>
             </div>
             <div class="setting-row">
               <span data-i18n="currency"></span>
@@ -1233,7 +1266,16 @@ const I18N = {
     ocr_done: 'Imbasan siap. Sila semak maklumat sebelum simpan.',
     manual: 'Manual', gallery: 'Galeri', title_settings: 'Tetapan', settings_sub: 'Tetapan aplikasi (Mod Frontend)', sec_general: 'Umum',
     theme: 'Tema', theme_light: 'Cerah', theme_dark: 'Gelap', theme_auto: 'Auto (ikut peranti)', theme_night: 'Jadual (malam 7 mlm - 7 pagi)', palette_day: 'Warna tema siang', palette_night: 'Warna tema malam', bg_image: 'Gambar latar', bg_choose: 'Pilih dari galeri', bg_remove: 'Buang', bg_dim: 'Kekuatan lapisan', bg_err: 'Gambar tidak dapat digunakan.',
-    language: 'Bahasa', currency: 'Mata wang', sec_category: 'Kategori', new_cat_ph: 'Nama kategori baharu', add: 'Tambah',
+    language: 'Bahasa', zoom_label: 'Saiz paparan',
+    auth_aria: 'Log masuk', auth_sub: 'Log masuk untuk meneruskan ke aplikasi. Data resit kekal disimpan dalam pelayar ini.', auth_google: 'Teruskan dengan Google',
+    auth_or: 'atau guna e-mel', auth_email_label: 'E-mel anda', auth_email_ph: 'email@contoh.com', auth_send: 'Hantar pautan log masuk',
+    auth_note: 'Tiada kata laluan diperlukan. Akaun baharu dicipta secara automatik jika e-mel belum didaftarkan.',
+    auth_opening_google: 'Membuka log masuk Google...', auth_invalid_email: 'Sila masukkan alamat e-mel yang sah.', auth_sending: 'Menghantar pautan log masuk...',
+    auth_sent: 'Pautan log masuk telah dihantar ke {email}. Semak peti masuk (dan folder spam) anda.', auth_signed_out: 'Anda telah log keluar.',
+    auth_session_err: 'Tidak dapat menyemak sesi. Sila muat semula halaman.', auth_status_err: 'Tidak dapat mengesahkan status akaun. Sila cuba lagi.',
+    auth_blocked: 'Akaun anda telah disekat atau belum diaktifkan.', auth_blocked_admin: 'Akaun anda telah disekat oleh Admin.',
+    auth_relogin: 'Tidak dapat mengesahkan status akaun. Sila log masuk semula.',
+    currency: 'Mata wang', sec_category: 'Kategori', new_cat_ph: 'Nama kategori baharu', add: 'Tambah',
     sec_account: 'Akaun', logout_btn: 'Log keluar', sec_data: 'Data (Disimpan dalam Pelayar)', export_csv: 'Eksport CSV', download: 'Muat turun', delete_all: 'Padam semua data', delete: 'Padam',
     reset_demo: 'Pulihkan data contoh', reset_btn: 'Pulihkan', demo_restored: 'Data contoh dipulihkan.',
     user_info: 'Mod Frontend Statik · Data disimpan dalam pelayar (IndexedDB)', default_tag: 'Lalai', delete_cat_aria: 'Padam kategori', cancel: 'Batal', edit_aria: 'Edit',
@@ -1310,7 +1352,16 @@ const I18N = {
     ocr_done: 'Scan complete. Please review the details before saving.',
     manual: 'Manual', gallery: 'Gallery', title_settings: 'Settings', settings_sub: 'App settings (Frontend Mode)', sec_general: 'General',
     theme: 'Theme', theme_light: 'Light', theme_dark: 'Dark', theme_auto: 'Auto (follow device)', theme_night: 'Schedule (dark 7 pm - 7 am)', palette_day: 'Day theme colour', palette_night: 'Night theme colour', bg_image: 'Background image', bg_choose: 'Choose from gallery', bg_remove: 'Remove', bg_dim: 'Overlay strength', bg_err: 'Could not use this image.',
-    language: 'Language', currency: 'Currency', sec_category: 'Categories', new_cat_ph: 'New category name', add: 'Add',
+    language: 'Language', zoom_label: 'Display size',
+    auth_aria: 'Log in', auth_sub: 'Log in to continue to the app. Your receipt data stays saved in this browser.', auth_google: 'Continue with Google',
+    auth_or: 'or use email', auth_email_label: 'Your email', auth_email_ph: 'email@example.com', auth_send: 'Send login link',
+    auth_note: 'No password needed. A new account is created automatically if the email is not registered yet.',
+    auth_opening_google: 'Opening Google sign-in...', auth_invalid_email: 'Please enter a valid email address.', auth_sending: 'Sending login link...',
+    auth_sent: 'A login link has been sent to {email}. Check your inbox (and spam folder).', auth_signed_out: 'You have been logged out.',
+    auth_session_err: 'Unable to check your session. Please reload the page.', auth_status_err: 'Unable to verify account status. Please try again.',
+    auth_blocked: 'Your account has been blocked or is not yet activated.', auth_blocked_admin: 'Your account has been blocked by the Admin.',
+    auth_relogin: 'Unable to verify account status. Please log in again.',
+    currency: 'Currency', sec_category: 'Categories', new_cat_ph: 'New category name', add: 'Add',
     sec_account: 'Account', logout_btn: 'Log out', sec_data: 'Data (Saved in Browser)', export_csv: 'Export CSV', download: 'Download', delete_all: 'Delete all data', delete: 'Delete',
     reset_demo: 'Restore sample data', reset_btn: 'Restore', demo_restored: 'Sample data restored.',
     user_info: 'Static Frontend Mode · Data saved in your browser (IndexedDB)', default_tag: 'Default', delete_cat_aria: 'Delete category', cancel: 'Cancel', edit_aria: 'Edit',
@@ -1383,6 +1434,26 @@ const CAT_LABELS = {
 let currentLang = localStorage.getItem('lang') === 'en' ? 'en' : 'ms';
 const t = (key, params = {}) =>
   (I18N[currentLang][key] ?? I18N.ms[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => params[k] ?? '');
+
+// ---------- Zum paparan (80% - 150%) ----------
+const ZOOM_MIN = 0.8, ZOOM_MAX = 1.5, ZOOM_STEP = 0.1;
+let uiZoom = (() => { const z = parseFloat(localStorage.getItem('uiZoom')); return z >= ZOOM_MIN && z <= ZOOM_MAX ? z : 1; })();
+function setZoom(z) {
+  uiZoom = Math.round(Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z)) * 100) / 100;
+  try { localStorage.setItem('uiZoom', String(uiZoom)); } catch {}
+  document.documentElement.style.setProperty('--ui-zoom', uiZoom);
+  const pct = Math.round(uiZoom * 100) + '%';
+  document.querySelectorAll('[data-zoom-label]').forEach((el) => { el.textContent = pct; });
+  document.querySelectorAll('[data-zoom="out"]').forEach((b) => { b.disabled = uiZoom <= ZOOM_MIN; });
+  document.querySelectorAll('[data-zoom="in"]').forEach((b) => { b.disabled = uiZoom >= ZOOM_MAX; });
+}
+document.addEventListener('click', (e) => {
+  const zb = e.target.closest('[data-zoom]');
+  if (zb) { const k = zb.dataset.zoom; setZoom(k === 'in' ? uiZoom + ZOOM_STEP : k === 'out' ? uiZoom - ZOOM_STEP : 1); return; }
+  const lb = e.target.closest('[data-setlang]');
+  if (lb) applyLang(lb.dataset.setlang);
+});
+setZoom(uiZoom);
 
 // ==========================================
 // 1. PEMBANTU & DATA APLIKASI
@@ -2263,18 +2334,24 @@ function setThemeMode(mode) {
 setInterval(() => { if (themeMode === 'night' && effectiveTheme() !== htmlTag.getAttribute('data-theme')) applyTheme(effectiveTheme()); }, 60000);
 try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (themeMode === 'auto') applyTheme(effectiveTheme()); }); } catch {}
 
-function applyLang(lang) {
-  currentLang = lang === 'en' ? 'en' : 'ms';
-  localStorage.setItem('lang', currentLang);
+// Terjemah teks statik (juga digunakan pada halaman log masuk sebelum app dimulakan)
+function translateStatic() {
   htmlTag.lang = currentLang === 'ms' ? 'ms' : 'en';
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
   document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
-  ['ms', 'en'].forEach((l) => {
-    const b = $(`lang-${l}`);
-    b.classList.toggle('active', l === currentLang);
-    b.setAttribute('aria-pressed', String(l === currentLang));
+  document.querySelectorAll('[data-setlang]').forEach((b) => {
+    const on = b.dataset.setlang === currentLang;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
   });
+  setZoom(uiZoom);
+}
+function applyLang(lang) {
+  currentLang = lang === 'en' ? 'en' : 'ms';
+  localStorage.setItem('lang', currentLang);
+  translateStatic();
+  if (!appStarted) return; // belum log masuk: cukup terjemah teks statik
   $('theme-select').value = themeMode;
   renderPalettePickers();
   $('sheet-title').textContent = editingId ? t('sheet_edit') : t('sheet_add');
@@ -2498,7 +2575,7 @@ function closeViewer() {
   const sheet = $('sheet').querySelector('.sheet'), grip = $('sheet-grip');
   let y0 = null, dy = 0;
   grip.addEventListener('pointerdown', (e) => { y0 = e.clientY; dy = 0; grip.setPointerCapture(e.pointerId); sheet.style.transition = 'none'; });
-  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); sheet.style.transform = `translateY(${dy}px)`; });
+  grip.addEventListener('pointermove', (e) => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); sheet.style.transform = `translateY(${dy / uiZoom}px)`; });
   const end = () => {
     if (y0 === null) return;
     const close = dy > 110;
@@ -3506,12 +3583,12 @@ function enableDragSort(container, onDone) {
     const startY = e.clientY;
     const onMove = (ev) => {
       const dy = ev.clientY - startY;
-      drag.style.transform = `translateY(${dy}px)`;
+      drag.style.transform = `translateY(${dy / uiZoom}px)`;
       to = Math.max(0, Math.min(rows.length - 1, Math.round((tops[from] + dy - tops[0]) / step)));
       rows.forEach((r, i) => {
         if (r === drag) return;
         const shift = from < to && i > from && i <= to ? -step : from > to && i >= to && i < from ? step : 0;
-        r.style.transform = shift ? `translateY(${shift}px)` : '';
+        r.style.transform = shift ? `translateY(${shift / uiZoom}px)` : '';
       });
     };
     const onEnd = () => {
@@ -3852,9 +3929,7 @@ async function startAppForSession(session, recordLogin = false) {
     currentAuthUser = null;
     await supabaseClient.auth.signOut();
     showAuthGate(
-      activeError
-        ? 'Tidak dapat mengesahkan status akaun. Sila cuba lagi.'
-        : 'Akaun anda telah disekat atau belum diaktifkan.'
+      activeError ? t('auth_status_err') : t('auth_blocked')
     );
     return;
   }
@@ -3919,9 +3994,7 @@ async function checkAccountStatus() {
       await supabaseClient.auth.signOut();
 
       showAuthGate(
-        active === false
-          ? 'Akaun anda telah disekat oleh Admin.'
-          : 'Tidak dapat mengesahkan status akaun. Sila log masuk semula.'
+        active === false ? t('auth_blocked_admin') : t('auth_relogin')
       );
     }
   } catch (error) {
@@ -3937,7 +4010,7 @@ console.log('VERSI TERKINI DIMUATKAN');
 
 
 $('auth-google').addEventListener('click', async () => {
-  $('auth-message').textContent = 'Membuka log masuk Google...';
+  $('auth-message').textContent = t('auth_opening_google');
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: 'google',
     options: { redirectTo: window.location.origin + window.location.pathname }
@@ -3950,13 +4023,13 @@ $('auth-send-link').addEventListener('click', async () => {
   const email = $('auth-email').value.trim();
   msg.classList.remove('ok');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    msg.textContent = 'Sila masukkan alamat e-mel yang sah.';
+    msg.textContent = t('auth_invalid_email');
     $('auth-email').focus();
     return;
   }
   const btn = $('auth-send-link');
   btn.disabled = true;
-  msg.textContent = 'Menghantar pautan log masuk...';
+  msg.textContent = t('auth_sending');
   const { error } = await supabaseClient.auth.signInWithOtp({
     email,
     options: {
@@ -3969,7 +4042,7 @@ $('auth-send-link').addEventListener('click', async () => {
     msg.textContent = error.message;
   } else {
     msg.classList.add('ok');
-    msg.textContent = 'Pautan log masuk telah dihantar ke ' + email + '. Semak peti masuk (dan folder spam) anda.';
+    msg.textContent = t('auth_sent', { email });
     setTimeout(() => { btn.disabled = false; }, 30000);
   }
 });
@@ -4021,7 +4094,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   } else if (event === 'SIGNED_OUT') {
     currentAuthUser = null;
     appStarted = false;
-    showAuthGate('Anda telah log keluar.');
+    showAuthGate(t('auth_signed_out'));
   }
 });
 
@@ -4029,13 +4102,14 @@ async function boot() {
   showAuthGate();
   const { data, error } = await supabaseClient.auth.getSession();
   if (error) {
-    showAuthGate('Tidak dapat menyemak sesi. Sila muat semula halaman.');
+    showAuthGate(t('auth_session_err'));
     console.error('Supabase session error:', error);
     return;
   }
   if (data.session) await startAppForSession(data.session);
 }
 
+translateStatic();
 boot();
     </script>
 <script>
