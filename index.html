@@ -589,12 +589,38 @@ html[data-glass] .onb-card {
   border: 1px solid var(--border-color);
   box-shadow: 0 20px 50px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.35);
 }
+/* ================= LOG MASUK SUPABASE ================= */
+.auth-gate { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; background: var(--bg-outer); }
+.auth-card { width: 100%; max-width: 390px; padding: 26px 22px; border: 1px solid var(--border-color); border-radius: 18px; background: var(--bg-card); color: var(--text-main); box-shadow: var(--shadow); }
+.auth-card h1 { font-size: 23px; margin-bottom: 6px; }
+.auth-card p { color: var(--text-muted); font-size: 13px; line-height: 1.5; margin-bottom: 18px; }
+.auth-card input { margin-bottom: 10px; }
+.auth-card .btn { margin-top: 8px; }
+.auth-error { min-height: 18px; margin-top: 12px; color: var(--danger); font-size: 13px; line-height: 1.45; }
+.auth-separator { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; color: var(--text-muted); font-size: 12px; }
+.auth-separator::before, .auth-separator::after { content: ''; flex: 1; height: 1px; background: var(--border-color); }
+.auth-account-email { min-width: 0; overflow-wrap: anywhere; color: var(--text-muted); font-size: 13px; }
+
 [hidden] { display: none !important; }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   </head>
   <body>
+    <!-- ===== PINTU LOG MASUK ===== -->
+    <section class="auth-gate" id="auth-gate" aria-label="Log masuk">
+      <div class="auth-card">
+        <h1>Receipt Tracker</h1>
+        <p>Log masuk untuk meneruskan ke aplikasi. Data resit kekal disimpan dalam pelayar ini.</p>
+        <button type="button" class="btn btn-primary btn-block" id="auth-google">Teruskan dengan Google</button>
+        <div class="auth-separator">atau gunakan e-mel</div>
+        <input type="email" id="auth-email" autocomplete="email" placeholder="Alamat e-mel" />
+        <button type="button" class="btn btn-block" id="auth-email-submit">Hantar pautan log masuk</button>
+        <div class="auth-error" id="auth-message" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
     <!-- ===== SPRITE IKON (gaya Lucide, stroke) ===== -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
       <defs>
@@ -649,7 +675,7 @@ html[data-glass] .onb-card {
       </defs>
     </svg>
 
-    <div class="mobile-wrapper">
+    <div class="mobile-wrapper" id="app-shell" style="display:none">
       <div class="ptr" id="ptr" aria-hidden="true"></div>
       <div class="app-content" id="app-content">
         <!-- ===== HISTORY ===== -->
@@ -917,6 +943,14 @@ html[data-glass] .onb-card {
             </div>
           </div>
 
+          <div class="section-title" data-i18n="sec_account"></div>
+          <div class="card">
+            <div class="setting-row">
+              <div class="lead"><svg class="ic"><use href="#i-user" /></svg><span class="auth-account-email" id="account-email">-</span></div>
+              <button type="button" class="btn btn-danger" id="auth-logout" data-i18n="logout_btn">Log keluar</button>
+            </div>
+          </div>
+
           <div class="section-title" data-i18n="sec_data"></div>
           <div class="card">
             <div class="setting-row">
@@ -1142,7 +1176,7 @@ const I18N = {
     manual: 'Manual', gallery: 'Galeri', title_settings: 'Tetapan', settings_sub: 'Tetapan aplikasi (Mod Frontend)', sec_general: 'Umum',
     theme: 'Tema', theme_light: 'Cerah', theme_dark: 'Gelap', theme_auto: 'Auto (ikut peranti)', theme_night: 'Jadual (malam 7 mlm - 7 pagi)', palette_day: 'Warna tema siang', palette_night: 'Warna tema malam', bg_image: 'Gambar latar', bg_choose: 'Pilih dari galeri', bg_remove: 'Buang', bg_dim: 'Kekuatan lapisan', bg_err: 'Gambar tidak dapat digunakan.',
     language: 'Bahasa', currency: 'Mata wang', sec_category: 'Kategori', new_cat_ph: 'Nama kategori baharu', add: 'Tambah',
-    sec_data: 'Data (Disimpan dalam Pelayar)', export_csv: 'Eksport CSV', download: 'Muat turun', delete_all: 'Padam semua data', delete: 'Padam',
+    sec_account: 'Akaun', logout_btn: 'Log keluar', sec_data: 'Data (Disimpan dalam Pelayar)', export_csv: 'Eksport CSV', download: 'Muat turun', delete_all: 'Padam semua data', delete: 'Padam',
     reset_demo: 'Pulihkan data contoh', reset_btn: 'Pulihkan', demo_restored: 'Data contoh dipulihkan.',
     user_info: 'Mod Frontend Statik · Data disimpan dalam pelayar (IndexedDB)', default_tag: 'Lalai', delete_cat_aria: 'Padam kategori', cancel: 'Batal', edit_aria: 'Edit',
     cat_updated: 'Kategori dikemas kini.', pay_updated: 'Cara pembayaran dikemas kini.', icon_aria: 'Ikon {n}',
@@ -1215,7 +1249,7 @@ const I18N = {
     manual: 'Manual', gallery: 'Gallery', title_settings: 'Settings', settings_sub: 'App settings (Frontend Mode)', sec_general: 'General',
     theme: 'Theme', theme_light: 'Light', theme_dark: 'Dark', theme_auto: 'Auto (follow device)', theme_night: 'Schedule (dark 7 pm - 7 am)', palette_day: 'Day theme colour', palette_night: 'Night theme colour', bg_image: 'Background image', bg_choose: 'Choose from gallery', bg_remove: 'Remove', bg_dim: 'Overlay strength', bg_err: 'Could not use this image.',
     language: 'Language', currency: 'Currency', sec_category: 'Categories', new_cat_ph: 'New category name', add: 'Add',
-    sec_data: 'Data (Saved in Browser)', export_csv: 'Export CSV', download: 'Download', delete_all: 'Delete all data', delete: 'Delete',
+    sec_account: 'Account', logout_btn: 'Log out', sec_data: 'Data (Saved in Browser)', export_csv: 'Export CSV', download: 'Download', delete_all: 'Delete all data', delete: 'Delete',
     reset_demo: 'Restore sample data', reset_btn: 'Restore', demo_restored: 'Sample data restored.',
     user_info: 'Static Frontend Mode · Data saved in your browser (IndexedDB)', default_tag: 'Default', delete_cat_aria: 'Delete category', cancel: 'Cancel', edit_aria: 'Edit',
     cat_updated: 'Category updated.', pay_updated: 'Payment method updated.', icon_aria: 'Icon {n}',
@@ -3719,7 +3753,29 @@ function init() {
   showOnboarding();
 }
 
-async function boot() {
+// ==========================================
+// 9. SUPABASE AUTH (Google + pautan e-mel)
+// ==========================================
+const SUPABASE_URL = 'https://kvnafmuizzmlvjegfchc.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_QHBkimDdcZVNYl4e_cTOqQ_xUPapv6E';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let appStarted = false;
+let currentAuthUser = null;
+
+function showAuthGate(message = '') {
+  $('auth-gate').style.display = 'flex';
+  $('app-shell').style.display = 'none';
+  $('auth-message').textContent = message;
+}
+
+async function startAppForSession(session) {
+  if (!session?.user) return;
+  currentAuthUser = session.user;
+  $('account-email').textContent = currentAuthUser.email || 'Akaun Google';
+  $('auth-gate').style.display = 'none';
+  $('app-shell').style.display = 'flex';
+  if (appStarted) return;
+  appStarted = true;
   let dbFailed = false;
   try {
     await DB.open();
@@ -3731,7 +3787,58 @@ async function boot() {
   }
   receiptsInScope = receipts;
   init();
+  $('user-info').textContent = (currentAuthUser.email || '') + ' · ' + t('user_info');
   if (dbFailed) toast(t('db_unavailable'), { ms: 7000 });
+}
+
+$('auth-google').addEventListener('click', async () => {
+  $('auth-message').textContent = 'Membuka log masuk Google...';
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: window.location.origin + window.location.pathname }
+  });
+  if (error) $('auth-message').textContent = error.message;
+});
+
+$('auth-email-submit').addEventListener('click', async () => {
+  const email = $('auth-email').value.trim();
+  if (!email) { $('auth-message').textContent = 'Sila masukkan alamat e-mel.'; return; }
+  $('auth-email-submit').disabled = true;
+  $('auth-message').textContent = 'Sedang menghantar pautan log masuk...';
+  const { error } = await supabaseClient.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: window.location.origin + window.location.pathname }
+  });
+  $('auth-email-submit').disabled = false;
+  $('auth-message').textContent = error ? error.message : 'Pautan log masuk telah dihantar. Semak peti masuk e-mel anda.';
+});
+
+$('auth-logout').addEventListener('click', async () => {
+  $('auth-logout').disabled = true;
+  const { error } = await supabaseClient.auth.signOut();
+  $('auth-logout').disabled = false;
+  if (error) toast(error.message);
+});
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (session?.user) {
+    // Elak kerja IndexedDB di dalam callback auth Supabase.
+    setTimeout(() => startAppForSession(session), 0);
+  } else if (event === 'SIGNED_OUT') {
+    currentAuthUser = null;
+    showAuthGate('Anda telah log keluar.');
+  }
+});
+
+async function boot() {
+  showAuthGate();
+  const { data, error } = await supabaseClient.auth.getSession();
+  if (error) {
+    showAuthGate('Tidak dapat menyemak sesi. Sila muat semula halaman.');
+    console.error('Supabase session error:', error);
+    return;
+  }
+  if (data.session) await startAppForSession(data.session);
 }
 
 boot();
