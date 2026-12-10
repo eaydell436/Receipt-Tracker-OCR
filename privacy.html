@@ -1,46 +1,92 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e4ecff">
-  <title>Dasar Privasi - Receipt Tracker</title>
-  <style>
-    :root{color-scheme:light dark;--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#596579;--accent:#315fce;--line:#dce2ec}
-    @media(prefers-color-scheme:dark){:root{--bg:#0d1420;--card:#172131;--ink:#edf2fb;--muted:#aab5c6;--accent:#8eafff;--line:#2d3a4e}}
-    *{box-sizing:border-box}body{margin:0;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
-    main{max-width:780px;margin:0 auto;padding:clamp(20px,5vw,40px);background:var(--card);border:1px solid var(--line);border-radius:18px}
-    h1{font-size:clamp(26px,5vw,34px);line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:28px 0 8px}p,li{color:var(--muted)}a{color:var(--accent)}.meta{font-size:13px;color:var(--muted)}
-    .notice{padding:12px 14px;border-left:4px solid var(--accent);background:var(--bg);border-radius:8px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e4ecff">
+<title>Dasar Privasi - Receipt Tracker</title>
+
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#596579;--accent:#315fce;--line:#dce2ec}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1420;--card:#172131;--ink:#edf2fb;--muted:#aab5c6;--accent:#8eafff;--line:#2d3a4e}}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:780px;margin:0 auto;padding:clamp(20px,5vw,40px);background:var(--card);border:1px solid var(--line);border-radius:18px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:28px 0 8px}p,li{color:var(--muted)}a{color:var(--accent)}.meta{font-size:13px;color:var(--muted)}
+.notice{padding:12px 14px;border-left:4px solid var(--accent);background:var(--bg);border-radius:8px}
+.lang-switch{display:flex;justify-content:flex-end;gap:8px;margin:0 0 22px}
+.lang-switch button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+.lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white}
+[hidden]{display:none!important}
+</style>
+<script>
+function setLanguage(lang){
+  document.querySelectorAll('[data-language]').forEach(el=>{el.hidden=el.dataset.language!==lang;});
+  document.querySelectorAll('[data-lang-button]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.langButton===lang)));
+  document.documentElement.lang=lang;
+  try{localStorage.setItem('receiptTrackerLegalLanguage',lang);}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  let saved='ms';try{saved=localStorage.getItem('receiptTrackerLegalLanguage')||'ms';}catch(e){}
+  setLanguage(saved==='en'?'en':'ms');
+});
+</script>
+
 </head>
 <body><main>
-  <h1>Dasar Privasi</h1>
-  <p class="meta">Receipt Tracker · Berkuat kuasa: 11 Disember 2026</p>
-  <p>Dasar ini menerangkan secara umum bagaimana Receipt Tracker (“Aplikasi”) mengendalikan maklumat apabila anda menggunakan fungsi log masuk, merekod transaksi dan mengurus resit.</p>
-  <h2>1. Maklumat yang mungkin dikendalikan</h2>
-  <ul>
-    <li><strong>Maklumat akaun:</strong> alamat e-mel dan maklumat pengenalan akaun yang diterima melalui Google atau penyedia pengesahan.</li>
-    <li><strong>Maklumat resit/transaksi:</strong> nama kedai, tarikh, jumlah, kategori, cara pembayaran, nota serta imej atau PDF resit yang anda pilih untuk dimasukkan.</li>
-    <li><strong>Maklumat teknikal:</strong> data yang diperlukan oleh pelayar, storan tempatan, sistem pengesahan atau perkhidmatan awan untuk menjalankan Aplikasi.</li>
-  </ul>
-  <h2>2. Tujuan penggunaan</h2>
-  <p>Maklumat tersebut digunakan untuk mengesahkan identiti dan sesi pengguna, menyediakan fungsi rekod dan carian, memproses lampiran serta OCR, memaparkan ringkasan dan analitik, menyelenggara keselamatan akaun dan memastikan operasi Aplikasi.</p>
-  <h2>3. Penyimpanan dan penyedia perkhidmatan</h2>
-  <p>Aplikasi ini menggunakan komponen perkhidmatan pihak ketiga yang dikonfigurasikan, termasuk Supabase untuk fungsi pengesahan/pangkalan data dan perkhidmatan berkaitan, serta storan pelayar/peranti bagi data tertentu. Google digunakan apabila anda memilih log masuk Google. Data mungkin diproses oleh penyedia tersebut mengikut konfigurasi Aplikasi dan dasar privasi masing-masing.</p>
-  <p>Lokasi sebenar setiap jenis data, tempoh penyimpanan, jadual sandaran dan tetapan pemadaman bergantung pada konfigurasi operasi semasa. Jangan masukkan maklumat yang anda tidak mahu diproses melalui Aplikasi.</p>
-  <h2>4. OCR dan lampiran resit</h2>
-  <p>Imej resit yang anda pilih boleh diproses untuk mengenal pasti teks dan butiran transaksi. Hasil automatik mungkin tidak tepat. Sila semak hasil imbasan. Elakkan memuat naik dokumen yang mengandungi maklumat sensitif yang tidak diperlukan untuk tujuan rekod.</p>
-  <h2>5. Pendedahan kepada pihak lain</h2>
-  <p>Maklumat boleh diproses oleh penyedia teknikal yang diperlukan untuk menjalankan fungsi Aplikasi atau apabila pendedahan diwajibkan oleh undang-undang. Aplikasi tidak sepatutnya digunakan untuk berkongsi rekod atau maklumat akaun orang lain tanpa kebenaran yang sesuai.</p>
-  <h2>6. Keselamatan</h2>
-  <p>Langkah keselamatan teknikal dan kawalan akses digunakan berdasarkan konfigurasi Aplikasi. Walau bagaimanapun, tiada kaedah penghantaran atau penyimpanan elektronik yang boleh dijamin 100% selamat. Lindungi akaun, peranti dan pautan pengesahan anda.</p>
-  <h2>7. Hak dan pilihan pengguna</h2>
-  <p>Gunakan fungsi yang disediakan dalam Aplikasi untuk melihat, mengeksport atau memadam rekod apabila tersedia. Untuk permintaan berkaitan maklumat akaun atau privasi yang tidak boleh diurus melalui Aplikasi, hubungi pentadbir/pengendali Aplikasi melalui saluran rasmi yang telah diberikan kepada anda.</p>
-  <h2>8. Perubahan dasar</h2>
-  <p>Dasar ini boleh dikemas kini apabila fungsi, penyedia atau keperluan operasi berubah. Versi terkini akan dipaparkan pada pautan Dasar Privasi di halaman log masuk.</p>
-  <h2>9. Persetujuan</h2>
-  <p>Dengan menandakan kotak pengesahan pada halaman log masuk dan meneruskan penggunaan Aplikasi, anda mengesahkan bahawa anda telah membaca dan memahami Dasar Privasi ini.</p>
-  <p class="notice"><strong>Nota:</strong> Dasar ini ialah draf asas berdasarkan fungsi yang dikenal pasti dalam aplikasi. Sila sahkan nama pengendali, saluran hubungan, lokasi pelayan, tempoh penyimpanan dan proses permintaan/pemadaman data sebelum menerbitkannya sebagai dasar rasmi.</p>
-  <p><a href="javascript:window.close()">Tutup halaman</a> · <a href="term.html">Baca Terma &amp; Syarat</a></p>
+<nav class="lang-switch" aria-label="Language selection">
+<button type="button" data-lang-button="ms" aria-pressed="true" onclick="setLanguage('ms')">BM</button>
+<button type="button" data-lang-button="en" aria-pressed="false" onclick="setLanguage('en')">EN</button>
+</nav>
+<section data-language="ms">
+<h1>Dasar Privasi</h1>
+<p class="meta">Receipt Tracker · Berkuat kuasa: 11 Disember 2026</p>
+<p>Dasar ini menerangkan secara umum bagaimana Receipt Tracker (“Aplikasi”) mengendalikan maklumat apabila anda menggunakan fungsi log masuk, merekod transaksi dan mengurus resit.</p>
+<h2>1. Maklumat yang mungkin dikendalikan</h2>
+<ul><li><strong>Maklumat akaun:</strong> alamat e-mel dan maklumat pengenalan akaun yang diterima melalui Google atau penyedia pengesahan.</li><li><strong>Maklumat resit/transaksi:</strong> nama kedai, tarikh, jumlah, kategori, cara pembayaran, nota serta imej atau PDF resit yang anda pilih untuk dimasukkan.</li><li><strong>Maklumat teknikal:</strong> data yang diperlukan oleh pelayar, storan tempatan, sistem pengesahan atau perkhidmatan awan untuk menjalankan Aplikasi.</li></ul>
+<h2>2. Tujuan penggunaan</h2>
+<p>Maklumat tersebut digunakan untuk mengesahkan identiti dan sesi pengguna, menyediakan fungsi rekod dan carian, memproses lampiran serta OCR, memaparkan ringkasan dan analitik, menyelenggara keselamatan akaun dan memastikan operasi Aplikasi.</p>
+<h2>3. Penyimpanan dan penyedia perkhidmatan</h2>
+<p>Aplikasi ini menggunakan komponen perkhidmatan pihak ketiga yang dikonfigurasikan, termasuk Supabase untuk fungsi pengesahan/pangkalan data dan perkhidmatan berkaitan, serta storan pelayar/peranti bagi data tertentu. Google digunakan apabila anda memilih log masuk Google. Data mungkin diproses oleh penyedia tersebut mengikut konfigurasi Aplikasi dan dasar privasi masing-masing.</p>
+<p>Lokasi sebenar setiap jenis data, tempoh penyimpanan, jadual sandaran dan tetapan pemadaman bergantung pada konfigurasi operasi semasa. Jangan masukkan maklumat yang anda tidak mahu diproses melalui Aplikasi.</p>
+<h2>4. OCR dan lampiran resit</h2>
+<p>Imej resit yang anda pilih boleh diproses untuk mengenal pasti teks dan butiran transaksi. Hasil automatik mungkin tidak tepat. Sila semak hasil imbasan. Elakkan memuat naik dokumen yang mengandungi maklumat sensitif yang tidak diperlukan untuk tujuan rekod.</p>
+<h2>5. Pendedahan kepada pihak lain</h2>
+<p>Maklumat boleh diproses oleh penyedia teknikal yang diperlukan untuk menjalankan fungsi Aplikasi atau apabila pendedahan diwajibkan oleh undang-undang. Aplikasi tidak sepatutnya digunakan untuk berkongsi rekod atau maklumat akaun orang lain tanpa kebenaran yang sesuai.</p>
+<h2>6. Keselamatan</h2>
+<p>Langkah keselamatan teknikal dan kawalan akses digunakan berdasarkan konfigurasi Aplikasi. Walau bagaimanapun, tiada kaedah penghantaran atau penyimpanan elektronik yang boleh dijamin 100% selamat. Lindungi akaun, peranti dan pautan pengesahan anda.</p>
+<h2>7. Hak dan pilihan pengguna</h2>
+<p>Gunakan fungsi yang disediakan dalam Aplikasi untuk melihat, mengeksport atau memadam rekod apabila tersedia. Untuk permintaan berkaitan maklumat akaun atau privasi yang tidak boleh diurus melalui Aplikasi, hubungi pentadbir/pengendali Aplikasi melalui saluran rasmi yang telah diberikan kepada anda.</p>
+<h2>8. Perubahan dasar</h2>
+<p>Dasar ini boleh dikemas kini apabila fungsi, penyedia atau keperluan operasi berubah. Versi terkini akan dipaparkan pada pautan Dasar Privasi di halaman log masuk.</p>
+<h2>9. Persetujuan</h2>
+<p>Dengan menandakan kotak pengesahan pada halaman log masuk dan meneruskan penggunaan Aplikasi, anda mengesahkan bahawa anda telah membaca dan memahami Dasar Privasi ini.</p>
+<p class="notice"><strong>Nota:</strong> Dasar ini ialah draf asas berdasarkan fungsi yang dikenal pasti dalam aplikasi. Sila sahkan nama pengendali, saluran hubungan, lokasi pelayan, tempoh penyimpanan dan proses permintaan/pemadaman data sebelum menerbitkannya sebagai dasar rasmi.</p>
+<p><a href="javascript:window.close()">Tutup halaman</a> · <a href="term.html">Baca Terma &amp; Syarat</a></p>
+</section>
+<section data-language="en" hidden>
+<h1>Privacy Policy</h1>
+<p class="meta">Receipt Tracker · Effective date: 11 December 2026</p>
+<p>This Policy generally explains how Receipt Tracker (the “Application”) handles information when you use its sign-in, transaction-recording and receipt-management features.</p>
+<h2>1. Information that may be handled</h2>
+<ul><li><strong>Account information:</strong> email address and account-identification information received through Google or the authentication provider.</li><li><strong>Receipt/transaction information:</strong> store name, date, amount, category, payment method, notes, and receipt images or PDFs that you choose to add.</li><li><strong>Technical information:</strong> data required by the browser, local storage, authentication system or cloud services to operate the Application.</li></ul>
+<h2>2. How information is used</h2>
+<p>This information is used to verify user identity and sessions, provide record-keeping and search functions, process attachments and OCR, display summaries and analytics, maintain account security and operate the Application.</p>
+<h2>3. Storage and service providers</h2>
+<p>The Application uses configured third-party service components, including Supabase for authentication/database functions and related services, as well as browser/device storage for certain data. Google is used when you choose Google sign-in. Data may be processed by these providers according to the Application's configuration and their respective privacy policies.</p>
+<p>The actual location of each data type, retention period, backup schedule and deletion settings depend on the current operating configuration. Do not enter information that you do not want processed through the Application.</p>
+<h2>4. OCR and receipt attachments</h2>
+<p>Receipt images you select may be processed to identify text and transaction details. Automated results may be inaccurate. Please review scan results. Avoid uploading documents containing sensitive information that is not required for record-keeping.</p>
+<h2>5. Disclosure to other parties</h2>
+<p>Information may be processed by technical providers necessary to operate the Application or disclosed where required by law. The Application should not be used to share another person's records or account information without appropriate authorisation.</p>
+<h2>6. Security</h2>
+<p>Technical security measures and access controls are applied according to the Application's configuration. However, no electronic transmission or storage method can be guaranteed to be 100% secure. Protect your account, device and verification links.</p>
+<h2>7. User rights and choices</h2>
+<p>Use the functions provided in the Application to view, export or delete records where available. For account or privacy requests that cannot be handled through the Application, contact the Application administrator/operator through the official channel provided to you.</p>
+<h2>8. Policy changes</h2>
+<p>This Policy may be updated when functions, providers or operational requirements change. The latest version will be available through the Privacy Policy link on the sign-in page.</p>
+<h2>9. Acknowledgement</h2>
+<p>By ticking the confirmation box on the sign-in page and continuing to use the Application, you confirm that you have read and understood this Privacy Policy.</p>
+<p class="notice"><strong>Note:</strong> This Policy is an initial draft based on the functions identified in the application. Please verify the operator's name, contact channel, server locations, retention periods and data-request/deletion process before publishing it as the official policy.</p>
+<p><a href="javascript:window.close()">Close page</a> · <a href="term.html">Read Terms &amp; Conditions</a></p>
+</section>
 </main></body></html>
