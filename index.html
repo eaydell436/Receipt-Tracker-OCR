@@ -1178,10 +1178,6 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
             <button type="button" onclick="closeCardEditor()" data-i18n-aria="close"><svg class="ic"><use href="#i-x" /></svg></button>
           </div>
           <div class="field">
-            <label for="vcard-name" data-i18n="vcard_name_ph"></label>
-            <input type="text" id="vcard-name" maxlength="24" />
-          </div>
-          <div class="field">
             <label data-i18n="vcard_bg"></label>
             <div class="bg-top">
               <div class="bg-thumb" id="vcard-bg-thumb" style="display:none;background-size:cover;background-position:center"></div>
@@ -1348,7 +1344,7 @@ const I18N = {
     onb3_t: 'Lihat ringkasan', onb3_d: 'Pantau perbelanjaan, bajet, kad virtual dan trend di tab Ringkasan.',
     onb_next: 'Seterusnya', onb_start: 'Mula', onb_skip: 'Langkau', pull_hint: 'Tarik untuk segar semula', pull_release: 'Lepaskan untuk segar semula', refreshed: 'Paparan dikemas kini.',
     vcard_default: 'Semua', vcard_card: 'Kad', vcard_balance: 'Baki',
-    vcard_edit: 'Edit kad', vcard_name_ph: 'Nama kad',
+    vcard_edit: 'Penyesuaian kad',
     vcard_theme: 'Tema kad',
     vcard_bg: 'Latar belakang kad', vcard_bg_choose: 'Pilih gambar', vcard_bg_hint: 'Gambar akan dipotong mengikut nisbah 16:9. Seret & zum semasa memotong.',
     vcard_font_color: 'Warna font', crop_title: 'Potong gambar (16:9)', crop_hint: 'Seret untuk gerakkan gambar · glisir untuk zum.', crop_use: 'Guna',
@@ -1434,7 +1430,7 @@ const I18N = {
     onb3_t: 'See the summary', onb3_d: 'Track spending, budgets, virtual cards and trends in the Summary tab.',
     onb_next: 'Next', onb_start: 'Start', onb_skip: 'Skip', pull_hint: 'Pull to refresh', pull_release: 'Release to refresh', refreshed: 'View refreshed.',
     vcard_default: 'All', vcard_card: 'Card', vcard_balance: 'Balance',
-    vcard_edit: 'Edit card', vcard_name_ph: 'Card name',
+    vcard_edit: 'Customize card',
     vcard_theme: 'Card theme',
     vcard_bg: 'Card background', vcard_bg_choose: 'Choose image', vcard_bg_hint: 'The image will be cropped to a 16:9 landscape ratio. Drag & zoom while cropping.',
     vcard_font_color: 'Font colour', crop_title: 'Crop image (16:9)', crop_hint: 'Drag to move the image · slide to zoom.', crop_use: 'Use',
@@ -1821,7 +1817,7 @@ function renderVCards() {
     const cust = c.custom || {};
     const th = CARD_THEMES[cust.theme || c.theme] || CARD_THEMES.glass;
     const { net, n } = cardNet(c, from, to);
-    const cardName = cust.name || c.name;
+    const cardName = c.name; // Nama kad diuruskan melalui Tetapan > Cara pembayaran
     const fontCol = cust.color || '#ffffff';
     const bgImg = vcardBgGet(c.id);
     const bgStyle = bgImg
@@ -1978,7 +1974,7 @@ let vcardDragMoved = 0;
 })();
 
 // ==========================================
-// 1c. PENYESUAIAN KAD (gambar galeri 16:9 + warna font + nama + tema)
+// 1c. PENYESUAIAN KAD (gambar galeri 16:9 + warna font + tema)
 // ==========================================
 const FONT_COLORS = ['#ffffff', '#111827', '#ffd166', '#06d6a0', '#8ecae6', '#ff8fa3', '#c8b6ff'];
 let cardEditorRelease = null;
@@ -2010,7 +2006,6 @@ function openCardEditor(idx) {
   const c = cards[idx];
   if (!c) return;
   editingCardIdx = idx;
-  $('vcard-name').value = (c.custom && c.custom.name) || c.name;
   cardThemeSel = (c.custom && c.custom.theme) || c.theme;
   cardBgDraft = vcardBgGet(c.id);
   cardColorDraft = (c.custom && c.custom.color) || '#ffffff';
@@ -2026,14 +2021,12 @@ function closeCardEditor() {
 function saveCard() {
   const c = cards[editingCardIdx];
   if (!c) return closeCardEditor();
-  const name = $('vcard-name').value.trim();
   if (cardBgDraft) {
     if (!vcardBgSet(c.id, cardBgDraft)) toast(t('bg_err'));
   } else {
     vcardBgDel(c.id);
   }
   cardCustom[c.id] = {
-    name: name || c.name,
     theme: cardThemeSel,
     color: cardColorDraft || '#ffffff',
   };
