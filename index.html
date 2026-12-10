@@ -1142,9 +1142,9 @@ const I18N = {
     manual: 'Manual', gallery: 'Galeri', title_settings: 'Tetapan', settings_sub: 'Tetapan aplikasi (Mod Frontend)', sec_general: 'Umum',
     theme: 'Tema', theme_light: 'Cerah', theme_dark: 'Gelap', theme_auto: 'Auto (ikut peranti)', theme_night: 'Jadual (malam 7 mlm - 7 pagi)', palette_day: 'Warna tema siang', palette_night: 'Warna tema malam', bg_image: 'Gambar latar', bg_choose: 'Pilih dari galeri', bg_remove: 'Buang', bg_dim: 'Kekuatan lapisan', bg_err: 'Gambar tidak dapat digunakan.',
     language: 'Bahasa', currency: 'Mata wang', sec_category: 'Kategori', new_cat_ph: 'Nama kategori baharu', add: 'Tambah',
-    sec_data: 'Data Sementara (Memori)', export_csv: 'Eksport CSV', download: 'Muat turun', delete_all: 'Padam semua data', delete: 'Padam',
-    reset_demo: 'Pulihkan data contoh', reset_btn: 'Pulihkan', demo_restored: 'Data contoh dipulihkan dalam memori.',
-    user_info: 'Mod Frontend Statik · Data sementara dalam memori sesi', default_tag: 'Lalai', delete_cat_aria: 'Padam kategori', cancel: 'Batal', edit_aria: 'Edit',
+    sec_data: 'Data (Disimpan dalam Pelayar)', export_csv: 'Eksport CSV', download: 'Muat turun', delete_all: 'Padam semua data', delete: 'Padam',
+    reset_demo: 'Pulihkan data contoh', reset_btn: 'Pulihkan', demo_restored: 'Data contoh dipulihkan.',
+    user_info: 'Mod Frontend Statik · Data disimpan dalam pelayar (IndexedDB)', default_tag: 'Lalai', delete_cat_aria: 'Padam kategori', cancel: 'Batal', edit_aria: 'Edit',
     cat_updated: 'Kategori dikemas kini.', pay_updated: 'Cara pembayaran dikemas kini.', icon_aria: 'Ikon {n}',
     sheet_add: 'Tambah resit', sheet_edit: 'Edit resit', close: 'Tutup', merchant_label: 'Kedai / butiran', merchant_ph: 'cth: Restoran Nasi Kandar',
     amount_label: 'Jumlah', date_label: 'Tarikh', category_label: 'Kategori', payment_label: 'Cara pembayaran',
@@ -1164,7 +1164,11 @@ const I18N = {
     deleted: 'Resit dipadam.', undo: 'Batal', confirm_ok: 'Teruskan',
     need_cat_name: 'Sila isi nama kategori.', cat_exists: 'Kategori itu sudah wujud.', cat_added: 'Kategori ditambah.',
     confirm_del_cat_used: 'Kategori "{name}" digunakan oleh {used} resit (resit tidak akan dipadam). Teruskan?', confirm_del_cat: 'Padam kategori "{name}"?',
-    no_export: 'Tiada data untuk dieksport.', no_delete: 'Tiada data untuk dipadam.', confirm_delete_all: 'Padam SEMUA {n} resit sementara? Tidak boleh dibatalkan.',
+    no_export: 'Tiada data untuk dieksport.',
+    db_unavailable: 'Storan kekal (IndexedDB) tidak tersedia pada pelayar ini. Data hanya disimpan sehingga halaman ditutup.',
+    db_save_err: 'Gagal menyimpan ke pangkalan data pelayar.',
+    db_quota: 'Ruang storan pelayar penuh. Padam beberapa lampiran lalu cuba lagi.',
+    confirm_reset_demo: 'Gantikan SEMUA data semasa (termasuk lampiran) dengan data contoh? Tidak boleh dibatalkan.', no_delete: 'Tiada data untuk dipadam.', confirm_delete_all: 'Padam SEMUA {n} resit beserta lampirannya? Tidak boleh dibatalkan.',
     confirm_sure: 'Anda pasti? Sila sahkan sekali lagi.', all_deleted: 'Semua data dipadam.',
     csv_date: 'Tarikh', csv_store: 'Kedai', csv_type: 'Jenis', csv_category: 'Kategori', csv_amount: 'Jumlah', csv_notes: 'Nota',
     filter_btn: 'Tapis', select_btn: 'Pilih', f_all_types: 'Semua jenis', min_ph: 'Jumlah min', max_ph: 'Jumlah maks',
@@ -1184,7 +1188,7 @@ const I18N = {
     an_avg_day: 'Purata belanja sehari', an_avg_tx: 'Purata setiap belanja', an_max_exp: 'Belanja terbesar', an_max_inc: 'Pendapatan terbesar',
     an_top_day: 'Hari paling boros', an_nospend: 'Hari tanpa belanja', an_days: '{n} hari', an_by_weekday: 'Belanja mengikut hari dalam minggu',
     an_income_src: 'Sumber pendapatan', an_none: 'Tiada data untuk julat tarikh ini.',
-    import_csv: 'Import CSV', choose_file: 'Pilih fail', import_confirm: 'Import {n} baris ke memori semasa?', import_done: '{n} resit diimport.', import_none: 'No valid rows in file.',
+    import_csv: 'Import CSV', choose_file: 'Pilih fail', import_confirm: 'Import {n} baris dan simpan dalam pelayar?', import_done: '{n} resit diimport.', import_none: 'No valid rows in file.',
     onb1_t: 'Lampirkan resit', onb1_d: 'Foto resit anda, atau pilih dari galeri / PDF untuk pratonton.',
     onb2_t: 'Rekod manual pantas', onb2_d: 'Isi kedai, jumlah, kategori dan cara bayar dengan mudah.',
     onb3_t: 'Lihat ringkasan', onb3_d: 'Pantau perbelanjaan, bajet, kad virtual dan trend di tab Ringkasan.',
@@ -1211,9 +1215,9 @@ const I18N = {
     manual: 'Manual', gallery: 'Gallery', title_settings: 'Settings', settings_sub: 'App settings (Frontend Mode)', sec_general: 'General',
     theme: 'Theme', theme_light: 'Light', theme_dark: 'Dark', theme_auto: 'Auto (follow device)', theme_night: 'Schedule (dark 7 pm - 7 am)', palette_day: 'Day theme colour', palette_night: 'Night theme colour', bg_image: 'Background image', bg_choose: 'Choose from gallery', bg_remove: 'Remove', bg_dim: 'Overlay strength', bg_err: 'Could not use this image.',
     language: 'Language', currency: 'Currency', sec_category: 'Categories', new_cat_ph: 'New category name', add: 'Add',
-    sec_data: 'Temporary Data (In-Memory)', export_csv: 'Export CSV', download: 'Download', delete_all: 'Delete all data', delete: 'Delete',
-    reset_demo: 'Restore sample data', reset_btn: 'Restore', demo_restored: 'Sample data restored in memory.',
-    user_info: 'Static Frontend Mode · Temporary in-memory session data', default_tag: 'Default', delete_cat_aria: 'Delete category', cancel: 'Cancel', edit_aria: 'Edit',
+    sec_data: 'Data (Saved in Browser)', export_csv: 'Export CSV', download: 'Download', delete_all: 'Delete all data', delete: 'Delete',
+    reset_demo: 'Restore sample data', reset_btn: 'Restore', demo_restored: 'Sample data restored.',
+    user_info: 'Static Frontend Mode · Data saved in your browser (IndexedDB)', default_tag: 'Default', delete_cat_aria: 'Delete category', cancel: 'Cancel', edit_aria: 'Edit',
     cat_updated: 'Category updated.', pay_updated: 'Payment method updated.', icon_aria: 'Icon {n}',
     sheet_add: 'Add receipt', sheet_edit: 'Edit receipt', close: 'Close', merchant_label: 'Store / description', merchant_ph: 'e.g. Nasi Kandar Restaurant',
     amount_label: 'Amount', date_label: 'Date', category_label: 'Category', payment_label: 'Payment method',
@@ -1233,7 +1237,11 @@ const I18N = {
     deleted: 'Receipt deleted.', undo: 'Undo', confirm_ok: 'Continue',
     need_cat_name: 'Please enter a category name.', cat_exists: 'That category already exists.', cat_added: 'Category added.',
     confirm_del_cat_used: 'Category "{name}" is used by {used} receipt(s) (receipts will not be deleted). Continue?', confirm_del_cat: 'Delete category "{name}"?',
-    no_export: 'No data to export.', no_delete: 'No data to delete.', confirm_delete_all: 'Delete ALL {n} temporary receipts? This cannot be undone.',
+    no_export: 'No data to export.',
+    db_unavailable: 'Persistent storage (IndexedDB) is not available in this browser. Data is only kept until the page is closed.',
+    db_save_err: 'Failed to save to the browser database.',
+    db_quota: 'Browser storage is full. Delete some attachments and try again.',
+    confirm_reset_demo: 'Replace ALL current data (including attachments) with sample data? This cannot be undone.', no_delete: 'No data to delete.', confirm_delete_all: 'Delete ALL {n} receipts and their attachments? This cannot be undone.',
     confirm_sure: 'Are you sure? Please confirm once more.', all_deleted: 'All data deleted.',
     csv_date: 'Date', csv_store: 'Store', csv_type: 'Type', csv_category: 'Category', csv_amount: 'Amount', csv_notes: 'Notes',
     filter_btn: 'Filter', select_btn: 'Select', f_all_types: 'All types', min_ph: 'Min amount', max_ph: 'Max amount',
@@ -1253,7 +1261,7 @@ const I18N = {
     an_avg_day: 'Avg spend per day', an_avg_tx: 'Avg per expense', an_max_exp: 'Largest expense', an_max_inc: 'Largest income',
     an_top_day: 'Biggest spending day', an_nospend: 'No-spend days', an_days: '{n} days', an_by_weekday: 'Spending by weekday',
     an_income_src: 'Income sources', an_none: 'No data for this date range.',
-    import_csv: 'Import CSV', choose_file: 'Choose file', import_confirm: 'Import {n} rows into memory?', import_done: '{n} receipt(s) imported.', import_none: 'No valid rows in the file.',
+    import_csv: 'Import CSV', choose_file: 'Choose file', import_confirm: 'Import {n} rows and save them in your browser?', import_done: '{n} receipt(s) imported.', import_none: 'No valid rows in the file.',
     onb1_t: 'Attach a receipt', onb1_d: 'Photograph your receipt, or pick from gallery / PDF for preview.',
     onb2_t: 'Quick manual entry', onb2_d: 'Enter store, amount, category and payment method effortlessly.',
     onb3_t: 'See the summary', onb3_d: 'Track spending, budgets, virtual cards and trends in the Summary tab.',
@@ -1281,7 +1289,7 @@ const t = (key, params = {}) =>
   (I18N[currentLang][key] ?? I18N.ms[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => params[k] ?? '');
 
 // ==========================================
-// 1. PEMBANTU & PENYIMPANAN SEMENTARA DALAM MEMORI
+// 1. PEMBANTU & DATA APLIKASI
 // ==========================================
 const $ = (id) => document.getElementById(id);
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -1324,7 +1332,7 @@ function twoMonthsAgoDateStr(day) {
   return ymd(d);
 }
 
-// ---------- Data Contoh Dalam Memori Sahaja ----------
+// ---------- Data Contoh (dibenihkan sekali pada larian pertama) ----------
 function generateDemoReceipts() {
   const n = new Date();
   const y = n.getFullYear();
@@ -1457,8 +1465,140 @@ function generateDemoReceipts() {
   ];
 }
 
-// Penyimpanan sementara dalam memori sesi sahaja
-let receipts = generateDemoReceipts();
+// ==========================================
+// 1a. PANGKALAN DATA KEKAL (IndexedDB)
+// ==========================================
+// Rekod transaksi disimpan dalam stor 'receipts'; fail lampiran (gambar / PDF) dalam stor 'files'
+// (kunci = id resit). `receipts` di bawah ialah salinan kerja dalam memori; setiap perubahan ditulis
+// ke IndexedDB. `image_url` (blob: URL) hanya wujud semasa runtime dan tidak pernah disimpan.
+const DB = (() => {
+  const NAME = 'ReceiptTrackerDB', VERSION = 1;
+  const S_REC = 'receipts', S_FILE = 'files', S_META = 'meta';
+  let db = null;
+
+  function open() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error('IndexedDB tidak disokong'));
+      let req;
+      try { req = indexedDB.open(NAME, VERSION); } catch (e) { return reject(e); }
+      req.onupgradeneeded = () => {
+        const d = req.result;
+        if (!d.objectStoreNames.contains(S_REC)) d.createObjectStore(S_REC, { keyPath: 'id' });
+        if (!d.objectStoreNames.contains(S_FILE)) d.createObjectStore(S_FILE, { keyPath: 'id' });
+        if (!d.objectStoreNames.contains(S_META)) d.createObjectStore(S_META, { keyPath: 'key' });
+      };
+      req.onsuccess = () => {
+        db = req.result;
+        db.onversionchange = () => { db.close(); db = null; };
+        resolve();
+      };
+      req.onerror = () => reject(req.error || new Error('Gagal membuka IndexedDB'));
+    });
+  }
+
+  // Satu transaksi; promise selesai hanya selepas transaksi benar-benar berjaya ditulis.
+  function run(stores, mode, fn) {
+    return new Promise((resolve, reject) => {
+      if (!db) return reject(new Error('Pangkalan data tidak tersedia'));
+      let tx, result;
+      try { tx = db.transaction(stores, mode); } catch (e) { return reject(e); }
+      tx.oncomplete = () => resolve(result);
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('Transaksi dibatalkan'));
+      try { result = fn(...stores.map((n) => tx.objectStore(n))); }
+      catch (e) { try { tx.abort(); } catch {} reject(e); }
+    });
+  }
+
+  const toRecord = (r) => { const { image_url, ...rec } = r; return rec; };
+
+  return {
+    open,
+    get ok() { return !!db; },
+
+    loadAll: () => run([S_REC, S_FILE, S_META], 'readonly', (rs, fs, ms) => {
+      const out = { records: [], files: [], seeded: false };
+      rs.getAll().onsuccess = (e) => { out.records = e.target.result; };
+      fs.getAll().onsuccess = (e) => { out.files = e.target.result; };
+      ms.get('seeded').onsuccess = (e) => { out.seeded = !!e.target.result; };
+      return out;
+    }),
+
+    // Simpan satu resit; `file` = fail baharu untuk disimpan, `removeFile` = buang lampiran lama.
+    saveReceipt: (r, { file = null, removeFile = false } = {}) => run([S_REC, S_FILE], 'readwrite', (rs, fs) => {
+      rs.put(toRecord(r));
+      if (file) fs.put({ id: r.id, blob: file, name: file.name || r.file_name || 'resit', type: file.type || '' });
+      else if (removeFile) fs.delete(r.id);
+    }),
+
+    putReceipts: (list) => run([S_REC], 'readwrite', (rs) => { list.forEach((r) => rs.put(toRecord(r))); }),
+    deleteRecords: (ids) => run([S_REC], 'readwrite', (rs) => { ids.forEach((id) => rs.delete(id)); }),
+    deleteFiles: (ids) => run([S_FILE], 'readwrite', (fs) => { ids.forEach((id) => fs.delete(id)); }),
+    deleteReceipts: (ids) => run([S_REC, S_FILE], 'readwrite', (rs, fs) => { ids.forEach((id) => { rs.delete(id); fs.delete(id); }); }),
+
+    // Gantikan semua data (rekod + lampiran) dengan senarai baharu.
+    replaceAll: (list) => run([S_REC, S_FILE, S_META], 'readwrite', (rs, fs, ms) => {
+      rs.clear(); fs.clear();
+      list.forEach((r) => rs.put(toRecord(r)));
+      ms.put({ key: 'seeded', value: true });
+    }),
+    clearAll: () => run([S_REC, S_FILE, S_META], 'readwrite', (rs, fs, ms) => {
+      rs.clear(); fs.clear();
+      ms.put({ key: 'seeded', value: true });
+    }),
+  };
+})();
+
+// Panggil operasi DB tanpa menyekat UI; tunjuk toast jika gagal. Senyap jika DB tidak tersedia
+// (amaran sudah dipaparkan sekali semasa mula).
+let persistAsked = false;
+function persist(op) {
+  if (!DB.ok) return Promise.resolve(false);
+  return op().then(() => {
+    if (!persistAsked && navigator.storage && navigator.storage.persist) {
+      persistAsked = true;
+      navigator.storage.persist().catch(() => {}); // minta pelayar jangan buang data secara automatik
+    }
+    return true;
+  }).catch((e) => {
+    console.error('IndexedDB:', e);
+    toast(t(e && e.name === 'QuotaExceededError' ? 'db_quota' : 'db_save_err'), { ms: 5000 });
+    return false;
+  });
+}
+
+// Bina semula `receipts` daripada IndexedDB (lampiran -> blob: URL untuk sesi ini).
+async function loadReceiptsFromDB() {
+  let { records, files, seeded } = await DB.loadAll();
+
+  // Kali pertama sahaja: benihkan data contoh (sama seperti sebelum ini). Selepas itu data pengguna dikekalkan.
+  if (!records.length && !seeded) {
+    const demo = generateDemoReceipts();
+    await DB.replaceAll(demo);
+    return demo;
+  }
+
+  const fileMap = new Map(files.map((f) => [f.id, f]));
+  const recIds = new Set(records.map((r) => r.id));
+  const orphans = files.filter((f) => !recIds.has(f.id)).map((f) => f.id);
+  if (orphans.length) DB.deleteFiles(orphans).catch(() => {}); // lampiran tanpa resit (cth. padam lalu tutup sebelum 5 saat)
+
+  return records.map((rec) => {
+    const f = rec.file_type ? fileMap.get(rec.id) : null;
+    if (f && f.blob) {
+      let blob = f.blob;
+      if (!blob.type) blob = new Blob([blob], { type: rec.file_type === 'pdf' ? 'application/pdf' : 'image/jpeg' });
+      rec.image_url = URL.createObjectURL(blob);
+      rec.file_name = rec.file_name || f.name || null;
+    } else {
+      rec.image_url = null; rec.file_type = null; rec.file_name = null;
+    }
+    return rec;
+  });
+}
+
+// Salinan kerja dalam memori (diisi daripada IndexedDB oleh boot())
+let receipts = [];
 const pendingDeletes = new Map();
 
 // Tetapan antara muka setempat
@@ -2189,7 +2329,7 @@ const sortReceipts = () =>
   receipts.sort((a, b) => String(b.receipt_date).localeCompare(String(a.receipt_date)) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
 
 // ==========================================
-// 3. SHEET TAMBAH / EDIT (MEMORI SEMENTARA)
+// 3. SHEET TAMBAH / EDIT
 // ==========================================
 function fillCategorySelects(sel) {
   const opts = allCats().map((c) => `<option value="${esc(c.name)}">${esc(catLabel(c.name))}</option>`).join('');
@@ -2395,7 +2535,7 @@ function closeViewer() {
   grip.addEventListener('pointercancel', end);
 })();
 
-// ---------- Fail Lampiran (Memori Sesi Sahaja) ----------
+// ---------- Fail Lampiran ----------
 const isPdfFile = (f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name || '');
 const isHeicFile = (f) => /hei[cf]/i.test(f.type || '') || /\.(heic|heif)$/i.test(f.name || '');
 
@@ -2441,7 +2581,7 @@ function checkBudget(cat, date, amount, oldAmount) {
   buzz([30, 60, 30]);
 }
 
-// ---------- Simpan / Padam (Memori Sahaja) ----------
+// ---------- Simpan / Padam (disimpan ke IndexedDB) ----------
 function saveReceipt() {
   const merchant = $('f-merchant').value.trim();
   const amount = parseFloat($('f-amount').value);
@@ -2488,15 +2628,22 @@ function saveReceipt() {
   const wasEdit = !!editingId;
   const oldAmt = old && old.category === payload.category && String(old.receipt_date).startsWith(date.slice(0, 7)) ? parseFloat(old.total_amount) || 0 : 0;
 
+  let saved = null;
   if (editingId) {
     const idx = receipts.findIndex((x) => x.id === editingId);
-    if (idx >= 0) receipts[idx] = { ...receipts[idx], ...payload };
+    if (idx >= 0) { receipts[idx] = { ...receipts[idx], ...payload }; saved = receipts[idx]; }
   } else {
-    receipts.unshift({
+    saved = {
       id: 'rec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
       ...payload,
       created_at: new Date().toISOString(),
-    });
+    };
+    receipts.unshift(saved);
+  }
+  if (saved) {
+    const file = pendingFile || null;
+    const removeFile = !pendingFile && removeImageFlag;
+    persist(() => DB.saveReceipt(saved, { file, removeFile }));
   }
 
   sortReceipts();
@@ -2519,6 +2666,7 @@ function deleteReceipt() {
   closeSheet();
   if (!r) return;
   receipts = receipts.filter((x) => x.id !== r.id);
+  persist(() => DB.deleteRecords([r.id])); // lampiran dibuang selepas tempoh undo (commitDelete)
   renderHistory(); renderDashboard();
   pendingDeletes.set(r.id, { r, timer: setTimeout(() => commitDelete(r), 5000) });
   toast(t('deleted'), { action: t('undo'), ms: 5000, onAction: () => undoDelete(r.id) });
@@ -2529,10 +2677,12 @@ function undoDelete(id) {
   clearTimeout(p.timer);
   pendingDeletes.delete(id);
   receipts.push(p.r); sortReceipts();
+  persist(() => DB.putReceipts([p.r]));
   renderHistory(); renderDashboard();
 }
 function commitDelete(r) {
   pendingDeletes.delete(r.id);
+  persist(() => DB.deleteFiles([r.id]));
   if (r.image_url && r.image_url.startsWith('blob:')) {
     try { URL.revokeObjectURL(r.image_url); } catch {}
   }
@@ -2623,6 +2773,7 @@ async function bulkDelete() {
     if (r.image_url && r.image_url.startsWith('blob:')) { try { URL.revokeObjectURL(r.image_url); } catch {} }
   });
   receipts = receipts.filter((r) => !selected.has(r.id));
+  persist(() => DB.deleteReceipts(ids));
   toast(t('bulk_deleted', { n: ids.length }));
   toggleBulk();
   renderHistory();
@@ -2632,7 +2783,9 @@ function bulkSetCategory() {
   const cat = $('bulk-cat').value;
   if (!cat || !selected.size) return;
   const n = selected.size;
-  receipts.forEach((r) => { if (selected.has(r.id)) r.category = cat; });
+  const changed = receipts.filter((r) => selected.has(r.id));
+  changed.forEach((r) => { r.category = cat; });
+  persist(() => DB.putReceipts(changed));
   toast(t('bulk_done', { n }));
   toggleBulk();
   renderHistory();
@@ -3266,7 +3419,7 @@ function enableDragSort(container, onDone) {
   });
 }
 
-// ---------- Eksport & Import CSV (Memori Sesi Sahaja) ----------
+// ---------- Eksport & Import CSV ----------
 function exportCSV() {
   if (!receipts.length) return toast(t('no_export'));
   const headers = [t('csv_date'), t('csv_store'), t('csv_type'), t('csv_category'), t('csv_payment'), t('csv_amount'), t('csv_notes')];
@@ -3345,6 +3498,7 @@ async function importCSVFile(file) {
   if (!items.length) return toast(t('import_none'));
   if (!(await confirmDialog(t('import_confirm', { n: items.length }), { danger: false }))) return;
   receipts.push(...items);
+  persist(() => DB.putReceipts(items));
   sortReceipts();
   renderHistory();
   renderDashboard();
@@ -3368,11 +3522,14 @@ function exportReport() {
   w.document.close();
 }
 
-function resetDemoData() {
+async function resetDemoData() {
+  // Data kini kekal, jadi tindakan ini mesti disahkan dahulu.
+  if (!(await confirmDialog(t('confirm_reset_demo')))) return;
   receipts.forEach((r) => {
     if (r.image_url && r.image_url.startsWith('blob:')) { try { URL.revokeObjectURL(r.image_url); } catch {} }
   });
   receipts = generateDemoReceipts();
+  persist(() => DB.replaceAll(receipts));
   sortReceipts();
   renderHistory();
   renderDashboard();
@@ -3388,6 +3545,7 @@ async function deleteAllData() {
     if (r.image_url && r.image_url.startsWith('blob:')) { try { URL.revokeObjectURL(r.image_url); } catch {} }
   });
   receipts = [];
+  persist(() => DB.clearAll());
   renderHistory();
   renderDashboard();
   toast(t('all_deleted'));
@@ -3561,7 +3719,22 @@ function init() {
   showOnboarding();
 }
 
-init();
+async function boot() {
+  let dbFailed = false;
+  try {
+    await DB.open();
+    receipts = await loadReceiptsFromDB();
+  } catch (e) {
+    console.error('IndexedDB gagal:', e);
+    dbFailed = true;
+    receipts = generateDemoReceipts(); // mod sandaran: memori sahaja
+  }
+  receiptsInScope = receipts;
+  init();
+  if (dbFailed) toast(t('db_unavailable'), { ms: 7000 });
+}
+
+boot();
     </script>
   </body>
 </html>
