@@ -13,7 +13,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Resit" />
-    
+
     <script>
       /* Elak kelipan: pasang tema simpanan sebelum paparan pertama */
       (function () {
@@ -4038,5 +4038,10 @@ async function boot() {
 
 boot();
     </script>
-  </body>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  }
+</script>
+</body>
 </html>
