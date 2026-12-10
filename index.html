@@ -621,6 +621,16 @@ html[data-glass] .auth-card input { border-color: color-mix(in srgb, var(--text-
 .auth-or { margin: 16px 0 4px; color: var(--text-main); font-size: 16px; }
 .auth-note { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; color: var(--text-main); font-size: 14px; line-height: 1.5; }
 .auth-note .ic-note { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ================= TERMA & PRIVASI LOG MASUK ================= */
+.auth-legal { margin-top: 16px; padding: 13px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card-light); }
+.auth-legal-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px; font-size: 13px; }
+.auth-legal-links a { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.auth-ack { display: flex !important; align-items: flex-start; gap: 10px; margin: 0 !important; color: var(--text-main) !important; font-size: 13px !important; line-height: 1.5; cursor: pointer; }
+.auth-ack input { width: 19px !important; height: 19px; min-width: 19px; margin: 1px 0 0 !important; padding: 0 !important; accent-color: var(--primary); flex-shrink: 0; }
+.auth-ack a { color: var(--primary); text-decoration: underline; }
+.auth-login-disabled { opacity: .48 !important; cursor: not-allowed !important; filter: grayscale(.2); }
+
 .auth-error.ok { color: var(--success); }
 .auth-google-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid #dadce0; background: #ffffff; color: #1f1f1f; font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .auth-google-btn:active { background: #f1f3f4; }
@@ -666,11 +676,21 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
       <div class="auth-card">
         <h1>Receipt Tracker</h1>
         <p class="auth-sub" data-i18n="auth_sub">Log masuk untuk meneruskan ke aplikasi. Data resit kekal disimpan dalam pelayar ini.</p>
-        <button type="button" class="auth-google-btn" id="auth-google"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i18n="auth_google">Teruskan dengan Google</span></button>
+        <div class="auth-legal">
+          <div class="auth-legal-links">
+            <a href="term.html" target="_blank" rel="noopener">Terma &amp; Syarat</a>
+            <a href="privacy.html" target="_blank" rel="noopener">Dasar Privasi</a>
+          </div>
+          <label class="auth-ack" for="auth-legal-accepted">
+            <input type="checkbox" id="auth-legal-accepted" />
+            <span>Saya telah membaca dan memahami Terma &amp; Syarat serta Dasar Privasi.</span>
+          </label>
+        </div>
+        <button type="button" class="auth-google-btn auth-login-disabled" id="auth-google" disabled><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i18n="auth_google">Teruskan dengan Google</span></button>
         <div class="auth-or" data-i18n="auth_or">atau guna e-mel</div>
         <label for="auth-email" data-i18n="auth_email_label">E-mel anda</label>
         <input type="email" id="auth-email" placeholder="email@contoh.com" data-i18n-placeholder="auth_email_ph" autocomplete="email" inputmode="email" />
-        <button type="button" class="btn btn-primary btn-block" id="auth-send-link" data-i18n="auth_send">Hantar pautan log masuk</button>
+        <button type="button" class="btn btn-primary btn-block auth-login-disabled" id="auth-send-link" data-i18n="auth_send" disabled>Hantar pautan log masuk</button>
         <div class="auth-note">
           <svg class="ic-note" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
           <span data-i18n="auth_note">Tiada kata laluan diperlukan. Akaun baharu dicipta secara automatik jika e-mel belum didaftarkan.</span>
@@ -3916,6 +3936,10 @@ function showAuthGate(message = '') {
 
 async function startAppForSession(session, recordLogin = false) {
   if (!session?.user || appStarted) return;
+  if (!hasAcceptedLegal()) {
+    showAuthGate('Sila sahkan bahawa anda telah membaca Terma & Syarat dan Dasar Privasi sebelum meneruskan.');
+    return;
+  }
 
   appStarted = true;
   currentAuthUser = session.user;
@@ -4009,7 +4033,41 @@ window.checkAccountStatus = checkAccountStatus;
 console.log('VERSI TERKINI DIMUATKAN');
 
 
+// Persetujuan dokumen undang-undang diperlukan sebelum sebarang kaedah log masuk.
+const LEGAL_ACCEPTANCE_KEY = 'receiptTrackerLegalAccepted_v1';
+const legalCheckbox = $('auth-legal-accepted');
+const legalLoginButtons = [$('auth-google'), $('auth-send-link')];
+
+function hasAcceptedLegal() {
+  return localStorage.getItem(LEGAL_ACCEPTANCE_KEY) === 'yes';
+}
+function updateLegalLoginState() {
+  const accepted = legalCheckbox.checked;
+  legalLoginButtons.forEach((button) => {
+    button.disabled = !accepted;
+    button.classList.toggle('auth-login-disabled', !accepted);
+  });
+  if (accepted) localStorage.setItem(LEGAL_ACCEPTANCE_KEY, 'yes');
+  else localStorage.removeItem(LEGAL_ACCEPTANCE_KEY);
+}
+function requireLegalAcceptance() {
+  if (legalCheckbox.checked && hasAcceptedLegal()) return true;
+  $('auth-message').textContent = 'Sila baca Terma & Syarat dan Dasar Privasi, kemudian tandakan kotak pengesahan sebelum log masuk.';
+  legalCheckbox.focus();
+  return false;
+}
+legalCheckbox.checked = hasAcceptedLegal();
+legalCheckbox.addEventListener('change', async () => {
+  updateLegalLoginState();
+  if (legalCheckbox.checked && !appStarted) {
+    const { data } = await supabaseClient.auth.getSession();
+    if (data.session) await startAppForSession(data.session);
+  }
+});
+updateLegalLoginState();
+
 $('auth-google').addEventListener('click', async () => {
+  if (!requireLegalAcceptance()) return;
   $('auth-message').textContent = t('auth_opening_google');
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: 'google',
@@ -4019,6 +4077,7 @@ $('auth-google').addEventListener('click', async () => {
 });
 
 $('auth-send-link').addEventListener('click', async () => {
+  if (!requireLegalAcceptance()) return;
   const msg = $('auth-message');
   const email = $('auth-email').value.trim();
   msg.classList.remove('ok');
