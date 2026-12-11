@@ -716,6 +716,7 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
         <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
         <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
         <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
+        <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
         <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
         <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
         <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
@@ -1141,6 +1142,7 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
             <div id="image-preview"></div>
             <div class="img-actions">
               <button type="button" class="btn btn-primary" id="ocr-btn" onclick="ocrFromSheet()"><svg class="ic ic-sm"><use href="#i-scan" /></svg><span id="ocr-btn-label" data-i18n="ocr_btn"></span></button>
+              <button type="button" class="btn btn-primary" id="ai-btn" onclick="aiFromSheet()"><svg class="ic ic-sm"><use href="#i-sparkles" /></svg><span id="ai-btn-label" data-i18n="ai_btn"></span></button>
               <button type="button" class="btn" onclick="$('file-camera').click()"><svg class="ic ic-sm"><use href="#i-camera" /></svg><span data-i18n="camera"></span></button>
               <button type="button" class="btn" onclick="$('file-gallery').click()"><svg class="ic ic-sm"><use href="#i-image" /></svg><span data-i18n="gallery"></span></button>
               <button type="button" class="btn" onclick="$('file-pdf').click()"><svg class="ic ic-sm"><use href="#i-file" /></svg>PDF</button>
@@ -1286,7 +1288,7 @@ const I18N = {
     by_category: 'Perbelanjaan mengikut kategori', by_payment: 'Perbelanjaan mengikut cara pembayaran', no_expense: 'Tiada perbelanjaan untuk tempoh ini.',
     add_receipt: 'Tambah resit', scan_info_sub: 'Ambil gambar resit, pilih dari galeri, lampirkan PDF, atau isi maklumat transaksi secara manual.',
     scan_title: 'Ambil gambar resit', scan_sub: 'Pilih gambar untuk dilampirkan dalam borang transaksi',
-    ocr_btn: 'Imbas OCR', ocr_scan_receipt: 'Scanner OCR', ai_scan_receipt: 'Scanner AI (Gemini)', ai_scanning: 'AI sedang menganalisis resit...', ai_scan_done: 'Imbasan AI selesai. Sila semak maklumat sebelum simpan.', ai_scan_none: 'AI tidak dapat mengenal pasti maklumat resit. Cuba gambar yang lebih jelas.', ai_scan_fail: 'Imbasan AI gagal. Sila cuba lagi.', ai_scan_auth: 'Sila log masuk semula untuk menggunakan Scanner AI.', ai_scan_pdf: 'Scanner AI hanya menyokong gambar resit, bukan PDF.', heic_fail: 'Gagal menukar gambar HEIC kepada JPEG.', ocr_loading: 'Memuat enjin OCR...', ocr_scanning: 'Mengimbas',
+    ocr_btn: 'Imbas OCR', ai_btn: 'Imbas AI', ai_busy: 'Menganalisis...', ocr_scan_receipt: 'Scanner OCR', ai_scan_receipt: 'Scanner AI (Gemini)', ai_scanning: 'AI sedang menganalisis resit...', ai_scan_done: 'Imbasan AI selesai. Sila semak maklumat sebelum simpan.', ai_scan_none: 'AI tidak dapat mengenal pasti maklumat resit. Cuba gambar yang lebih jelas.', ai_scan_fail: 'Imbasan AI gagal. Sila cuba lagi.', ai_scan_auth: 'Sila log masuk semula untuk menggunakan Scanner AI.', ai_scan_pdf: 'Scanner AI hanya menyokong gambar resit, bukan PDF.', heic_fail: 'Gagal menukar gambar HEIC kepada JPEG.', ocr_loading: 'Memuat enjin OCR...', ocr_scanning: 'Mengimbas',
     ocr_pdf: 'OCR hanya untuk gambar, bukan PDF.', ocr_lib: 'Pustaka OCR belum dimuat. Sambung ke internet dan muat semula.',
     ocr_fail: 'Imbasan OCR gagal. Cuba gambar yang lebih jelas.', ocr_none: 'Tiada maklumat dapat dikenal pasti. Cuba gambar yang lebih jelas.',
     ocr_done: 'Imbasan siap. Sila semak maklumat sebelum simpan.',
@@ -1372,7 +1374,7 @@ const I18N = {
     by_category: 'Expenses by category', by_payment: 'Expenses by payment method', no_expense: 'No expenses for this period.',
     add_receipt: 'Add receipt', scan_info_sub: 'Take a photo, pick from gallery, attach PDF, or enter transaction details manually.',
     scan_title: 'Take receipt photo', scan_sub: 'Select an image to attach to the transaction form',
-    ocr_btn: 'Scan OCR', ocr_scan_receipt: 'OCR Scanner', ai_scan_receipt: 'AI Scanner (Gemini)', ai_scanning: 'AI is analyzing the receipt...', ai_scan_done: 'AI scan complete. Please review the details before saving.', ai_scan_none: 'AI could not identify the receipt details. Try a clearer image.', ai_scan_fail: 'AI scan failed. Please try again.', ai_scan_auth: 'Please sign in again to use the AI Scanner.', ai_scan_pdf: 'AI Scanner supports receipt images only, not PDF files.', heic_fail: 'Could not convert the HEIC image to JPEG.', ocr_loading: 'Loading OCR engine...', ocr_scanning: 'Scanning',
+    ocr_btn: 'Scan OCR', ai_btn: 'AI Scan', ai_busy: 'Analyzing...', ocr_scan_receipt: 'OCR Scanner', ai_scan_receipt: 'AI Scanner (Gemini)', ai_scanning: 'AI is analyzing the receipt...', ai_scan_done: 'AI scan complete. Please review the details before saving.', ai_scan_none: 'AI could not identify the receipt details. Try a clearer image.', ai_scan_fail: 'AI scan failed. Please try again.', ai_scan_auth: 'Please sign in again to use the AI Scanner.', ai_scan_pdf: 'AI Scanner supports receipt images only, not PDF files.', heic_fail: 'Could not convert the HEIC image to JPEG.', ocr_loading: 'Loading OCR engine...', ocr_scanning: 'Scanning',
     ocr_pdf: 'OCR works on images only, not PDF.', ocr_lib: 'OCR library not loaded. Connect to the internet and reload.',
     ocr_fail: 'OCR scan failed. Try a clearer image.', ocr_none: 'Could not detect any details. Try a clearer image.',
     ocr_done: 'Scan complete. Please review the details before saving.',
@@ -2807,15 +2809,32 @@ async function handleAiFile(file) {
   await runGeminiReceiptScan(file);
 }
 
+// Butang AI dalam sheet: imbas lampiran sedia ada, atau pilih gambar baharu jika tiada
+async function aiFromSheet() {
+  if (aiScanBusy) return;
+  const src = await ocrSourceBlob();
+  if (src === 'pdf') return toast(t('ai_scan_pdf'));
+  if (!src) return $('file-ai').click();
+  runGeminiReceiptScan(src);
+}
+
+// Kemas kini butang AI di halaman Imbas DAN di dalam sheet Tambah/Edit
+function setAiBusy(on) {
+  [
+    { btn: $('ai-scan-btn'), label: $('ai-scan-btn')?.querySelector('span'), idle: 'ai_scan_receipt', busy: 'ai_scanning' },
+    { btn: $('ai-btn'), label: $('ai-btn-label'), idle: 'ai_btn', busy: 'ai_busy' },
+  ].forEach(({ btn, label, idle, busy }) => {
+    if (btn) btn.disabled = on;
+    if (label) label.textContent = t(on ? busy : idle);
+  });
+}
+
 async function runGeminiReceiptScan(blob) {
   if (aiScanBusy || !blob) return;
   if (!currentAuthUser) return toast(t('ai_scan_auth'));
 
-  const btn = $('ai-scan-btn');
-  const oldLabel = btn?.querySelector('[data-i18n="ai_scan_receipt"]');
   aiScanBusy = true;
-  if (btn) btn.disabled = true;
-  if (oldLabel) oldLabel.textContent = t('ai_scanning');
+  setAiBusy(true);
   toast(t('ai_scanning'), { ms: 2500 });
 
   try {
@@ -2861,8 +2880,7 @@ async function runGeminiReceiptScan(blob) {
     toast(t('ai_scan_fail'), { ms: 4000 });
   } finally {
     aiScanBusy = false;
-    if (btn) btn.disabled = false;
-    if (oldLabel) oldLabel.textContent = t('ai_scan_receipt');
+    setAiBusy(false);
   }
 }
 
