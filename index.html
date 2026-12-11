@@ -221,6 +221,10 @@ textarea { resize: none; }
 .upload-area h2 { font-size: 18px; font-weight: 600; margin-bottom: 6px; color: var(--text-main); }
 .upload-area p { color: var(--text-muted); font-size: 14px; }
 .upload-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.scan-ai-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 14px; }
+.scan-ai-actions .btn { min-height: 48px; padding: 11px 8px; font-size: 13px; gap: 6px; }
+.scan-ai-actions .btn .ic { width: 18px; height: 18px; flex-shrink: 0; }
+@media (max-width: 360px) { .scan-ai-actions { grid-template-columns: 1fr; } }
 .action-btn { background-color: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); padding: 14px 10px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 500; }
 .action-btn .ic { color: var(--primary); }
 
@@ -689,11 +693,11 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
         <div class="auth-legal">
           <div class="auth-legal-links">
             <a href="term.html" target="_blank" rel="noopener">Terma &amp; Syarat</a>
-            <a href="privacy.html" target="_blank" rel="noopener">Dasar Privasi</a>
+            <a href="privacy.html" target="_blank" rel="noopener" data-i18n="legal_privacy">Privacy Policy</a>
           </div>
           <label class="auth-ack" for="auth-legal-accepted">
             <input type="checkbox" id="auth-legal-accepted" />
-            <span>Saya telah membaca dan memahami Terma &amp; Syarat serta Dasar Privasi.</span>
+            <span data-i18n="legal_ack">I have read and understood the Terms &amp; Conditions and Privacy Policy.</span>
           </label>
         </div>
       </div>
@@ -927,9 +931,14 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
             <h2 data-i18n="scan_title"></h2>
             <p data-i18n="scan_sub"></p>
           </section>
-          <button class="btn btn-primary btn-block" id="ocr-scan-btn" style="margin-top: 14px; padding: 14px 16px" onclick="$('file-ocr').click()">
-            <svg class="ic"><use href="#i-scan" /></svg><span data-i18n="ocr_scan_receipt"></span>
-          </button>
+          <div class="scan-ai-actions">
+            <button class="btn btn-primary" id="ocr-scan-btn" onclick="$('file-ocr').click()">
+              <svg class="ic"><use href="#i-scan" /></svg><span data-i18n="ocr_scan_receipt"></span>
+            </button>
+            <button class="btn btn-primary" id="ai-scan-btn" onclick="$('file-ai').click()">
+              <svg class="ic"><use href="#i-sparkles" /></svg><span data-i18n="ai_scan_receipt"></span>
+            </button>
+          </div>
           <div class="upload-actions">
             <button class="action-btn" onclick="openSheet()">
               <svg class="ic ic-lg"><use href="#i-pencil" /></svg><span data-i18n="manual"></span>
@@ -945,6 +954,7 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
           <input type="file" id="file-gallery" accept="image/*,.heic,.heif,image/heic,image/heif" hidden />
           <input type="file" id="file-pdf" accept="application/pdf" hidden />
           <input type="file" id="file-ocr" accept="image/*,.heic,.heif" hidden />
+          <input type="file" id="file-ai" accept="image/*,.heic,.heif" hidden />
         </main>
 
         <!-- ===== SETTINGS ===== -->
@@ -1043,17 +1053,17 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
           </div>
 
           <div id="admin-password-box" hidden>
-            <div class="section-title">Keselamatan Admin</div>
+            <div class="section-title" data-i18n="admin_security">Admin Security</div>
             <div class="card">
               <div class="setting-row">
                 <input
                   type="password"
                   id="admin-new-password"
-                  placeholder="Password baharu (minimum 8 aksara)"
+                  placeholder="New password (minimum 8 characters)" data-i18n-placeholder="admin_password_ph"
                   autocomplete="new-password"
                 />
                 <button type="button" class="btn btn-primary" id="admin-set-password">
-                  Simpan Password
+                  <span data-i18n="admin_save_password">Save Password</span>
                 </button>
               </div>
               <div id="admin-password-message"></div>
@@ -1276,14 +1286,14 @@ const I18N = {
     by_category: 'Perbelanjaan mengikut kategori', by_payment: 'Perbelanjaan mengikut cara pembayaran', no_expense: 'Tiada perbelanjaan untuk tempoh ini.',
     add_receipt: 'Tambah resit', scan_info_sub: 'Ambil gambar resit, pilih dari galeri, lampirkan PDF, atau isi maklumat transaksi secara manual.',
     scan_title: 'Ambil gambar resit', scan_sub: 'Pilih gambar untuk dilampirkan dalam borang transaksi',
-    ocr_btn: 'Imbas OCR', ocr_scan_receipt: 'Imbas resit (OCR)', ocr_loading: 'Memuat enjin OCR...', ocr_scanning: 'Mengimbas',
+    ocr_btn: 'Imbas OCR', ocr_scan_receipt: 'Scanner OCR', ai_scan_receipt: 'Scanner AI (Gemini)', ai_scanning: 'AI sedang menganalisis resit...', ai_scan_done: 'Imbasan AI selesai. Sila semak maklumat sebelum simpan.', ai_scan_none: 'AI tidak dapat mengenal pasti maklumat resit. Cuba gambar yang lebih jelas.', ai_scan_fail: 'Imbasan AI gagal. Sila cuba lagi.', ai_scan_auth: 'Sila log masuk semula untuk menggunakan Scanner AI.', ai_scan_pdf: 'Scanner AI hanya menyokong gambar resit, bukan PDF.', heic_fail: 'Gagal menukar gambar HEIC kepada JPEG.', ocr_loading: 'Memuat enjin OCR...', ocr_scanning: 'Mengimbas',
     ocr_pdf: 'OCR hanya untuk gambar, bukan PDF.', ocr_lib: 'Pustaka OCR belum dimuat. Sambung ke internet dan muat semula.',
     ocr_fail: 'Imbasan OCR gagal. Cuba gambar yang lebih jelas.', ocr_none: 'Tiada maklumat dapat dikenal pasti. Cuba gambar yang lebih jelas.',
     ocr_done: 'Imbasan siap. Sila semak maklumat sebelum simpan.',
     manual: 'Manual', gallery: 'Galeri', title_settings: 'Tetapan', settings_sub: 'Tetapan aplikasi (Mod Frontend)', sec_general: 'Umum',
     theme: 'Tema', theme_light: 'Cerah', theme_dark: 'Gelap', theme_auto: 'Auto (ikut peranti)', theme_night: 'Jadual (malam 7 mlm - 7 pagi)', palette_day: 'Warna tema siang', palette_night: 'Warna tema malam', bg_image: 'Gambar latar', bg_choose: 'Pilih dari galeri', bg_remove: 'Buang', bg_dim: 'Kekuatan lapisan', bg_err: 'Gambar tidak dapat digunakan.',
     language: 'Bahasa', zoom_label: 'Saiz paparan',
-    auth_aria: 'Log masuk', auth_sub: 'Log masuk untuk meneruskan ke aplikasi. Data resit kekal disimpan dalam pelayar ini.', auth_google: 'Teruskan dengan Google',
+    legal_terms: 'Terma & Syarat', legal_privacy: 'Dasar Privasi', legal_ack: 'Saya telah membaca dan memahami Terma & Syarat serta Dasar Privasi.', legal_required: 'Sila baca Terma & Syarat dan Dasar Privasi, kemudian tandakan kotak pengesahan sebelum log masuk.', legal_session_required: 'Sila sahkan bahawa anda telah membaca Terma & Syarat dan Dasar Privasi sebelum meneruskan.', admin_security: 'Keselamatan Admin', admin_password_ph: 'Kata laluan baharu (minimum 8 aksara)', admin_save_password: 'Simpan Kata Laluan', admin_denied: 'Akses tidak dibenarkan.', admin_password_short: 'Kata laluan mesti sekurang-kurangnya 8 aksara.', admin_saving: 'Sedang menyimpan kata laluan...', admin_saved: 'Kata laluan Admin berjaya disimpan!', auth_aria: 'Log masuk', auth_sub: 'Log masuk untuk meneruskan ke aplikasi. Data resit kekal disimpan dalam pelayar ini.', auth_google: 'Teruskan dengan Google',
     auth_or: 'atau guna e-mel', auth_email_label: 'E-mel anda', auth_email_ph: 'email@contoh.com', auth_send: 'Hantar pautan log masuk',
     auth_note: 'Tiada kata laluan diperlukan. Akaun baharu dicipta secara automatik jika e-mel belum didaftarkan.',
     auth_opening_google: 'Membuka log masuk Google...', auth_invalid_email: 'Sila masukkan alamat e-mel yang sah.', auth_sending: 'Menghantar pautan log masuk...',
@@ -1362,14 +1372,14 @@ const I18N = {
     by_category: 'Expenses by category', by_payment: 'Expenses by payment method', no_expense: 'No expenses for this period.',
     add_receipt: 'Add receipt', scan_info_sub: 'Take a photo, pick from gallery, attach PDF, or enter transaction details manually.',
     scan_title: 'Take receipt photo', scan_sub: 'Select an image to attach to the transaction form',
-    ocr_btn: 'Scan OCR', ocr_scan_receipt: 'Scan receipt (OCR)', ocr_loading: 'Loading OCR engine...', ocr_scanning: 'Scanning',
+    ocr_btn: 'Scan OCR', ocr_scan_receipt: 'OCR Scanner', ai_scan_receipt: 'AI Scanner (Gemini)', ai_scanning: 'AI is analyzing the receipt...', ai_scan_done: 'AI scan complete. Please review the details before saving.', ai_scan_none: 'AI could not identify the receipt details. Try a clearer image.', ai_scan_fail: 'AI scan failed. Please try again.', ai_scan_auth: 'Please sign in again to use the AI Scanner.', ai_scan_pdf: 'AI Scanner supports receipt images only, not PDF files.', heic_fail: 'Could not convert the HEIC image to JPEG.', ocr_loading: 'Loading OCR engine...', ocr_scanning: 'Scanning',
     ocr_pdf: 'OCR works on images only, not PDF.', ocr_lib: 'OCR library not loaded. Connect to the internet and reload.',
     ocr_fail: 'OCR scan failed. Try a clearer image.', ocr_none: 'Could not detect any details. Try a clearer image.',
     ocr_done: 'Scan complete. Please review the details before saving.',
     manual: 'Manual', gallery: 'Gallery', title_settings: 'Settings', settings_sub: 'App settings (Frontend Mode)', sec_general: 'General',
     theme: 'Theme', theme_light: 'Light', theme_dark: 'Dark', theme_auto: 'Auto (follow device)', theme_night: 'Schedule (dark 7 pm - 7 am)', palette_day: 'Day theme colour', palette_night: 'Night theme colour', bg_image: 'Background image', bg_choose: 'Choose from gallery', bg_remove: 'Remove', bg_dim: 'Overlay strength', bg_err: 'Could not use this image.',
     language: 'Language', zoom_label: 'Display size',
-    auth_aria: 'Log in', auth_sub: 'Log in to continue to the app. Your receipt data stays saved in this browser.', auth_google: 'Continue with Google',
+    legal_terms: 'Terms & Conditions', legal_privacy: 'Privacy Policy', legal_ack: 'I have read and understood the Terms & Conditions and Privacy Policy.', legal_required: 'Please read the Terms & Conditions and Privacy Policy, then tick the confirmation box before signing in.', legal_session_required: 'Please confirm that you have read the Terms & Conditions and Privacy Policy before continuing.', admin_security: 'Admin Security', admin_password_ph: 'New password (minimum 8 characters)', admin_save_password: 'Save Password', admin_denied: 'Access denied.', admin_password_short: 'Password must be at least 8 characters.', admin_saving: 'Saving password...', admin_saved: 'Admin password saved successfully!', auth_aria: 'Log in', auth_sub: 'Log in to continue to the app. Your receipt data stays saved in this browser.', auth_google: 'Continue with Google',
     auth_or: 'or use email', auth_email_label: 'Your email', auth_email_ph: 'email@example.com', auth_send: 'Send login link',
     auth_note: 'No password needed. A new account is created automatically if the email is not registered yet.',
     auth_opening_google: 'Opening Google sign-in...', auth_invalid_email: 'Please enter a valid email address.', auth_sending: 'Sending login link...',
@@ -2616,7 +2626,7 @@ async function handleFile(file, withOcr = false) {
   if (!file) return;
   if (file.size > 10 * 1024 * 1024) { toast(t('file_too_big')); return; }
   try { file = await heicToJpeg(file); }
-  catch (e) { return toast('Gagal menukar HEIC kepada JPEG.'); }
+  catch (e) { return toast(t('heic_fail')); }
   if (!$('sheet').classList.contains('open')) openSheet(null, file); else setPendingFile(file);
   if (!withOcr) toast(t('file_attached'));
   else if (isPdfFile(file)) toast(t('ocr_pdf'));
@@ -2757,6 +2767,102 @@ async function runOcr(blob) {
     ocrBusy = false;
     btn.disabled = false;
     label.textContent = t('ocr_btn');
+  }
+}
+
+
+// ---------- AI SCANNER (Gemini melalui Supabase Edge Function) ----------
+let aiScanBusy = false;
+
+async function aiImageToBase64(blob) {
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = reject;
+      image.src = url;
+    });
+    const scale = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    let dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+    if (dataUrl.length > 5_500_000) dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+    return dataUrl.split(',')[1];
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function handleAiFile(file) {
+  if (!file) return;
+  if (file.size > 10 * 1024 * 1024) return toast(t('file_too_big'));
+  try { file = await heicToJpeg(file); }
+  catch (e) { return toast(t('heic_fail')); }
+  if (isPdfFile(file)) return toast(t('ai_scan_pdf'));
+  if (!$('sheet').classList.contains('open')) openSheet(null, file);
+  else setPendingFile(file);
+  await runGeminiReceiptScan(file);
+}
+
+async function runGeminiReceiptScan(blob) {
+  if (aiScanBusy || !blob) return;
+  if (!currentAuthUser) return toast(t('ai_scan_auth'));
+
+  const btn = $('ai-scan-btn');
+  const oldLabel = btn?.querySelector('[data-i18n="ai_scan_receipt"]');
+  aiScanBusy = true;
+  if (btn) btn.disabled = true;
+  if (oldLabel) oldLabel.textContent = t('ai_scanning');
+  toast(t('ai_scanning'), { ms: 2500 });
+
+  try {
+    const imageBase64 = await aiImageToBase64(blob);
+    const { data, error } = await supabaseClient.functions.invoke('receipt-scanner-ai', {
+      body: {
+        imageBase64,
+        mimeType: 'image/jpeg',
+        language: currentLang
+      }
+    });
+    if (error) {
+      console.error('Gemini Edge Function error:', error);
+      throw new Error(error.message || 'Edge Function request failed');
+    }
+    const result = data?.receipt || data;
+    let found = 0;
+
+    const merchant = String(result?.merchant_name || '').trim();
+    const amount = Number(result?.total_amount);
+    const date = String(result?.receipt_date || '').trim();
+
+    if (merchant && !$('f-merchant').value.trim()) {
+      $('f-merchant').value = merchant;
+      found++;
+      if (!catTouched) applyLearned();
+    }
+    if (Number.isFinite(amount) && amount >= 0 && !$('f-amount').value) {
+      $('f-amount').value = amount.toFixed(2);
+      found++;
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && !$('f-date').dataset.userEdited) {
+      $('f-date').value = date;
+      found++;
+    }
+    if (result?.notes && !$('f-notes').value.trim()) {
+      $('f-notes').value = String(result.notes).slice(0, 500);
+    }
+
+    toast(t(found ? 'ai_scan_done' : 'ai_scan_none'), { ms: 4000 });
+  } catch (e) {
+    console.error('Scanner AI gagal:', e);
+    toast(t('ai_scan_fail'), { ms: 4000 });
+  } finally {
+    aiScanBusy = false;
+    if (btn) btn.disabled = false;
+    if (oldLabel) oldLabel.textContent = t('ai_scan_receipt');
   }
 }
 
@@ -3814,6 +3920,7 @@ function init() {
   $('f-category').addEventListener('change', () => { catTouched = true; });
   ['file-camera', 'file-gallery', 'file-pdf'].forEach((id) => $(id).addEventListener('change', (e) => { handleFile(e.target.files[0]); e.target.value = ''; }));
   $('file-ocr').addEventListener('change', (e) => { handleFile(e.target.files[0], true); e.target.value = ''; });
+  $('file-ai').addEventListener('change', (e) => { handleAiFile(e.target.files[0]); e.target.value = ''; });
   $('import-file').addEventListener('change', (e) => { importCSVFile(e.target.files[0]); e.target.value = ''; });
   $('bg-choose').addEventListener('click', () => $('bg-file').click());
   $('bg-file').addEventListener('change', (e) => { loadBgFile(e.target.files[0]); e.target.value = ''; });
@@ -3930,7 +4037,7 @@ function showAuthGate(message = '') {
 async function startAppForSession(session, recordLogin = false) {
   if (!session?.user || appStarted) return;
   if (!hasAcceptedLegal()) {
-    showAuthGate('Sila sahkan bahawa anda telah membaca Terma & Syarat dan Dasar Privasi sebelum meneruskan.');
+    showAuthGate(t('legal_session_required'));
     return;
   }
 
@@ -4045,7 +4152,7 @@ function updateLegalLoginState() {
 }
 function requireLegalAcceptance() {
   if (legalCheckbox.checked && hasAcceptedLegal()) return true;
-  $('auth-message').textContent = 'Sila baca Terma & Syarat dan Dasar Privasi, kemudian tandakan kotak pengesahan sebelum log masuk.';
+  $('auth-message').textContent = t('legal_required');
   legalCheckbox.focus();
   return false;
 }
@@ -4108,17 +4215,17 @@ $('admin-set-password').addEventListener('click', async () => {
   const message = $('admin-password-message');
 
   if ((currentAuthUser?.email || '').toLowerCase() !== 'eaydellira@gmail.com') {
-    message.textContent = 'Akses tidak dibenarkan.';
+    message.textContent = t('admin_denied');
     return;
   }
 
   if (password.length < 8) {
-    message.textContent = 'Password mesti sekurang-kurangnya 8 aksara.';
+    message.textContent = t('admin_password_short');
     return;
   }
 
   $('admin-set-password').disabled = true;
-  message.textContent = 'Sedang menyimpan password...';
+  message.textContent = t('admin_saving');
 
   const { error } = await supabaseClient.auth.updateUser({ password });
 
@@ -4128,7 +4235,7 @@ $('admin-set-password').addEventListener('click', async () => {
     message.textContent = error.message;
   } else {
     $('admin-new-password').value = '';
-    message.textContent = 'Password Admin berjaya disimpan!';
+    message.textContent = t('admin_saved');
   }
 });
 
