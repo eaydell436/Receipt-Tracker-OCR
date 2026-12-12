@@ -995,6 +995,11 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
             </div>
           </div>
 
+          <div class="cal-day-add" id="summary-quick-add">
+            <button type="button" class="btn" data-add="income"><svg class="ic ic-sm"><use href="#i-trend-up" /></svg><span data-i18n="cal_add_inc"></span></button>
+            <button type="button" class="btn" data-add="expense"><svg class="ic ic-sm"><use href="#i-trend-down" /></svg><span data-i18n="cal_add_exp"></span></button>
+          </div>
+
           <div class="chips" id="preset-chips">
             <button type="button" class="chip" data-preset="month" data-i18n="preset_month"></button>
             <button type="button" class="chip" data-preset="last" data-i18n="preset_last"></button>
@@ -4014,10 +4019,7 @@ function renderCalendarDay() {
           </div>`;
         }).join('')}</div>`
       : `<p class="muted" style="padding:6px 0">${esc(t('cal_empty'))}</p>`}
-    <div class="cal-day-add">
-      <button type="button" class="btn" data-add="income">${ico('trend-up', 'ic-sm')}<span>${esc(t('cal_add_inc'))}</span></button>
-      <button type="button" class="btn" data-add="expense">${ico('trend-down', 'ic-sm')}<span>${esc(t('cal_add_exp'))}</span></button>
-    </div>`;
+`;
 }
 
 // ==========================================
@@ -4786,12 +4788,13 @@ function init() {
   $('cal-day').addEventListener('click', (e) => {
     const it = e.target.closest('.receipt-item');
     if (it) return openSheet(it.dataset.id);
+  });
+  $('summary-quick-add').addEventListener('click', (e) => {
     const add = e.target.closest('[data-add]');
-    if (add && calSel) {
-      openSheet();
-      setType(add.dataset.add);
-      $('f-date').value = calSel;
-    }
+    if (!add) return;
+    openSheet();
+    setType(add.dataset.add);
+    if (calSel) $('f-date').value = calSel;
   });
 
   // Tarik dari atas untuk segar semula paparan
