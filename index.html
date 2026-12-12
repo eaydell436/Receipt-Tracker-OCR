@@ -705,6 +705,20 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
 .personal-cat-item{display:flex;align-items:center;gap:8px;font-size:13px}
 .personal-cat-item .budget{margin-left:auto;color:var(--text-muted);font-size:11px}
 .personal-cat-empty{font-size:12px;color:var(--text-muted);padding:6px 0 4px 28px}
+.tax-cat-pick{padding:8px 0 10px 28px}
+.tax-cat-pick select{width:100%}
+.cls-card{padding:16px;margin-bottom:12px}
+.cls-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}
+.cls-title{font-size:14px;font-weight:600;color:var(--text-main)}
+.cls-sub{font-size:12px;color:var(--text-muted);margin-top:2px}
+.cls-total{font-size:18px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cls-note{font-size:11px;color:var(--text-muted);line-height:1.5;margin:2px 0 8px}
+.cls-records{border-top:1px solid var(--border-color);margin-top:8px;padding-top:6px}
+.cls-records summary{cursor:pointer;font-size:12px;color:var(--text-muted);padding:6px 0}
+.cls-rec{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-color);cursor:pointer;font-size:13px}
+.cls-rec .n{font-weight:600;color:var(--text-main)}
+.cls-rec .s{font-size:11px;color:var(--text-muted);margin-top:2px}
+.cls-rec .a{white-space:nowrap;font-variant-numeric:tabular-nums}
 .personal-cat-admin{border-top:1px solid var(--border-color);padding-top:12px;margin-top:12px}
 .personal-cat-admin .row{display:grid;grid-template-columns:1fr 110px;gap:8px;margin:8px 0}
 .personal-cat-admin input{min-width:0}
@@ -923,6 +937,9 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
           <div class="section-title" data-i18n="sec_budget"></div>
           <div class="card" style="padding-top: 14px"><div id="dash-budget"></div></div>
 
+          <div class="section-title">Ringkasan Mengikut Jenis Kategori</div>
+          <div id="dash-classify"></div>
+
           <div class="section-title" data-i18n="by_category"></div>
           <div id="dash-breakdown"></div>
           <div class="section-title" data-i18n="by_payment"></div>
@@ -1041,7 +1058,7 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
           <p class="muted tax-filter-hint" id="tax-filter-hint">Paparan semua kategori pelepasan. Nilai resit ialah padanan awal dan belum mengesahkan kelayakan.</p>
           <div id="tax-relief-list"></div>
           <div class="section-title">Senarai resit berkaitan cukai</div>
-          <p class="muted tax-help">Kategori resit dipadankan terus dengan kategori pelepasan cukai. Pilih kategori yang tepat semasa menambah atau mengedit resit. Kelayakan sebenar masih perlu disahkan. Resit pendapatan tidak dipaparkan.</p>
+          <p class="muted tax-help">Kategori resit dipadankan terus dengan kategori pelepasan cukai. Tick Kategori Pelepasan Cukai dan pilih kategori yang tepat semasa menambah atau mengedit resit. Hanya resit yang ditick untuk cukai dipaparkan di sini. Kelayakan sebenar masih perlu disahkan. Resit pendapatan tidak dipaparkan.</p>
           <div id="tax-receipt-list"></div>
           <div class="tax-source">Rujukan: HASiL, “Pelepasan Cukai Individu Pemastautin Tahun Taksiran 2026” (dikemas kini 1 Disember 2026). <a href="https://www.hasil.gov.my/wp-content/uploads/Pelepasan-Cukai-TT2026.pdf" target="_blank" rel="noopener">Lihat dokumen rasmi</a>.</div>
         </main>
@@ -1227,20 +1244,23 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
               <input type="date" id="f-date" />
             </div>
           </div>
-          <div class="field">
-            <label for="f-category" data-i18n="category_label"></label>
-            <select id="f-category"></select>
+          <div class="field" id="income-category-field" style="display:none">
+            <label for="f-income-category">Kategori Pendapatan</label>
+            <select id="f-income-category"></select>
           </div>
           <section class="receipt-classification" id="receipt-classification">
             <h3>Kategori Perbelanjaan Resit</h3>
-            <div class="hint">Wajib pilih sekurang-kurangnya satu kategori. Anda boleh memilih kedua-duanya.</div>
+            <div class="hint">Wajib tick sekurang-kurangnya satu kategori utama. Anda boleh tick kedua-duanya.</div>
             <div class="class-option">
-              <input type="checkbox" id="receipt-tax-category" checked />
-              <label for="receipt-tax-category"><strong>Kategori Pelepasan Cukai</strong><small>Gunakan kategori resit di atas untuk rekod dan semakan pelepasan cukai.</small></label>
+              <input type="checkbox" id="receipt-tax-category" />
+              <label for="receipt-tax-category"><strong>Kategori Pelepasan Cukai</strong><small>Tick untuk pilih kategori pelepasan cukai (rujukan HASiL).</small></label>
+            </div>
+            <div id="receipt-tax-category-wrap" class="tax-cat-pick" hidden>
+              <select id="f-tax-category" aria-label="Kategori pelepasan cukai"></select>
             </div>
             <div class="class-option">
               <input type="checkbox" id="receipt-personal-category" />
-              <label for="receipt-personal-category"><strong>Kategori Perbelanjaan Peribadi</strong><small>Pilih kategori tambahan yang anda cipta dalam Tetapan.</small></label>
+              <label for="receipt-personal-category"><strong>Kategori Perbelanjaan Peribadi</strong><small>Tick untuk pilih kategori peribadi yang anda cipta dalam Tetapan.</small></label>
             </div>
             <div id="receipt-personal-category-list" class="personal-cat-list" hidden></div>
             <div id="receipt-category-error" class="personal-cat-empty" style="color:var(--danger)" hidden>Sila pilih sekurang-kurangnya satu kategori.</div>
@@ -1864,6 +1884,8 @@ function saveReceiptCategoryHistory(receipt) {
     const history = JSON.parse(localStorage.getItem(key) || '{}');
     history[receipt.id] = {
       expense_category_types: Array.isArray(receipt.expense_category_types) ? receipt.expense_category_types : [],
+      tax_category: receipt.tax_category || null,
+      personal_category_names: receipt.personal_category_names || {},
       personal_categories: Array.isArray(receipt.personal_categories) ? receipt.personal_categories : [],
       updated_at: new Date().toISOString()
     };
@@ -1871,6 +1893,7 @@ function saveReceiptCategoryHistory(receipt) {
   } catch (e) { console.warn('Tidak dapat menyimpan sejarah pilihan kategori:', e); }
 }
 function syncReceiptCategoryVisibility(selected = []) {
+  $('receipt-tax-category-wrap').hidden = !$('receipt-tax-category').checked;
   const personal = $('receipt-personal-category').checked;
   $('receipt-personal-category-list').hidden = !personal;
   renderReceiptPersonalCategoryChoices(selected);
@@ -1878,8 +1901,8 @@ function syncReceiptCategoryVisibility(selected = []) {
 
 
 document.addEventListener('change', (event) => {
-  if (event.target?.id === 'receipt-personal-category') {
-    syncReceiptCategoryVisibility();
+  if (event.target?.id === 'receipt-personal-category' || event.target?.id === 'receipt-tax-category') {
+    syncReceiptCategoryVisibility(selectedPersonalExpenseCategories());
   }
   if (event.target?.id === 'receipt-tax-category' || event.target?.id === 'receipt-personal-category') {
     $('receipt-category-error').hidden = $('receipt-tax-category').checked || $('receipt-personal-category').checked;
@@ -1924,6 +1947,22 @@ const DEFAULT_CATS = [
   { name: 'Perbelanjaan Lain (Semak Kelayakan)', icon: 'tag' },
 ];
 const FALLBACK_CAT = 'Perbelanjaan Lain (Semak Kelayakan)';
+const INCOME_CATS = ['Gaji', 'Pendapatan Lain'];
+const taxCatList = () => allCats().filter((c) => !INCOME_CATS.includes(c.name));
+// Jenis kategori resit: ['tax'], ['personal'] atau kedua-duanya. Resit lama tanpa rekod dianggap 'tax'.
+const receiptTypes = (r) => r.type === 'income' ? [] : (Array.isArray(r.expense_category_types) && r.expense_category_types.length ? r.expense_category_types : ['tax']);
+const receiptTaxCat = (r) => receiptTypes(r).includes('tax') ? (r.tax_category || r.category || FALLBACK_CAT) : '';
+const receiptPersonalIds = (r) => receiptTypes(r).includes('personal') && Array.isArray(r.personal_categories) ? r.personal_categories : [];
+// Nama disimpan bersama resit (snapshot) supaya sejarah tidak berubah jika kategori dipadam / ditukar nama.
+const receiptPersonalName = (r, id) => r.personal_category_names?.[id] || personalExpenseCategories.find((c) => c.id === id)?.name || 'Kategori dipadam';
+const receiptCatText = (r) => {
+  if (r.type === 'income') return catLabel(r.category);
+  const parts = [];
+  const tc = receiptTaxCat(r);
+  if (tc) parts.push(catLabel(tc));
+  receiptPersonalIds(r).forEach((id) => parts.push(receiptPersonalName(r, id)));
+  return parts.join(' · ') || catLabel(r.category);
+};
 const CAT_ICONS = [
   'utensils', 'receipt', 'bed', 'car', 'bag', 'heart-pulse', 'wallet', 'package', 'tag', 'coffee', 'home', 'zap', 'plane', 'gift', 'book',
   'phone', 'briefcase', 'credit-card', 'banknote', 'landmark',
@@ -2589,7 +2628,7 @@ function applyLang(lang) {
   $('theme-select').value = themeMode;
   renderPalettePickers();
   $('sheet-title').textContent = editingId ? t('sheet_edit') : t('sheet_add');
-  fillCategorySelects($('f-category').value);
+  fillCategorySelects($('f-tax-category').value);
   fillPaymentSelect($('f-payment').value);
   renderImagePreview(); renderHistory(); renderDashboard();
   renderCategorySettings(); renderPaymentSettings();
@@ -2669,7 +2708,7 @@ const TAX_RELIEFS = [
 ];
 TAX_RELIEFS.forEach(x => { TAX_RELIEF_BY_ID[x.id] = x; });
 const taxMoney = (n) => money(Number(n) || 0);
-function reliefIdForReceipt(r) { return TAX_CATEGORY_TO_RELIEF[r.category] || ''; }
+function reliefIdForReceipt(r) { return TAX_CATEGORY_TO_RELIEF[receiptTaxCat(r)] || ''; }
 
 // Migrasi kategori lama kepada set kategori cukai lalai. Resit sedia ada dikekalkan.
 function migrateToTaxCategories() {
@@ -2715,7 +2754,7 @@ function setTaxYear(v) {
   renderTax();
 }
 function taxYearReceipts() {
-  return receipts.filter(r => (r.type || 'expense') === 'expense' && String(r.receipt_date || '').startsWith(String(taxYear)));
+  return receipts.filter(r => (r.type || 'expense') === 'expense' && receiptTypes(r).includes('tax') && String(r.receipt_date || '').startsWith(String(taxYear)));
 }
 
 let taxFilter = 'all';
@@ -2785,13 +2824,13 @@ function renderTax() {
   const receiptWrap = $('tax-receipt-list');
   const sorted = [...list].sort((a,b) => String(b.receipt_date).localeCompare(String(a.receipt_date)));
   if (!sorted.length) {
-    receiptWrap.innerHTML = `<div class="tax-empty">Belum ada resit perbelanjaan bagi Tahun Taksiran ${esc(taxYear)}. Tambah atau imbas resit dan pilih kategori yang berkaitan untuk melihat padanan di sini.</div>`;
+    receiptWrap.innerHTML = `<div class="tax-empty">Belum ada resit perbelanjaan bagi Tahun Taksiran ${esc(taxYear)}. Tambah atau imbas resit, tick Kategori Pelepasan Cukai dan pilih kategori untuk melihat padanan di sini.</div>`;
     return;
   }
   receiptWrap.innerHTML = sorted.map(r => {
     const reliefId = reliefIdForReceipt(r);
     const relief = TAX_RELIEF_BY_ID[reliefId];
-    return `<div class="tax-receipt-row"><div class="tax-receipt-top"><div><div class="tax-receipt-name">${esc(r.merchant_name || 'Perbelanjaan')}</div><div class="tax-receipt-sub">${esc(formatDate(r.receipt_date))} · ${esc(catLabel(r.category || ''))}</div></div><div class="tax-receipt-amount">${taxMoney(r.total_amount)}</div></div><div class="tax-note">${relief ? `Dipadankan terus: ${esc(relief.name)} · Had rujukan ${taxMoney(relief.cap)}. Kelayakan sebenar perlu disahkan.` : 'Tidak dipadankan dengan pelepasan khusus. Semak kategori dan syarat HASiL.'}</div></div>`;
+    return `<div class="tax-receipt-row"><div class="tax-receipt-top"><div><div class="tax-receipt-name">${esc(r.merchant_name || 'Perbelanjaan')}</div><div class="tax-receipt-sub">${esc(formatDate(r.receipt_date))} · ${esc(catLabel(receiptTaxCat(r)))}</div></div><div class="tax-receipt-amount">${taxMoney(r.total_amount)}</div></div><div class="tax-note">${relief ? `Dipadankan terus: ${esc(relief.name)} · Had rujukan ${taxMoney(relief.cap)}. Kelayakan sebenar perlu disahkan.` : 'Tidak dipadankan dengan pelepasan khusus. Semak kategori dan syarat HASiL.'}</div></div>`;
   }).join('');
 }
 
@@ -2804,10 +2843,12 @@ const sortReceipts = () =>
 // ==========================================
 function fillCategorySelects(sel) {
   const opts = allCats().map((c) => `<option value="${esc(c.name)}">${esc(catLabel(c.name))}</option>`).join('');
-  const f = $('f-category');
-  f.innerHTML = opts;
-  if (sel && allCats().some((c) => c.name === sel)) f.value = sel;
-  else if (sel) { f.insertAdjacentHTML('beforeend', `<option value="${esc(sel)}">${esc(sel)}</option>`); f.value = sel; }
+  const taxOpts = taxCatList().map((c) => `<option value="${esc(c.name)}">${esc(catLabel(c.name))}</option>`).join('');
+  const f = $('f-tax-category');
+  const keep = (sel === undefined || sel === null) ? f.value : sel;
+  f.innerHTML = `<option value="">— Pilih kategori pelepasan cukai —</option>` + taxOpts;
+  if (keep && taxCatList().some((c) => c.name === keep)) f.value = keep;
+  else if (keep) { f.insertAdjacentHTML('beforeend', `<option value="${esc(keep)}">${esc(keep)}</option>`); f.value = keep; }
 
   const filter = $('filter-cat');
   const prev = filter.value;
@@ -2818,8 +2859,17 @@ function fillCategorySelects(sel) {
   bulk.innerHTML = `<option value="">${esc(t('bulk_cat_ph'))}</option>` + opts;
 }
 
+function fillIncomeSelect(sel) {
+  const f = $('f-income-category');
+  f.innerHTML = INCOME_CATS.map((c) => `<option value="${esc(c)}">${esc(catLabel(c))}</option>`).join('');
+  if (sel && !INCOME_CATS.includes(sel)) f.insertAdjacentHTML('beforeend', `<option value="${esc(sel)}">${esc(catLabel(sel))}</option>`);
+  f.value = sel || INCOME_CATS[0];
+}
+
 function setType(type) {
   currentType = type;
+  const incField = $('income-category-field');
+  if (incField) incField.style.display = type === 'income' ? '' : 'none';
   $('type-expense').classList.toggle('active', type === 'expense');
   $('type-income').classList.toggle('active', type === 'income');
   const classification = $('receipt-classification');
@@ -2841,14 +2891,16 @@ function openSheet(id = null, file = null) {
   $('f-amount').value = r ? r.total_amount : '';
   $('f-date').value = r?.receipt_date || todayStr();
   $('f-notes').value = r?.notes || '';
-  fillCategorySelects(r?.category || FALLBACK_CAT);
+  fillCategorySelects(r && r.type !== 'income' ? receiptTaxCat(r) : '');
+  fillIncomeSelect(r?.type === 'income' ? r.category : INCOME_CATS[0]);
   fillPaymentSelect(r?.payment_method || '');
 
-  const savedTypes = Array.isArray(r?.expense_category_types) ? r.expense_category_types : ['tax'];
+  const savedTypes = r ? receiptTypes(r) : [];
   $('receipt-tax-category').checked = savedTypes.includes('tax');
   $('receipt-personal-category').checked = savedTypes.includes('personal');
-  renderReceiptPersonalCategoryChoices(Array.isArray(r?.personal_categories) ? r.personal_categories : []);
-  syncReceiptCategoryVisibility(Array.isArray(r?.personal_categories) ? r.personal_categories : []);
+  const savedPersonal = r ? receiptPersonalIds(r) : [];
+  renderReceiptPersonalCategoryChoices(savedPersonal);
+  syncReceiptCategoryVisibility(savedPersonal);
   $('receipt-category-error').hidden = true;
   $('receipt-classification').style.display = (r?.type || 'expense') === 'income' ? 'none' : '';
 
@@ -3292,7 +3344,7 @@ async function runGeminiReceiptScan(blob) {
 const merchantKey = (s) => String(s || '').trim().toLowerCase();
 function applyLearned() {
   const c = merchantCat[merchantKey($('f-merchant').value)];
-  if (c && allCats().some((x) => x.name === c)) $('f-category').value = c;
+  if (c && $('receipt-tax-category').checked && taxCatList().some((x) => x.name === c)) $('f-tax-category').value = c;
 }
 
 // ---------- Bajet: amaran 80% / 100% ----------
@@ -3327,9 +3379,15 @@ function saveReceipt() {
   if ($('receipt-tax-category').checked) selectedTypes.push('tax');
   if ($('receipt-personal-category').checked) selectedTypes.push('personal');
   const selectedPersonal = $('receipt-personal-category').checked ? selectedPersonalExpenseCategories() : [];
+  const selectedTax = $('receipt-tax-category').checked ? $('f-tax-category').value : '';
   if (currentType !== 'income' && selectedTypes.length === 0) {
     $('receipt-category-error').hidden = false;
-    toast('Sila pilih sekurang-kurangnya satu kategori sebelum simpan.');
+    toast('Sila tick sekurang-kurangnya satu kategori sebelum simpan.');
+    return;
+  }
+  if (currentType !== 'income' && selectedTypes.includes('tax') && !selectedTax) {
+    $('receipt-category-error').hidden = false;
+    toast('Pilih kategori pelepasan cukai daripada dropdown.');
     return;
   }
   if (currentType !== 'income' && selectedTypes.includes('personal') && selectedPersonal.length === 0) {
@@ -3364,9 +3422,14 @@ function saveReceipt() {
     merchant_name: merchant,
     receipt_date: date,
     total_amount: amount,
-    category: $('f-category').value,
+    // `category` = kategori utama (untuk Ringkasan/eksport lama); pecahan sebenar disimpan berasingan di bawah.
+    category: currentType === 'income'
+      ? $('f-income-category').value
+      : (selectedTax || (selectedPersonal.length ? (personalExpenseCategories.find((c) => c.id === selectedPersonal[0])?.name || old?.personal_category_names?.[selectedPersonal[0]] || FALLBACK_CAT) : FALLBACK_CAT)),
     expense_category_types: currentType === 'income' ? [] : selectedTypes,
+    tax_category: currentType === 'income' ? null : (selectedTax || null),
     personal_categories: currentType === 'income' ? [] : selectedPersonal,
+    personal_category_names: currentType === 'income' ? {} : Object.fromEntries(selectedPersonal.map((id) => [id, old?.personal_category_names?.[id] || personalExpenseCategories.find((c) => c.id === id)?.name || 'Kategori'])),
     payment_method: $('f-payment').value || null,
     type: currentType,
     notes: $('f-notes').value.trim() || null,
@@ -3398,8 +3461,8 @@ function saveReceipt() {
   }
 
   sortReceipts();
-  if (payload.type !== 'income') {
-    merchantCat[merchantKey(merchant)] = payload.category;
+  if (payload.type !== 'income' && payload.tax_category) {
+    merchantCat[merchantKey(merchant)] = payload.tax_category;
     saveSetting('merchantCat', merchantCat);
   }
 
@@ -3460,7 +3523,7 @@ function renderHistory() {
     return (!cat || r.category === cat) &&
       (!typeF || (r.type || 'expense') === typeF) &&
       (isNaN(min) || amt >= min) && (isNaN(max) || amt <= max) &&
-      (!q || [r.merchant_name, r.notes, r.category, catLabel(r.category)].some((v) => (v || '').toLowerCase().includes(q)));
+      (!q || [r.merchant_name, r.notes, r.category, catLabel(r.category), receiptCatText(r)].some((v) => (v || '').toLowerCase().includes(q)));
   });
   const cmp = {
     date_asc: (a, b) => String(a.receipt_date).localeCompare(String(b.receipt_date)),
@@ -3493,7 +3556,7 @@ function renderHistory() {
           <div class="receipt-icon">${ico(catIcon(r.category))}</div>
           <div class="receipt-info">
             <h4>${esc(r.merchant_name)}</h4>
-            <p><span>${formatDate(r.receipt_date)}${r.payment_method ? ' · ' + esc(payLabel(r.payment_method)) : ''}</span>${r.image_url ? ico('paperclip', 'ic-sm') : ''}</p>
+            <p><span>${formatDate(r.receipt_date)}${isIncome ? '' : ' · ' + esc(receiptCatText(r))}${r.payment_method ? ' · ' + esc(payLabel(r.payment_method)) : ''}</span>${r.image_url ? ico('paperclip', 'ic-sm') : ''}</p>
           </div>
         </div>
         <div class="receipt-amount ${isIncome ? 'income' : 'expense'}">${isIncome ? '+' : '-'}${money(r.total_amount)}</div>
@@ -3535,7 +3598,14 @@ function bulkSetCategory() {
   if (!cat || !selected.size) return;
   const n = selected.size;
   const changed = receipts.filter((r) => selected.has(r.id));
-  changed.forEach((r) => { r.category = cat; });
+  changed.forEach((r) => {
+    if (r.type === 'income') { r.category = cat; return; }
+    if (INCOME_CATS.includes(cat)) return; // kategori pendapatan tidak sesuai untuk perbelanjaan
+    const ty = receiptTypes(r);
+    r.category = cat;
+    r.tax_category = cat;
+    r.expense_category_types = ty.includes('tax') ? ty : [...ty, 'tax'];
+  });
   persist(() => DB.putReceipts(changed));
   toast(t('bulk_done', { n }));
   toggleBulk();
@@ -3761,7 +3831,7 @@ function renderCalendarDay() {
           return `<div class="receipt-item" data-id="${esc(r.id)}">
             <div class="receipt-left">
               <div class="receipt-icon">${ico(catIcon(r.category))}</div>
-              <div class="receipt-info"><h4>${esc(r.merchant_name)}</h4><p><span>${esc(catLabel(r.category))}${r.payment_method ? ' · ' + esc(payLabel(r.payment_method)) : ''}</span></p></div>
+              <div class="receipt-info"><h4>${esc(r.merchant_name)}</h4><p><span>${esc(receiptCatText(r))}${r.payment_method ? ' · ' + esc(payLabel(r.payment_method)) : ''}</span></p></div>
             </div>
             <div class="receipt-amount ${isIncome ? 'income' : 'expense'}">${isIncome ? '+' : '-'}${money(r.total_amount)}</div>
           </div>`;
@@ -3865,9 +3935,66 @@ function renderDashboard() {
     ? payRows.map(([k, amt]) => barRow(k ? payIcon(k) : 'tag', k ? payLabel(k) : t('pay_none'), `${money(amt)} (${((amt / expense) * 100).toFixed(0)}%)`, (amt / expense) * 100)).join('')
     : `<p class="empty-msg">${esc(t('no_expense'))}</p>`;
 
+  safe(() => renderClassSummary(list));
   safe(() => renderAnalytics(list, from, to));
   safe(renderBudgetBox); safe(renderInsights); safe(() => renderTop(list));
   safe(renderCalendar); safe(renderTrend); safe(renderChart);
+}
+
+// ---------- Ringkasan mengikut jenis kategori ----------
+function renderClassSummary(list) {
+  const wrap = $('dash-classify');
+  if (!wrap) return;
+  const ex = list.filter((r) => r.type !== 'income');
+  const amt = (r) => parseFloat(r.total_amount) || 0;
+  const sum = (a) => a.reduce((n, r) => n + amt(r), 0);
+  const has = (r, k) => receiptTypes(r).includes(k);
+  const taxL = ex.filter((r) => has(r, 'tax'));
+  const perL = ex.filter((r) => has(r, 'personal'));
+  const bothL = ex.filter((r) => has(r, 'tax') && has(r, 'personal'));
+
+  const records = (a) => a.length
+    ? `<details class="cls-records"><summary>Lihat ${a.length} rekod resit</summary>${[...a].sort((x, y) => String(y.receipt_date).localeCompare(String(x.receipt_date))).map((r) =>
+        `<div class="cls-rec" onclick="openSheet('${esc(r.id)}')"><div><div class="n">${esc(r.merchant_name)}</div><div class="s">${esc(formatDate(r.receipt_date))} · ${esc(receiptCatText(r))}</div></div><div class="a">${money(amt(r))}</div></div>`).join('')}</details>`
+    : '';
+  const card = (title, a, body) => `<div class="card cls-card"><div class="cls-head"><div><div class="cls-title">${title}</div><div class="cls-sub">${a.length} resit</div></div><div class="cls-total">${money(sum(a))}</div></div>${body}${records(a)}</div>`;
+  const empty = '<p class="empty-msg">Tiada resit dalam tempoh ini.</p>';
+
+  // 1) Pelepasan cukai
+  const taxBy = {};
+  taxL.forEach((r) => { const c = receiptTaxCat(r); taxBy[c] = (taxBy[c] || 0) + amt(r); });
+  const taxTotal = sum(taxL);
+  const taxBody = taxL.length
+    ? Object.entries(taxBy).sort((a, b) => b[1] - a[1]).map(([c, v]) => { const p = taxTotal ? v / taxTotal * 100 : 0; return barRow(catIcon(c), catLabel(c), `${money(v)} (${p.toFixed(0)}%)`, p); }).join('')
+    : empty;
+
+  // 2) Peribadi (resit boleh masuk lebih satu kategori peribadi)
+  const perBy = {};
+  personalExpenseCategories.forEach((c) => { perBy[c.id] = { name: c.name, budget: Number(c.budget) || 0, spent: 0 }; });
+  perL.forEach((r) => receiptPersonalIds(r).forEach((id) => {
+    if (!perBy[id]) perBy[id] = { name: receiptPersonalName(r, id), budget: 0, spent: 0 };
+    perBy[id].spent += amt(r);
+  }));
+  const perTotal = sum(perL);
+  const perRows = Object.values(perBy).filter((x) => x.spent > 0 || x.budget > 0).sort((a, b) => b.spent - a.spent);
+  const perBody = perRows.length
+    ? `<div class="cls-note">Bajet dibandingkan dengan perbelanjaan dalam tempoh tarikh dipilih. Resit yang ditanda pada lebih satu kategori peribadi dikira dalam setiap kategori itu.</div>` +
+      perRows.map((x) => {
+        const p = x.budget > 0 ? x.spent / x.budget * 100 : (perTotal ? x.spent / perTotal * 100 : 0);
+        const txt = x.budget > 0 ? `${money(x.spent)} / ${money(x.budget)} (${p.toFixed(0)}%)` : `${money(x.spent)} (${p.toFixed(0)}%)`;
+        return barRow('tag', x.name, txt, p, x.budget > 0 && p >= 100 ? 'var(--danger)' : '');
+      }).join('')
+    : empty;
+
+  // 3) Gabungan
+  const bothBody = bothL.length
+    ? `<div class="cls-note">Resit yang ditanda pada kedua-dua kategori. Jumlah ini juga termasuk dalam bahagian Pelepasan Cukai dan Peribadi di atas.</div>`
+    : empty;
+
+  wrap.innerHTML =
+    card('Kategori Pelepasan Cukai', taxL, taxBody) +
+    card('Kategori Perbelanjaan Peribadi', perL, perBody) +
+    card('Gabungan Kedua-dua Kategori', bothL, bothBody);
 }
 
 // ---------- Graf Kategori ----------
@@ -4036,7 +4163,7 @@ function addCategory() {
     if (bVal > 0) budgets[editingCatKey] = bVal; else delete budgets[editingCatKey];
     saveSetting('budgets', budgets);
     cancelEditCategory();
-    fillCategorySelects($('f-category').value);
+    fillCategorySelects($('f-tax-category').value);
     renderCategorySettings(); renderHistory(); renderDashboard();
     return toast(t('cat_updated'));
   }
@@ -4182,7 +4309,7 @@ function exportCSV() {
       r.receipt_date,
       r.merchant_name,
       r.type === 'income' ? t('income') : t('expense'),
-      catLabel(r.category),
+      receiptCatText(r),
       payLabel(r.payment_method),
       r.total_amount,
       r.notes || '',
@@ -4270,7 +4397,7 @@ function exportReport() {
   const w = window.open('', '_blank');
   if (!w) return toast(t('popup_blocked'));
   const rows = Object.entries(byCat).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<tr><td>${esc(catLabel(c))}</td><td class="num">${money(v)}</td></tr>`).join('');
-  const txRows = list.map((r) => `<tr><td>${esc(r.receipt_date)}</td><td>${esc(r.merchant_name)}</td><td>${esc(catLabel(r.category))}</td><td>${esc(payLabel(r.payment_method))}</td><td class="num">${r.type === 'income' ? '+' : '-'}${money(r.total_amount)}</td></tr>`).join('');
+  const txRows = list.map((r) => `<tr><td>${esc(r.receipt_date)}</td><td>${esc(r.merchant_name)}</td><td>${esc(receiptCatText(r))}</td><td>${esc(payLabel(r.payment_method))}</td><td class="num">${r.type === 'income' ? '+' : '-'}${money(r.total_amount)}</td></tr>`).join('');
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(t('report_title'))}</title><style>body{font:13px/1.45 system-ui,sans-serif;padding:24px;color:#111}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:20px 0 8px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}.num{text-align:right;font-variant-numeric:tabular-nums}.sum{display:flex;gap:24px;margin:14px 0;padding:12px;background:#f4f5f7;border-radius:8px}</style></head><body><h1>${esc(t('report_title'))}</h1><div>${esc(rangeLabel(from, to))}</div><div class="sum"><div><b>${esc(t('income'))}:</b> ${money(inc)}</div><div><b>${esc(t('expense'))}:</b> ${money(exp)}</div><div><b>${esc(t('net_balance'))}:</b> ${money(inc - exp)}</div></div><h2>${esc(t('by_category'))}</h2><table>${rows}</table><h2>${esc(t('title_history'))}</h2><table>${txRows}</table><script>onload=()=>print()<\/script></body></html>`);
   w.document.close();
 }
@@ -4360,7 +4487,7 @@ function init() {
   ['filter-cat', 'f-type', 'f-sort'].forEach((id) => $(id).addEventListener('change', resetHist));
   ['f-min', 'f-max'].forEach((id) => $(id).addEventListener('input', debounce(resetHist, 150)));
   $('f-merchant').addEventListener('input', debounce(() => { if (!catTouched) applyLearned(); }, 250));
-  $('f-category').addEventListener('change', () => { catTouched = true; });
+  $('f-tax-category').addEventListener('change', () => { catTouched = true; });
   ['file-camera', 'file-gallery', 'file-pdf'].forEach((id) => $(id).addEventListener('change', (e) => { handleFile(e.target.files[0]); e.target.value = ''; }));
   $('file-ocr').addEventListener('change', (e) => { handleFile(e.target.files[0], true); e.target.value = ''; });
   $('file-ai').addEventListener('change', (e) => { handleAiFile(e.target.files[0]); e.target.value = ''; });
@@ -4436,7 +4563,7 @@ function init() {
 
   enableDragSort($('cat-settings-list'), (order) => {
     catOrder = order; saveSetting('catOrder', catOrder);
-    fillCategorySelects($('f-category').value); renderCategorySettings(); renderDashboard();
+    fillCategorySelects($('f-tax-category').value); renderCategorySettings(); renderDashboard();
   });
   enableDragSort($('pay-settings-list'), (order) => {
     payOrder = order; saveSetting('payOrder', payOrder);
