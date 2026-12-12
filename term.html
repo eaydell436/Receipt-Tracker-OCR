@@ -10,13 +10,13 @@
 :root{color-scheme:light dark;--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#596579;--accent:#315fce;--line:#dce2ec}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1420;--card:#172131;--ink:#edf2fb;--muted:#aab5c6;--accent:#8eafff;--line:#2d3a4e}}
 *{box-sizing:border-box}body{margin:0;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:780px;margin:0 auto;padding:clamp(20px,5vw,40px);background:var(--card);border:1px solid var(--line);border-radius:18px}
-h1{font-size:clamp(26px,5vw,34px);line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:28px 0 8px}p,li{color:var(--muted)}a{color:var(--accent)}.meta{font-size:13px;color:var(--muted)}
+main{max-width:820px;margin:0 auto;padding:clamp(20px,5vw,42px);background:var(--card);border:1px solid var(--line);border-radius:18px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.2;margin:0 0 8px}h2{font-size:19px;line-height:1.4;margin:28px 0 8px}p,li{color:var(--muted)}li{margin:5px 0}a{color:var(--accent)}.meta{font-size:13px;color:var(--muted)}
 .notice{padding:12px 14px;border-left:4px solid var(--accent);background:var(--bg);border-radius:8px}
 .lang-switch{display:flex;justify-content:flex-end;gap:8px;margin:0 0 22px}
 .lang-switch button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer}
 .lang-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white}
-[hidden]{display:none!important}
+a{overflow-wrap:anywhere}[hidden]{display:none!important}
 </style>
 <script>
 function setLanguage(lang){
@@ -38,53 +38,127 @@ document.addEventListener('DOMContentLoaded',()=>{
 <button type="button" data-lang-button="en" aria-pressed="false" onclick="setLanguage('en')">EN</button>
 </nav>
 <section data-language="ms">
+
 <h1>Terma &amp; Syarat Penggunaan</h1>
-<p class="meta">Receipt Tracker · Berkuat kuasa: 11 Disember 2026</p>
-<p>Dengan mengakses atau menggunakan Receipt Tracker (“Aplikasi”), anda bersetuju untuk mematuhi terma berikut. Jika anda tidak bersetuju, jangan teruskan penggunaan Aplikasi.</p>
-<h2>1. Tujuan Aplikasi</h2>
-<p>Receipt Tracker disediakan untuk membantu pengguna merekod, menyusun dan menyemak maklumat resit, transaksi, pendapatan serta perbelanjaan. Aplikasi ini ialah alat pengurusan rekod dan bukan perkhidmatan perakaunan, percukaian, audit atau nasihat kewangan profesional.</p>
-<h2>2. Akaun dan keselamatan</h2>
-<ul><li>Log masuk disediakan melalui Google atau pautan pengesahan e-mel menggunakan penyedia pengesahan yang dikonfigurasikan.</li><li>Anda bertanggungjawab memastikan akses kepada akaun e-mel/Google dan peranti anda selamat.</li><li>Jangan berkongsi pautan log masuk, maklumat akaun atau akses peranti dengan pihak yang tidak dibenarkan.</li><li>Akses akaun boleh dihadkan atau digantung oleh pentadbir mengikut konfigurasi dan keperluan pengurusan Aplikasi.</li></ul>
-<h2>3. Ketepatan rekod dan OCR</h2>
-<p>Hasil imbasan OCR atau pengenalpastian automatik mungkin tidak tepat, tidak lengkap atau tersalah tafsir. Anda hendaklah menyemak dan membetulkan nama kedai, tarikh, jumlah, kategori dan maklumat lain sebelum menyimpan atau menggunakan rekod.</p>
-<h2>4. Tanggungjawab pengguna</h2>
-<ul><li>Gunakan Aplikasi secara sah dan untuk tujuan yang dibenarkan.</li><li>Pastikan maklumat yang dimasukkan adalah tepat setakat pengetahuan anda.</li><li>Jangan cuba mengganggu operasi, keselamatan, pangkalan data atau akses pengguna lain.</li><li>Jangan memuat naik kandungan yang menyalahi undang-undang atau hak pihak lain.</li></ul>
-<h2>5. Penyimpanan dan sandaran data</h2>
-<p>Kaedah penyimpanan data bergantung pada konfigurasi semasa Aplikasi. Sesetengah data atau lampiran mungkin disimpan pada peranti/pelayar dan komponen lain mungkin diproses melalui perkhidmatan awan. Anda bertanggungjawab membuat eksport atau salinan sandaran yang sesuai apabila fungsi tersebut tersedia. Jangan anggap Aplikasi sebagai satu-satunya salinan rekod penting.</p>
-<h2>6. Ketersediaan dan perubahan</h2>
-<p>Aplikasi disediakan sebagaimana adanya. Fungsi, reka bentuk, integrasi dan terma ini boleh dikemas kini dari semasa ke semasa. Gangguan rangkaian, penyedia pihak ketiga, penyelenggaraan atau masalah peranti boleh menjejaskan ketersediaan.</p>
-<h2>7. Had tanggungjawab</h2>
-<p>Setakat yang dibenarkan undang-undang, pengendali Aplikasi tidak menjamin bahawa Aplikasi sentiasa bebas ralat atau bahawa hasil OCR dan rekod automatik sentiasa tepat. Pengguna perlu mengesahkan maklumat dan menyimpan sandaran bagi rekod penting.</p>
-<h2>8. Hubungan dengan Dasar Privasi</h2>
-<p>Pengendalian maklumat peribadi diterangkan dalam <a href="privacy.html">Dasar Privasi</a>, yang hendaklah dibaca bersama Terma &amp; Syarat ini.</p>
-<h2>9. Persetujuan</h2>
-<p>Dengan menandakan kotak pengesahan pada halaman log masuk dan meneruskan log masuk, anda mengesahkan bahawa anda telah membaca, memahami dan bersetuju dengan Terma &amp; Syarat ini serta Dasar Privasi.</p>
-<p class="notice">Jika anda tidak bersetuju dengan mana-mana bahagian terma ini, sila hentikan penggunaan Aplikasi.</p>
+<p class="meta">Receipt Tracker · Berkuat kuasa: 12 Disember 2026</p>
+<p>Dengan mengakses atau menggunakan Receipt Tracker (“Aplikasi”), anda bersetuju dengan terma ini. Jika anda tidak bersetuju, jangan teruskan penggunaan Aplikasi.</p>
+
+<h2>1. Tujuan dan skop Aplikasi</h2>
+<p>Receipt Tracker ialah alat pengurusan rekod kewangan peribadi. Aplikasi membantu anda merekod dan menyusun resit, pendapatan dan perbelanjaan; mengelaskan transaksi; melihat sejarah, ringkasan, analitik dan kalendar kewangan; menetapkan bajet; serta menyemak pengelasan berkaitan cukai dan perbelanjaan peribadi.</p>
+<p>Aplikasi bukan bank, dompet elektronik, sistem pembayaran, perisian perakaunan profesional, perkhidmatan audit, ejen cukai atau pemberi nasihat kewangan/perundangan. Paparan jumlah, analitik dan pengelasan cukai hanyalah bantuan rekod dan anggaran berdasarkan maklumat yang anda masukkan.</p>
+
+<h2>2. Akaun dan akses</h2>
+<ul>
+<li>Log masuk pengguna disediakan melalui Google atau pautan pengesahan yang dihantar ke e-mel melalui Supabase Auth.</li>
+<li>Anda perlu menandakan pengesahan bahawa anda telah membaca Terma &amp; Syarat dan Dasar Privasi sebelum meneruskan log masuk.</li>
+<li>Anda bertanggungjawab menjaga akaun Google/e-mel, pautan log masuk, peranti dan sesi anda. Jangan berkongsi pautan pengesahan atau membenarkan akses tanpa kebenaran.</li>
+<li>Status akaun disemak oleh sistem. Pentadbir boleh mengesahkan, menyekat, mengaktifkan semula, menetapkan tempoh akses atau memadam akaun mengikut pengurusan Aplikasi. Akaun yang tidak aktif, tamat tempoh atau disekat mungkin tidak dapat menggunakan Aplikasi.</li>
+<li>Log masuk hanya mengesahkan akses akaun. Ia tidak bermaksud rekod resit anda disegerakkan ke awan atau tersedia secara automatik pada peranti lain.</li>
+</ul>
+
+<h2>3. Rekod, lampiran dan ketepatan maklumat</h2>
+<p>Anda boleh memasukkan butiran seperti nama kedai/keterangan, tarikh, amaun, jenis transaksi (pendapatan atau perbelanjaan), kategori, kaedah pembayaran dan nota. Anda juga boleh melampirkan imej atau PDF resit. Had saiz fail yang diterima oleh borang ialah 10 MB. Sesetengah imej HEIC/HEIF ditukar kepada JPEG sebelum digunakan.</p>
+<ul>
+<li>Anda bertanggungjawab memastikan maklumat yang dimasukkan adalah betul dan mempunyai hak untuk menggunakan lampiran yang dimuat naik.</li>
+<li>OCR biasa menggunakan Tesseract.js untuk membaca teks daripada imej pada peranti/pelayar. Pengimbas AI menghantar imej yang dipilih kepada fungsi pelayan Supabase untuk diproses menggunakan perkhidmatan Gemini. Pengimbas AI semasa menerima imej, bukan PDF.</li>
+<li>Hasil OCR atau AI boleh tersilap, tidak lengkap atau tersalah tafsir. Semak dan betulkan nama kedai, tarikh, amaun, nota dan kategori sebelum menyimpan atau bergantung pada hasil tersebut.</li>
+<li>Aplikasi boleh menyediakan kategori, kaedah pembayaran, bajet, susunan paparan, kad maya dan tetapan peribadi yang boleh diubah oleh pengguna.</li>
+</ul>
+
+<h2>4. Penyimpanan dan sandaran rekod</h2>
+<p>Dalam operasi semasa, rekod transaksi dan lampiran resit disimpan dalam pangkalan data setempat pelayar (IndexedDB) pada peranti/pelayar yang digunakan. Tetapan dan pilihan paparan tertentu disimpan dalam storan pelayar (localStorage). Rekod ini tidak disegerakkan secara automatik ke Supabase atau ke peranti lain.</p>
+<p>Oleh itu, rekod mungkin tidak tersedia pada peranti atau pelayar lain. Pembersihan data pelayar, kehilangan atau kerosakan peranti, mod pelayaran peribadi, had storan atau tindakan pengguna boleh menyebabkan data hilang. Anda digalakkan mengeksport rekod CSV secara berkala dan menyimpan salinan sandaran di tempat yang selamat. Eksport CSV mengandungi butiran transaksi, tetapi bukan salinan lampiran imej/PDF.</p>
+
+<h2>5. Eksport, import dan pemadaman</h2>
+<ul>
+<li>Fungsi eksport menghasilkan fail CSV bagi butiran rekod transaksi. Fungsi import menerima fail CSV yang mempunyai medan yang dikenal pasti oleh Aplikasi; rekod yang tidak sah boleh diabaikan.</li>
+<li>Anda boleh mengubah atau memadam rekod, lampiran, kategori dan kaedah pembayaran. Fungsi padam semua data memadam rekod dan lampiran setempat dan tindakan ini tidak boleh dipulihkan melalui Aplikasi.</li>
+<li>Memadam akaun log masuk melalui pentadbir tidak semestinya memadam salinan rekod yang masih tersimpan dalam IndexedDB atau localStorage pada peranti anda. Padam data setempat melalui fungsi Aplikasi atau tetapan pelayar jika anda mahu mengosongkannya.</li>
+</ul>
+
+<h2>6. Penggunaan modul cukai dan bajet</h2>
+<p>Modul pengelasan cukai, kategori pelepasan, ringkasan dan bajet disediakan untuk membantu penyusunan rekod. Ia bukan pengesahan bahawa sesuatu perbelanjaan layak dituntut, bukan pengiraan cukai rasmi dan bukan pengganti panduan terkini LHDN atau nasihat profesional. Kelayakan sebenar bergantung pada undang-undang, tahun taksiran, dokumen sokongan dan keadaan individu. Sahkan sendiri semua maklumat sebelum membuat tuntutan atau keputusan kewangan.</p>
+
+<h2>7. Hubungi pentadbir dan langganan</h2>
+<p>Menu Hubungi Admin membolehkan anda membuka e-mel untuk melaporkan masalah atau memohon pengaktifan semula/pembaharuan akses. Laporan masalah boleh memasukkan e-mel akaun, penerangan masalah dan maklumat pelayar/peranti. Permohonan langganan memaparkan pilihan bayaran melalui QR dan menyediakan e-mel kepada pentadbir; pengguna perlu melampirkan bukti bayaran sendiri. Aplikasi tidak memproses pembayaran kad atau menyimpan butiran perbankan melalui fungsi ini. Pengaktifan akses tertakluk kepada semakan pentadbir.</p>
+<p>Saluran hubungan yang dipaparkan dalam Aplikasi: <a href="mailto:eaydellira@gmail.com">eaydellira@gmail.com</a>.</p>
+
+<h2>8. Penggunaan yang dilarang</h2>
+<ul>
+<li>Jangan gunakan Aplikasi untuk tujuan yang menyalahi undang-undang atau melanggar hak pihak lain.</li>
+<li>Jangan cuba menceroboh, mengganggu, mengubah suai tanpa kebenaran atau menjejaskan keselamatan, pangkalan data, akaun atau akses pengguna lain.</li>
+<li>Jangan muat naik kandungan yang anda tidak berhak gunakan atau maklumat pihak lain tanpa kebenaran yang sewajarnya.</li>
+</ul>
+
+<h2>9. Ketersediaan, perubahan dan had tanggungjawab</h2>
+<p>Aplikasi disediakan sebagaimana adanya dan mungkin berubah, tergendala atau tidak tersedia disebabkan penyelenggaraan, rangkaian, peranti, had storan atau perkhidmatan pihak ketiga. Setakat yang dibenarkan undang-undang, pengendali tidak menjamin operasi tanpa gangguan, ketepatan hasil OCR/AI atau kesesuaian Aplikasi untuk tujuan profesional. Tiada apa-apa dalam terma ini mengecualikan tanggungjawab yang tidak boleh dikecualikan di bawah undang-undang.</p>
+
+<h2>10. Dasar Privasi dan persetujuan</h2>
+<p>Pengendalian maklumat diterangkan dalam <a href="privacy.html">Dasar Privasi</a>, yang perlu dibaca bersama terma ini. Dengan menandakan kotak pengesahan dan meneruskan log masuk atau penggunaan Aplikasi, anda mengesahkan bahawa anda telah membaca dan bersetuju dengan dokumen ini dan Dasar Privasi.</p>
+<p class="notice"><strong>Penting:</strong> Simpan salinan sandaran rekod anda. Jangan anggap akaun log masuk sebagai sandaran awan bagi resit dan lampiran.</p>
+
 <p><a href="javascript:window.close()">Tutup halaman</a> · <a href="privacy.html">Baca Dasar Privasi</a></p>
 </section>
 <section data-language="en" hidden>
+
 <h1>Terms &amp; Conditions of Use</h1>
-<p class="meta">Receipt Tracker · Effective date: 11 December 2026</p>
-<p>By accessing or using Receipt Tracker (the “Application”), you agree to comply with these terms. If you do not agree, do not continue using the Application.</p>
-<h2>1. Purpose of the Application</h2>
-<p>Receipt Tracker is provided to help users record, organise and review receipt, transaction, income and expense information. The Application is a record-management tool and is not an accounting, taxation, auditing or professional financial-advice service.</p>
-<h2>2. Accounts and security</h2>
-<ul><li>Sign-in is provided through Google or an email verification link using the configured authentication provider.</li><li>You are responsible for keeping access to your email/Google account and device secure.</li><li>Do not share sign-in links, account information or device access with unauthorised parties.</li><li>Account access may be restricted or suspended by the administrator in accordance with the Application's configuration and management requirements.</li></ul>
-<h2>3. Record accuracy and OCR</h2>
-<p>OCR scanning or automated recognition results may be inaccurate, incomplete or misinterpreted. You must review and correct the store name, date, amount, category and other information before saving or relying on a record.</p>
-<h2>4. User responsibilities</h2>
-<ul><li>Use the Application lawfully and only for permitted purposes.</li><li>Ensure that the information you enter is accurate to the best of your knowledge.</li><li>Do not attempt to disrupt the operation, security, database or access of other users.</li><li>Do not upload content that is unlawful or infringes another party's rights.</li></ul>
-<h2>5. Data storage and backups</h2>
-<p>Data-storage methods depend on the Application's current configuration. Some data or attachments may be stored on your device/browser, while other components may be processed through cloud services. You are responsible for exporting or making appropriate backup copies when such functions are available. Do not treat the Application as the sole copy of important records.</p>
-<h2>6. Availability and changes</h2>
-<p>The Application is provided on an “as is” basis. Its functions, design, integrations and these terms may be updated from time to time. Network interruptions, third-party providers, maintenance or device issues may affect availability.</p>
-<h2>7. Limitation of liability</h2>
-<p>To the extent permitted by law, the Application operator does not warrant that the Application will always be error-free or that OCR and automated records will always be accurate. Users must verify information and keep backups of important records.</p>
-<h2>8. Relationship with the Privacy Policy</h2>
-<p>The handling of personal information is described in the <a href="privacy.html">Privacy Policy</a>, which should be read together with these Terms &amp; Conditions.</p>
-<h2>9. Acknowledgement and agreement</h2>
-<p>By ticking the confirmation box on the sign-in page and proceeding to sign in, you confirm that you have read, understood and agreed to these Terms &amp; Conditions and the Privacy Policy.</p>
-<p class="notice">If you do not agree with any part of these terms, please stop using the Application.</p>
-<p><a href="javascript:window.close()">Close page</a> · <a href="privacy.html">Read the Privacy Policy</a></p>
+<p class="meta">Receipt Tracker · Effective date: 12 December 2026</p>
+<p>By accessing or using Receipt Tracker (the “Application”), you agree to these terms. If you do not agree, do not continue using the Application.</p>
+
+<h2>1. Purpose and scope</h2>
+<p>Receipt Tracker is a personal financial record-management tool. It helps you record and organise receipts, income and expenses; classify transactions; review history, summaries, analytics and a financial calendar; set budgets; and review tax-related and personal-expense classifications.</p>
+<p>The Application is not a bank, e-wallet, payment system, professional accounting software, audit service, tax agent, or provider of financial or legal advice. Totals, analytics and tax classifications are record-keeping aids and estimates based on information you enter.</p>
+
+<h2>2. Accounts and access</h2>
+<ul>
+<li>User sign-in is provided through Google or an email verification link using Supabase Auth.</li>
+<li>You must confirm that you have read the Terms &amp; Conditions and Privacy Policy before proceeding to sign in.</li>
+<li>You are responsible for securing your Google/email account, sign-in links, device and sessions. Do not share verification links or permit unauthorised access.</li>
+<li>Account status is checked by the system. The administrator may verify, block, reactivate, set an access period for, or delete an account as part of Application administration. Blocked, expired or inactive accounts may be unable to use the Application.</li>
+<li>Signing in verifies account access. It does not mean your receipt records are synchronised to the cloud or automatically available on another device.</li>
+</ul>
+
+<h2>3. Records, attachments and accuracy</h2>
+<p>You may enter details such as store name/description, date, amount, transaction type (income or expense), category, payment method and notes. You may also attach receipt images or PDFs. The form accepts files up to 10 MB. Some HEIC/HEIF images are converted to JPEG before use.</p>
+<ul>
+<li>You are responsible for the accuracy of information entered and for having the right to use any uploaded attachment.</li>
+<li>Standard OCR uses Tesseract.js to read text from images in the device/browser. The AI scanner sends the selected image to a Supabase server function for processing using the Gemini service. The current AI scanner accepts images, not PDFs.</li>
+<li>OCR and AI results may be inaccurate, incomplete or misinterpreted. Review and correct the store name, date, amount, notes and categories before saving or relying on the result.</li>
+<li>The Application may provide categories, payment methods, budgets, display ordering, virtual cards and personal settings that users can customise.</li>
+</ul>
+
+<h2>4. Record storage and backups</h2>
+<p>Under the current operation, transaction records and receipt attachments are stored in the browser's local database (IndexedDB) on the device/browser being used. Certain settings and display preferences are stored in browser storage (localStorage). These records are not automatically synchronised to Supabase or to another device.</p>
+<p>Accordingly, records may not be available in another browser or on another device. Clearing browser data, losing or damaging a device, using private-browsing mode, storage limits or user actions may result in data loss. You are encouraged to export your records to CSV regularly and keep a secure backup. CSV exports contain transaction details but do not include image/PDF attachments.</p>
+
+<h2>5. Export, import and deletion</h2>
+<ul>
+<li>The export function creates a CSV file containing transaction-record details. The import function accepts CSV files with fields recognised by the Application; invalid rows may be skipped.</li>
+<li>You may edit or delete records, attachments, categories and payment methods. The delete-all-data function removes local records and attachments and cannot be undone through the Application.</li>
+<li>Deleting a sign-in account through the administrator does not necessarily delete copies of records that remain in IndexedDB or localStorage on your device. Use the Application's local data-deletion function or your browser settings if you also want to clear local data.</li>
+</ul>
+
+<h2>6. Tax and budget features</h2>
+<p>Tax classifications, relief categories, summaries and budgets are provided to help organise records. They are not confirmation that an expense qualifies for a tax claim, an official tax calculation, or a substitute for current LHDN guidance or professional advice. Actual eligibility depends on applicable law, the year of assessment, supporting documents and individual circumstances. Verify all information before making a claim or financial decision.</p>
+
+<h2>7. Contacting the administrator and subscriptions</h2>
+<p>The Contact Admin menu lets you open an email to report a problem or request reactivation/renewal of access. A problem report may include your account email, problem description and browser/device information. A subscription request displays QR payment options and prepares an email to the administrator; users must attach payment proof themselves. The Application does not process card payments or store banking details through this feature. Access activation is subject to administrator review.</p>
+<p>Contact channel displayed in the Application: <a href="mailto:eaydellira@gmail.com">eaydellira@gmail.com</a>.</p>
+
+<h2>8. Prohibited use</h2>
+<ul>
+<li>Do not use the Application for unlawful purposes or to infringe another party's rights.</li>
+<li>Do not attempt to access, disrupt, modify without authorisation, or compromise the security, database, accounts or access of other users.</li>
+<li>Do not upload content you are not entitled to use or another person's information without appropriate authorisation.</li>
+</ul>
+
+<h2>9. Availability, changes and limitation of liability</h2>
+<p>The Application is provided on an “as is” basis and may change, be interrupted or become unavailable because of maintenance, networks, devices, storage limits or third-party services. To the extent permitted by law, the operator does not warrant uninterrupted operation, the accuracy of OCR/AI results, or the Application's suitability for professional purposes. Nothing in these terms excludes liability that cannot be excluded under applicable law.</p>
+
+<h2>10. Privacy Policy and acknowledgement</h2>
+<p>Information handling is described in the <a href="privacy.html">Privacy Policy</a>, which should be read together with these terms. By ticking the confirmation box and proceeding to sign in or use the Application, you confirm that you have read and agree to this document and the Privacy Policy.</p>
+<p class="notice"><strong>Important:</strong> Keep your own backups. Do not treat your sign-in account as a cloud backup of receipts and attachments.</p>
+
+<p><a href="javascript:window.close()">Close page</a> · <a href="term.html">Read Terms &amp; Conditions</a></p>
 </section>
 </main></body></html>
