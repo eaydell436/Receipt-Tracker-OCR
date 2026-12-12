@@ -717,6 +717,14 @@ html[data-theme='dark'] .contact-menu-btn span { color: #9aa7b6; }
 .contact-msg.ok { color: var(--success); }
 .contact-card .btn { margin-top: 12px; padding: 13px 16px; border-radius: 12px; font-size: 15px; font-weight: 600; }
 
+/* ===== SAIZ FONT SERAGAM: panel Akaun/Langganan/Hubungi Admin = saiz e-mel (13px) ===== */
+.acc-contact { padding: 12px 0; }
+.acc-card, .acc-card .setting-row, .acc-card .btn, .acc-card .auth-contact-btn, .acc-card .auth-account-email,
+.acc-card .sub-until, .acc-card strong { font-size: 13px; }
+.acc-card .btn, .acc-card .auth-contact-btn, .acc-card strong { font-weight: 600; }
+.sub-until { font-size: 13px; }
+.contact-card, .contact-card * { font-size: 13px !important; }
+
 [hidden] { display: none !important; }
 
 /* ================= ZUM PAPARAN & ALAT PANTAS (LOG MASUK) ================= */
@@ -1164,18 +1172,6 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
           <h1 data-i18n="title_settings"></h1>
           <p class="subtitle" data-i18n="settings_sub"></p>
 
-          <div class="card" id="sub-card" hidden>
-            <div class="setting-row" style="border-bottom:none;padding-bottom:4px">
-              <span data-i18n="sub_title">Langganan</span>
-              <strong id="sub-days"></strong>
-            </div>
-            <div class="sub-until" id="sub-until"></div>
-            <button type="button" class="auth-contact-btn" id="sub-renew-btn" style="margin-top:4px" data-i18n="sub_renew">Perbaharui langganan</button>
-          </div>
-          <div class="card">
-            <button type="button" class="auth-contact-btn" id="settings-contact-btn" style="margin:0" data-i18n="contact_btn">Hubungi Admin</button>
-          </div>
-
           <div class="section-title" data-i18n="sec_general"></div>
           <div class="card">
             <div class="setting-row">
@@ -1282,10 +1278,21 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
           </div>
 
           <div class="section-title" data-i18n="sec_account"></div>
-          <div class="card">
+          <div class="card acc-card">
             <div class="setting-row">
               <div class="lead"><svg class="ic"><use href="#i-user" /></svg><span class="auth-account-email" id="account-email">-</span></div>
               <button type="button" class="btn btn-danger" id="auth-logout" data-i18n="logout_btn">Log keluar</button>
+            </div>
+            <div id="sub-card" hidden>
+              <div class="setting-row" style="border-bottom:none;padding-bottom:4px">
+                <span data-i18n="sub_title">Langganan</span>
+                <strong id="sub-days"></strong>
+              </div>
+              <div class="sub-until" id="sub-until"></div>
+              <button type="button" class="auth-contact-btn" id="sub-renew-btn" style="margin-top:4px" data-i18n="sub_renew">Perbaharui langganan</button>
+            </div>
+            <div class="acc-contact">
+              <button type="button" class="auth-contact-btn" id="settings-contact-btn" style="margin:0" data-i18n="contact_btn">Hubungi Admin</button>
             </div>
           </div>
 
