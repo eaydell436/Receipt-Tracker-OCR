@@ -724,6 +724,7 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
 .personal-cat-admin input{min-width:0}
 .personal-cat-admin .personal-cat-manage{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border-color);font-size:13px}
 .personal-cat-admin .personal-cat-manage button{border:0;background:transparent;color:var(--danger);padding:5px 8px}
+.personal-cat-admin .personal-cat-manage button.edit{color:var(--primary)}
 
 </style>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
@@ -933,9 +934,6 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
             <div id="heatmap"></div>
             <div class="cal-day" id="cal-day"></div>
           </div>
-
-          <div class="section-title" data-i18n="sec_budget"></div>
-          <div class="card" style="padding-top: 14px"><div id="dash-budget"></div></div>
 
           <div class="section-title">Ringkasan Mengikut Jenis Kategori</div>
           <div id="dash-classify"></div>
@@ -1147,7 +1145,8 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
                 <input type="text" id="new-personal-category-name" maxlength="30" placeholder="Nama kategori baharu" />
                 <input type="number" id="new-personal-category-budget" min="0" step="0.01" inputmode="decimal" placeholder="Bajet (RM)" />
               </div>
-              <button type="button" class="btn btn-primary btn-block" onclick="addPersonalExpenseCategory()">Tambah kategori peribadi</button>
+              <button type="button" class="btn btn-primary btn-block" id="personal-cat-submit" onclick="addPersonalExpenseCategory()">Tambah kategori peribadi</button>
+              <button type="button" class="btn btn-block" id="personal-cat-cancel" style="display:none;margin-top:8px" onclick="cancelEditPersonalCategory()">Batal edit</button>
             </div>
           </div>
 
@@ -1832,14 +1831,43 @@ let personalExpenseCategories = loadJSON(PERSONAL_EXPENSE_CATEGORIES_KEY, []);
 function savePersonalExpenseCategories() {
   saveSetting(PERSONAL_EXPENSE_CATEGORIES_KEY, personalExpenseCategories);
 }
+let editingPersonalCatId = null;
+function startEditPersonalCategory(id) {
+  const c = personalExpenseCategories.find(x => x.id === id);
+  if (!c) return;
+  editingPersonalCatId = id;
+  $('new-personal-category-name').value = c.name;
+  $('new-personal-category-budget').value = Number(c.budget) || 0;
+  $('personal-cat-submit').textContent = 'Simpan perubahan';
+  $('personal-cat-cancel').style.display = '';
+  $('new-personal-category-name').focus();
+}
+function cancelEditPersonalCategory() {
+  editingPersonalCatId = null;
+  $('new-personal-category-name').value = '';
+  $('new-personal-category-budget').value = '';
+  $('personal-cat-submit').textContent = 'Tambah kategori peribadi';
+  $('personal-cat-cancel').style.display = 'none';
+}
 function addPersonalExpenseCategory() {
   const input = $('new-personal-category-name');
   const budgetInput = $('new-personal-category-budget');
   const name = input.value.trim();
   const budget = Number(budgetInput.value);
   if (!name) return toast('Sila masukkan nama kategori.');
-  if (personalExpenseCategories.some(x => x.name.toLowerCase() === name.toLowerCase())) return toast('Kategori ini sudah wujud.');
+  if (personalExpenseCategories.some(x => x.id !== editingPersonalCatId && x.name.toLowerCase() === name.toLowerCase())) return toast('Kategori ini sudah wujud.');
   if (!Number.isFinite(budget) || budget < 0) return toast('Sila masukkan bajet yang sah (0 atau lebih).');
+  if (editingPersonalCatId) {
+    // Nama pada resit lama tidak diubah (disimpan bersama resit); hanya kategori dalam Tetapan/Summary dikemas kini.
+    const c = personalExpenseCategories.find(x => x.id === editingPersonalCatId);
+    if (c) { c.name = name; c.budget = budget; }
+    savePersonalExpenseCategories();
+    cancelEditPersonalCategory();
+    renderPersonalExpenseCategorySettings();
+    renderReceiptPersonalCategoryChoices();
+    toast('Kategori perbelanjaan peribadi dikemas kini.');
+    return;
+  }
   personalExpenseCategories.push({ id: 'pc-' + Date.now(), name, budget });
   savePersonalExpenseCategories();
   input.value = ''; budgetInput.value = '';
@@ -1852,6 +1880,7 @@ function deletePersonalExpenseCategory(id) {
   if (!item) return;
   if (!confirm('Padam kategori "' + item.name + '"? Sejarah resit terdahulu dikekalkan.')) return;
   personalExpenseCategories = personalExpenseCategories.filter(x => x.id !== id);
+  if (editingPersonalCatId === id) cancelEditPersonalCategory();
   savePersonalExpenseCategories();
   renderPersonalExpenseCategorySettings();
   renderReceiptPersonalCategoryChoices();
@@ -1864,7 +1893,7 @@ function renderPersonalExpenseCategorySettings() {
       .reduce((sum,r) => sum + (Number(r.total_amount) || 0), 0);
     const budget = Number(c.budget) || 0;
     const pct = budget > 0 ? Math.min(100, Math.round(spent / budget * 100)) : 0;
-    return `<div class="personal-cat-manage"><div style="flex:1;min-width:0"><strong>${esc(c.name)}</strong><div class="muted" style="font-size:11px">Bajet ${money(budget)} · Digunakan ${money(spent)}${budget > 0 ? ' · ' + pct + '%' : ''}</div></div><button type="button" onclick="deletePersonalExpenseCategory('${esc(c.id)}')">Padam</button></div>`;
+    return `<div class="personal-cat-manage"><div style="flex:1;min-width:0"><strong>${esc(c.name)}</strong><div class="muted" style="font-size:11px">Bajet ${money(budget)} · Digunakan ${money(spent)}${budget > 0 ? ' · ' + pct + '%' : ''}</div></div><button type="button" class="edit" onclick="startEditPersonalCategory('${esc(c.id)}')">Edit</button><button type="button" onclick="deletePersonalExpenseCategory('${esc(c.id)}')">Padam</button></div>`;
   }).join('') : '<div class="muted" style="font-size:12px;padding:8px 0">Belum ada kategori peribadi. Tambah kategori di bawah.</div>';
 }
 function renderReceiptPersonalCategoryChoices(selected) {
@@ -3943,7 +3972,7 @@ function renderDashboard() {
 
   safe(() => renderClassSummary(list));
   safe(() => renderAnalytics(list, from, to));
-  safe(renderBudgetBox); safe(renderInsights); safe(() => renderTop(list));
+  safe(renderInsights); safe(() => renderTop(list));
   safe(renderCalendar); safe(renderTrend); safe(renderChart);
 }
 
