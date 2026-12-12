@@ -1262,7 +1262,7 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
               <input type="checkbox" id="receipt-personal-category" />
               <label for="receipt-personal-category"><strong>Kategori Perbelanjaan Peribadi</strong><small>Tick untuk pilih kategori peribadi yang anda cipta dalam Tetapan.</small></label>
             </div>
-            <div id="receipt-personal-category-list" class="personal-cat-list" hidden></div>
+            <div id="receipt-personal-category-wrap" class="tax-cat-pick" hidden><select id="f-personal-category" aria-label="Kategori perbelanjaan peribadi"></select></div>
             <div id="receipt-category-error" class="personal-cat-empty" style="color:var(--danger)" hidden>Sila pilih sekurang-kurangnya satu kategori.</div>
           </section>
           <div class="field">
@@ -1867,16 +1867,20 @@ function renderPersonalExpenseCategorySettings() {
     return `<div class="personal-cat-manage"><div style="flex:1;min-width:0"><strong>${esc(c.name)}</strong><div class="muted" style="font-size:11px">Bajet ${money(budget)} · Digunakan ${money(spent)}${budget > 0 ? ' · ' + pct + '%' : ''}</div></div><button type="button" onclick="deletePersonalExpenseCategory('${esc(c.id)}')">Padam</button></div>`;
   }).join('') : '<div class="muted" style="font-size:12px;padding:8px 0">Belum ada kategori peribadi. Tambah kategori di bawah.</div>';
 }
-function renderReceiptPersonalCategoryChoices(selected = []) {
-  const wrap = $('receipt-personal-category-list');
-  if (!wrap) return;
-  const chosen = new Set(selected || []);
-  wrap.innerHTML = personalExpenseCategories.length ? personalExpenseCategories.map(c =>
-    `<label class="personal-cat-item"><input class="personal-cat-check" type="checkbox" value="${esc(c.id)}" ${chosen.has(c.id) ? 'checked' : ''}><span>${esc(c.name)}</span><span class="budget">Bajet ${money(Number(c.budget)||0)}</span></label>`
-  ).join('') : '<div class="personal-cat-empty">Belum ada kategori peribadi. Tambah dahulu di Tetapan.</div>';
+function renderReceiptPersonalCategoryChoices(selected) {
+  const sel = $('f-personal-category');
+  if (!sel) return;
+  const keep = (Array.isArray(selected) ? selected[0] : sel.value) || '';
+  const head = personalExpenseCategories.length ? '— Pilih kategori peribadi —' : '— Belum ada kategori peribadi (tambah di Tetapan) —';
+  sel.innerHTML = `<option value="">${head}</option>` + personalExpenseCategories.map(c =>
+    `<option value="${esc(c.id)}">${esc(c.name)}${Number(c.budget) > 0 ? ' · Bajet ' + money(Number(c.budget)) : ''}</option>`
+  ).join('');
+  if (keep && !personalExpenseCategories.some(c => c.id === keep)) sel.insertAdjacentHTML('beforeend', `<option value="${esc(keep)}">Kategori dipadam</option>`);
+  sel.value = keep;
 }
 function selectedPersonalExpenseCategories() {
-  return [...document.querySelectorAll('#receipt-personal-category-list input[type="checkbox"]:checked')].map(x => x.value);
+  const v = $('f-personal-category')?.value;
+  return v ? [v] : [];
 }
 function saveReceiptCategoryHistory(receipt) {
   try {
@@ -1895,7 +1899,7 @@ function saveReceiptCategoryHistory(receipt) {
 function syncReceiptCategoryVisibility(selected = []) {
   $('receipt-tax-category-wrap').hidden = !$('receipt-tax-category').checked;
   const personal = $('receipt-personal-category').checked;
-  $('receipt-personal-category-list').hidden = !personal;
+  $('receipt-personal-category-wrap').hidden = !personal;
   renderReceiptPersonalCategoryChoices(selected);
 }
 
@@ -3378,7 +3382,9 @@ function saveReceipt() {
   const selectedTypes = [];
   if ($('receipt-tax-category').checked) selectedTypes.push('tax');
   if ($('receipt-personal-category').checked) selectedTypes.push('personal');
-  const selectedPersonal = $('receipt-personal-category').checked ? selectedPersonalExpenseCategories() : [];
+  let selectedPersonal = $('receipt-personal-category').checked ? selectedPersonalExpenseCategories() : [];
+  const oldPersonal = editingId ? (receipts.find((x) => x.id === editingId)?.personal_categories || []) : [];
+  if (selectedPersonal.length && oldPersonal.length > 1 && selectedPersonal[0] === oldPersonal[0]) selectedPersonal = [...oldPersonal]; // resit lama berbilang kategori kekal jika tidak diubah
   const selectedTax = $('receipt-tax-category').checked ? $('f-tax-category').value : '';
   if (currentType !== 'income' && selectedTypes.length === 0) {
     $('receipt-category-error').hidden = false;
@@ -3392,7 +3398,7 @@ function saveReceipt() {
   }
   if (currentType !== 'income' && selectedTypes.includes('personal') && selectedPersonal.length === 0) {
     $('receipt-category-error').hidden = false;
-    toast('Pilih sekurang-kurangnya satu kategori perbelanjaan peribadi.');
+    toast('Pilih kategori perbelanjaan peribadi daripada dropdown.');
     return;
   }
   $('receipt-category-error').hidden = true;
