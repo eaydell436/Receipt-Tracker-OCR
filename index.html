@@ -286,6 +286,7 @@ textarea { resize: none; }
 
 
 /* ================= MODUL TAX ================= */
+#legacy-category-settings { display:none !important; }
 .tax-year-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0 14px; color:var(--text-muted); font-size:13px; }
 .tax-year-row select { width:auto; min-width:110px; }
 .tax-summary { padding:18px; margin-bottom:16px; }
@@ -1002,7 +1003,7 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
           <div class="section-title">Pelepasan mengikut kategori</div>
           <div id="tax-relief-list"></div>
           <div class="section-title">Padankan resit perbelanjaan</div>
-          <p class="muted tax-help">Pilih kategori pelepasan yang paling sesuai untuk setiap resit. Tiada resit akan dianggap layak secara automatik. Resit pendapatan tidak dipaparkan.</p>
+          <p class="muted tax-help">Kategori resit dipadankan terus dengan kategori pelepasan cukai. Pilih kategori yang tepat semasa menambah atau mengedit resit. Kelayakan sebenar masih perlu disahkan. Resit pendapatan tidak dipaparkan.</p>
           <div id="tax-receipt-list"></div>
           <div class="tax-source">Rujukan: HASiL, “Pelepasan Cukai Individu Pemastautin Tahun Taksiran 2026” (dikemas kini 1 Disember 2026). <a href="https://www.hasil.gov.my/wp-content/uploads/Pelepasan-Cukai-TT2026.pdf" target="_blank" rel="noopener">Lihat dokumen rasmi</a>.</div>
         </main>
@@ -1067,8 +1068,8 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
             </div>
           </div>
 
-          <div class="section-title" data-i18n="sec_category"></div>
-          <div class="card">
+          <div class="section-title" data-i18n="sec_category" style="display:none"></div>
+          <div class="card" id="legacy-category-settings" style="display:none">
             <div id="cat-settings-list"></div>
             <div class="cat-add">
               <div class="icon-picker" id="new-cat-picker"></div>
@@ -1759,14 +1760,27 @@ const selected = new Set();
 
 // ---------- Kategori ----------
 const DEFAULT_CATS = [
-  { name: 'Gaji', icon: 'wallet' }, { name: 'Pendapatan Lain', icon: 'receipt' }, { name: 'Penjagaan Ibu Bapa', icon: 'heart-pulse' },
-  { name: 'Makanan & Minuman', icon: 'utensils' }, { name: 'Rumah Tangga', icon: 'home' }, { name: 'Pengangkutan', icon: 'car' },
-  { name: 'Kenderaan & Servis', icon: 'car' }, { name: 'Utiliti & Internet', icon: 'receipt' }, { name: 'Gaya Hidup', icon: 'bag' },
-  { name: 'Perubatan & Kesihatan', icon: 'heart-pulse' }, { name: 'Anak & Tanggungan', icon: 'package' }, { name: 'Sukan Tambahan', icon: 'heart-pulse' },
-  { name: 'Insuran & Persaraan', icon: 'package' }, { name: 'Pinjaman Rumah', icon: 'home' }, { name: 'SSPN & Simpanan', icon: 'receipt' },
-  { name: 'Pelancongan', icon: 'plane' }, { name: 'Pendidikan & Kemahiran', icon: 'package' },
+  { name: 'Gaji', icon: 'wallet' }, { name: 'Pendapatan Lain', icon: 'receipt' },
+  { name: 'Yuran Pengajian Sendiri', icon: 'book' },
+  { name: 'Faedah Pinjaman Rumah Pertama', icon: 'home' },
+  { name: 'Perubatan & Rawatan', icon: 'heart-pulse' },
+  { name: 'Pemeriksaan Kesihatan', icon: 'heart-pulse' },
+  { name: 'Rawatan Ibu Bapa / Datuk Nenek', icon: 'heart-pulse' },
+  { name: 'Alatan Sokongan OKU', icon: 'package' },
+  { name: 'Gaya Hidup', icon: 'bag' },
+  { name: 'Pelancongan Domestik', icon: 'plane' },
+  { name: 'Sukan & Gimnasium', icon: 'heart-pulse' },
+  { name: 'Pengecas EV / CCTV / Pengurusan Sisa', icon: 'zap' },
+  { name: 'Insurans Hayat / Takaful & KWSP', icon: 'wallet' },
+  { name: 'Insurans Perubatan / Pendidikan', icon: 'heart-pulse' },
+  { name: 'Skim Persaraan Swasta (PRS)', icon: 'wallet' },
+  { name: 'Simpanan Bersih SSPN', icon: 'landmark' },
+  { name: 'Caruman PERKESO', icon: 'briefcase' },
+  { name: 'Yuran Taska / Tadika / Jagaan', icon: 'package' },
+  { name: 'Alatan Penyusuan Ibu', icon: 'package' },
+  { name: 'Perbelanjaan Lain (Semak Kelayakan)', icon: 'tag' },
 ];
-const FALLBACK_CAT = 'Anak & Tanggungan';
+const FALLBACK_CAT = 'Perbelanjaan Lain (Semak Kelayakan)';
 const CAT_ICONS = [
   'utensils', 'receipt', 'bed', 'car', 'bag', 'heart-pulse', 'wallet', 'package', 'tag', 'coffee', 'home', 'zap', 'plane', 'gift', 'book',
   'phone', 'briefcase', 'credit-card', 'banknote', 'landmark',
@@ -2462,7 +2476,27 @@ function switchView(viewName) {
 // ==========================================
 const TAX_YEAR_KEY = 'receiptTrackerTaxYear';
 let taxYear = localStorage.getItem(TAX_YEAR_KEY) || '2026';
-let taxReceiptMap = loadJSON('taxReceiptMap2026', {});
+// Pemetaan automatik: kategori resit ialah kategori cukai yang sama.
+const TAX_CATEGORY_TO_RELIEF = {
+  'Yuran Pengajian Sendiri':'education',
+  'Faedah Pinjaman Rumah Pertama':'home_loan_500',
+  'Perubatan & Rawatan':'medical',
+  'Pemeriksaan Kesihatan':'health_check',
+  'Rawatan Ibu Bapa / Datuk Nenek':'parents_medical',
+  'Alatan Sokongan OKU':'assistive',
+  'Gaya Hidup':'lifestyle',
+  'Pelancongan Domestik':'tourism',
+  'Sukan & Gimnasium':'sports',
+  'Pengecas EV / CCTV / Pengurusan Sisa':'ev_home',
+  'Insurans Hayat / Takaful & KWSP':'life_epf',
+  'Insurans Perubatan / Pendidikan':'insurance_med',
+  'Skim Persaraan Swasta (PRS)':'prs',
+  'Simpanan Bersih SSPN':'sspn',
+  'Caruman PERKESO':'perkeso',
+  'Yuran Taska / Tadika / Jagaan':'childcare',
+  'Alatan Penyusuan Ibu':'breastfeeding'
+};
+const TAX_RELIEF_BY_ID = {};
 const TAX_RELIEFS = [
   {id:'individual', name:'Individu dan saudara tanggungan', cap:9000, note:'Pelepasan automatik mengikut ringkasan HASiL; bukan sasaran perbelanjaan resit.', expense:false},
   {id:'spouse', name:'Suami / isteri atau bayaran alimoni', cap:4000, note:'Tertakluk kepada syarat pendapatan pasangan / taksiran bersama.'},
@@ -2490,15 +2524,51 @@ const TAX_RELIEFS = [
   {id:'childcare', name:'Yuran pusat jagaan / taska / tadika', cap:3000, note:'Pusat berdaftar; termasuk pusat jagaan harian/transit berdaftar sehingga umur 12 tahun. Tuntutan salah seorang ibu/bapa.'},
   {id:'breastfeeding', name:'Alatan penyusuan ibu', cap:1000, note:'Pembayar cukai wanita; anak berumur 2 tahun ke bawah; sekali setiap 2 tahun taksiran.'}
 ];
+TAX_RELIEFS.forEach(x => { TAX_RELIEF_BY_ID[x.id] = x; });
 const taxMoney = (n) => money(Number(n) || 0);
+function reliefIdForReceipt(r) { return TAX_CATEGORY_TO_RELIEF[r.category] || ''; }
+
+// Migrasi kategori lama kepada set kategori cukai lalai. Resit sedia ada dikekalkan.
+function migrateToTaxCategories() {
+  const migrationKey = 'receiptTrackerTaxCategoriesMigrated2026';
+  if (localStorage.getItem(migrationKey) === '1') return;
+  const aliases = {
+    'Pendidikan & Kemahiran':'Yuran Pengajian Sendiri',
+    'Pinjaman Rumah':'Faedah Pinjaman Rumah Pertama',
+    'Perubatan & Kesihatan':'Perubatan & Rawatan',
+    'Penjagaan Ibu Bapa':'Rawatan Ibu Bapa / Datuk Nenek',
+    'Gaya Hidup':'Gaya Hidup',
+    'Pelancongan':'Pelancongan Domestik',
+    'Sukan Tambahan':'Sukan & Gimnasium',
+    'Insuran & Persaraan':'Insurans Hayat / Takaful & KWSP',
+    'SSPN & Simpanan':'Simpanan Bersih SSPN',
+    'Utiliti & Internet':'Gaya Hidup',
+    'Makanan & Minuman':'Perbelanjaan Lain (Semak Kelayakan)',
+    'Rumah Tangga':'Perbelanjaan Lain (Semak Kelayakan)',
+    'Pengangkutan':'Perbelanjaan Lain (Semak Kelayakan)',
+    'Kenderaan & Servis':'Perbelanjaan Lain (Semak Kelayakan)',
+    'Anak & Tanggungan':'Perbelanjaan Lain (Semak Kelayakan)'
+  };
+  const valid = new Set(DEFAULT_CATS.map(c => c.name));
+  receipts.forEach(r => {
+    if (r.type === 'income') {
+      if (!valid.has(r.category)) r.category = 'Pendapatan Lain';
+      return;
+    }
+    const mapped = aliases[r.category] || (valid.has(r.category) ? r.category : 'Perbelanjaan Lain (Semak Kelayakan)');
+    r.category = mapped;
+  });
+  customCats = [];
+  catOrder = [];
+  saveSetting('customCats', []);
+  saveSetting('catOrder', []);
+  localStorage.setItem(migrationKey, '1');
+  if (DB.ok && receipts.length) persist(() => DB.putReceipts(receipts));
+}
+
 function setTaxYear(v) {
   taxYear = String(v || '2026');
   localStorage.setItem(TAX_YEAR_KEY, taxYear);
-  renderTax();
-}
-function setTaxReceipt(id, reliefId) {
-  if (reliefId) taxReceiptMap[id] = reliefId; else delete taxReceiptMap[id];
-  saveSetting('taxReceiptMap2026', taxReceiptMap);
   renderTax();
 }
 function taxYearReceipts() {
@@ -2509,12 +2579,12 @@ function renderTax() {
   if (!yearEl) return;
   yearEl.value = taxYear;
   const list = taxYearReceipts();
-  const mappedTotal = list.reduce((sum, r) => taxReceiptMap[r.id] ? sum + (Number(r.total_amount) || 0) : sum, 0);
+  const mappedTotal = list.reduce((sum, r) => reliefIdForReceipt(r) ? sum + (Number(r.total_amount) || 0) : sum, 0);
   $('tax-total').textContent = taxMoney(mappedTotal);
-  $('tax-summary-sub').textContent = `${list.filter(r => taxReceiptMap[r.id]).length} resit dipadankan · ${list.length} resit perbelanjaan dalam tahun 2026`;
+  $('tax-summary-sub').textContent = `${list.filter(r => reliefIdForReceipt(r)).length} resit dalam kategori pelepasan · ${list.length} resit perbelanjaan dalam tahun 2026`;
   const reliefWrap = $('tax-relief-list');
   const sums = {};
-  list.forEach(r => { const id = taxReceiptMap[r.id]; if (id) sums[id] = (sums[id] || 0) + (Number(r.total_amount) || 0); });
+  list.forEach(r => { const id = reliefIdForReceipt(r); if (id) sums[id] = (sums[id] || 0) + (Number(r.total_amount) || 0); });
   const poolSums = {};
   TAX_RELIEFS.filter(x => x.group).forEach(x => poolSums[x.group] = Object.keys(sums).reduce((n,id) => {
     const relief = TAX_RELIEFS.find(y => y.id === id);
@@ -2535,11 +2605,14 @@ function renderTax() {
   const receiptWrap = $('tax-receipt-list');
   const sorted = [...list].sort((a,b) => String(b.receipt_date).localeCompare(String(a.receipt_date)));
   if (!sorted.length) {
-    receiptWrap.innerHTML = '<div class="tax-empty">Belum ada resit perbelanjaan bagi tahun 2026. Tambah atau imbas resit seperti biasa untuk mula memadankan.</div>';
+    receiptWrap.innerHTML = '<div class="tax-empty">Belum ada resit perbelanjaan bagi tahun 2026. Tambah atau imbas resit menggunakan kategori cukai lalai untuk melihat ringkasan di sini.</div>';
     return;
   }
-  const opts = `<option value="">Tidak dipadankan</option>` + TAX_RELIEFS.filter(x => x.expense !== false).map(x => `<option value="${x.id}">${esc(x.name)} · Had ${taxMoney(x.cap)}</option>`).join('');
-  receiptWrap.innerHTML = sorted.map(r => `<div class="tax-receipt-row"><div class="tax-receipt-top"><div><div class="tax-receipt-name">${esc(r.merchant_name || 'Perbelanjaan')}</div><div class="tax-receipt-sub">${esc(formatDate(r.receipt_date))} · ${esc(catLabel(r.category || ''))}</div></div><div class="tax-receipt-amount">${taxMoney(r.total_amount)}</div></div><select aria-label="Padanan pelepasan cukai" onchange="setTaxReceipt('${String(r.id).replace(/'/g, '&#39;')}', this.value)">${opts.replace(`value="${taxReceiptMap[r.id] || ''}"`, `value="${taxReceiptMap[r.id] || ''}" selected`)}</select></div>`).join('');
+  receiptWrap.innerHTML = sorted.map(r => {
+    const reliefId = reliefIdForReceipt(r);
+    const relief = TAX_RELIEF_BY_ID[reliefId];
+    return `<div class="tax-receipt-row"><div class="tax-receipt-top"><div><div class="tax-receipt-name">${esc(r.merchant_name || 'Perbelanjaan')}</div><div class="tax-receipt-sub">${esc(formatDate(r.receipt_date))} · ${esc(catLabel(r.category || ''))}</div></div><div class="tax-receipt-amount">${taxMoney(r.total_amount)}</div></div><div class="tax-note">${relief ? `Dipadankan terus: ${esc(relief.name)} · Had rujukan ${taxMoney(relief.cap)}. Kelayakan sebenar perlu disahkan.` : 'Tidak dipadankan dengan pelepasan khusus. Semak kategori dan syarat HASiL.'}</div></div>`;
+  }).join('');
 }
 
 
@@ -3740,6 +3813,8 @@ function cancelEditCategory() {
 }
 
 function addCategory() {
+  toast('Kategori ditetapkan mengikut kategori pelepasan cukai Tahun Taksiran 2026.');
+  return;
   const name = $('new-cat-name').value.trim();
   if (!name) return toast(t('need_cat_name'));
   const bVal = parseFloat($('new-cat-budget').value);
@@ -4249,6 +4324,7 @@ async function startAppForSession(session, recordLogin = false) {
     receipts = generateDemoReceipts();
   }
 
+  migrateToTaxCategories();
   receiptsInScope = receipts;
   init();
 
