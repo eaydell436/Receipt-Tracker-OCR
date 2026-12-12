@@ -294,6 +294,14 @@ textarea { resize: none; }
 .tax-total { font-size:30px; line-height:1.2; font-weight:700; color:var(--primary); margin:7px 0; font-variant-numeric:tabular-nums; }
 .tax-summary-sub { color:var(--text-muted); font-size:12px; }
 .tax-disclaimer { border-top:1px solid var(--border-color); margin-top:13px; padding-top:11px; font-size:12px; line-height:1.5; color:var(--text-muted); }
+.tax-section-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:18px; }
+.tax-section-heading .section-title { margin:0 0 10px; }
+.tax-count { color:var(--text-muted); font-size:11px; white-space:nowrap; }
+.tax-filter-wrap { display:flex; gap:7px; overflow-x:auto; padding:2px 1px 9px; margin-bottom:5px; scrollbar-width:thin; }
+.tax-filter { flex:0 0 auto; border:1px solid var(--border-color); border-radius:999px; background:var(--bg-card); color:var(--text-muted); padding:8px 11px; font:inherit; font-size:11px; cursor:pointer; }
+.tax-filter.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+.tax-filter-hint { font-size:11px; line-height:1.45; margin:0 0 10px; }
+.tax-filter-empty { padding:15px; text-align:center; color:var(--text-muted); font-size:12px; border:1px dashed var(--border-color); border-radius:10px; margin-bottom:10px; }
 .tax-relief-card { background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:13px; margin-bottom:9px; }
 .tax-relief-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
 .tax-relief-name { font-size:14px; font-weight:600; color:var(--text-main); line-height:1.35; }
@@ -1000,9 +1008,20 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
             <div class="tax-summary-sub" id="tax-summary-sub">Had rujukan kategori: berdasarkan senarai rasmi HASiL</div>
             <div class="tax-disclaimer">Angka ini ialah jumlah resit yang direkod dan dipadankan, bukan jumlah pelepasan yang telah disahkan atau tuntutan cukai. Semak syarat dan dokumen sokongan sebelum e-Filing.</div>
           </div>
-          <div class="section-title">Pelepasan mengikut kategori</div>
+          <div class="tax-section-heading">
+            <div class="section-title">Kategori pelepasan cukai</div>
+            <span class="tax-count" id="tax-relief-count">25 kategori</span>
+          </div>
+          <div class="tax-filter-wrap" aria-label="Tapis kategori pelepasan cukai">
+            <button type="button" class="tax-filter active" data-tax-filter="all" onclick="setTaxFilter('all',this)">Semua</button>
+            <button type="button" class="tax-filter" data-tax-filter="expense" onclick="setTaxFilter('expense',this)">Perbelanjaan</button>
+            <button type="button" class="tax-filter" data-tax-filter="family" onclick="setTaxFilter('family',this)">Individu & keluarga</button>
+            <button type="button" class="tax-filter" data-tax-filter="with" onclick="setTaxFilter('with',this)">Ada resit</button>
+            <button type="button" class="tax-filter" data-tax-filter="without" onclick="setTaxFilter('without',this)">Belum ada resit</button>
+          </div>
+          <p class="muted tax-filter-hint" id="tax-filter-hint">Paparan semua kategori pelepasan. Nilai resit ialah padanan awal dan belum mengesahkan kelayakan.</p>
           <div id="tax-relief-list"></div>
-          <div class="section-title">Padankan resit perbelanjaan</div>
+          <div class="section-title">Senarai resit berkaitan cukai</div>
           <p class="muted tax-help">Kategori resit dipadankan terus dengan kategori pelepasan cukai. Pilih kategori yang tepat semasa menambah atau mengedit resit. Kelayakan sebenar masih perlu disahkan. Resit pendapatan tidak dipaparkan.</p>
           <div id="tax-receipt-list"></div>
           <div class="tax-source">Rujukan: HASiL, “Pelepasan Cukai Individu Pemastautin Tahun Taksiran 2026” (dikemas kini 1 Disember 2026). <a href="https://www.hasil.gov.my/wp-content/uploads/Pelepasan-Cukai-TT2026.pdf" target="_blank" rel="noopener">Lihat dokumen rasmi</a>.</div>
@@ -2569,17 +2588,25 @@ function setTaxYear(v) {
   renderTax();
 }
 function taxYearReceipts() {
-  return receipts.filter(r => (r.type || 'expense') === 'expense' && String(r.receipt_date || '').startsWith('2026'));
+  return receipts.filter(r => (r.type || 'expense') === 'expense' && String(r.receipt_date || '').startsWith(String(taxYear)));
+}
+
+let taxFilter = 'all';
+function setTaxFilter(filter, button) {
+  taxFilter = ['all','expense','family','with','without'].includes(filter) ? filter : 'all';
+  document.querySelectorAll('[data-tax-filter]').forEach(el => el.classList.toggle('active', el.dataset.taxFilter === taxFilter));
+  renderTax();
 }
 function renderTax() {
   const yearEl = $('tax-year');
   if (!yearEl) return;
   yearEl.value = taxYear;
   const list = taxYearReceipts();
-  const mappedTotal = list.reduce((sum, r) => reliefIdForReceipt(r) ? sum + (Number(r.total_amount) || 0) : sum, 0);
+  const mappedReceipts = list.filter(r => reliefIdForReceipt(r));
+  const mappedTotal = mappedReceipts.reduce((sum, r) => sum + (Number(r.total_amount) || 0), 0);
   $('tax-total').textContent = taxMoney(mappedTotal);
-  $('tax-summary-sub').textContent = `${list.filter(r => reliefIdForReceipt(r)).length} resit dalam kategori pelepasan · ${list.length} resit perbelanjaan dalam tahun 2026`;
-  const reliefWrap = $('tax-relief-list');
+  $('tax-summary-sub').textContent = `${mappedReceipts.length} resit dipadankan · ${list.length} resit perbelanjaan bagi Tahun Taksiran ${taxYear}`;
+
   const sums = {};
   list.forEach(r => { const id = reliefIdForReceipt(r); if (id) sums[id] = (sums[id] || 0) + (Number(r.total_amount) || 0); });
   const poolSums = {};
@@ -2587,22 +2614,51 @@ function renderTax() {
     const relief = TAX_RELIEFS.find(y => y.id === id);
     return n + (relief && relief.group === x.group ? sums[id] : 0);
   }, 0));
-  reliefWrap.innerHTML = TAX_RELIEFS.map(x => {
+
+  const receiptCountByRelief = {};
+  list.forEach(r => { const id = reliefIdForReceipt(r); if (id) receiptCountByRelief[id] = (receiptCountByRelief[id] || 0) + 1; });
+  const isFamilyRelief = x => x.expense === false;
+  const filteredReliefs = TAX_RELIEFS.filter(x => {
+    const hasReceipt = (receiptCountByRelief[x.id] || 0) > 0;
+    if (taxFilter === 'expense') return !isFamilyRelief(x);
+    if (taxFilter === 'family') return isFamilyRelief(x);
+    if (taxFilter === 'with') return hasReceipt;
+    if (taxFilter === 'without') return !hasReceipt;
+    return true;
+  });
+
+  const filterHints = {
+    all: 'Paparan semua kategori pelepasan. Nilai resit ialah padanan awal dan belum mengesahkan kelayakan.',
+    expense: 'Kategori yang lazimnya memerlukan perbelanjaan atau dokumen bayaran. Semak syarat khusus setiap kategori.',
+    family: 'Pelepasan berkaitan individu, pasangan dan anak. Kategori ini biasanya tidak dipadankan melalui resit perbelanjaan.',
+    with: 'Kategori yang mempunyai sekurang-kurangnya satu resit dipadankan dalam rekod tahun taksiran ini.',
+    without: 'Kategori yang belum mempunyai resit dipadankan. Ini tidak bermaksud anda layak atau perlu membuat perbelanjaan.'
+  };
+  const hint = $('tax-filter-hint');
+  if (hint) hint.textContent = filterHints[taxFilter];
+  const count = $('tax-relief-count');
+  if (count) count.textContent = `${filteredReliefs.length} daripada ${TAX_RELIEFS.length} kategori`;
+
+  const reliefWrap = $('tax-relief-list');
+  reliefWrap.innerHTML = filteredReliefs.length ? filteredReliefs.map(x => {
     const amount = sums[x.id] || 0;
     const used = x.group ? poolSums[x.group] : amount;
     const cap = x.group ? 10000 : x.cap;
     const pct = Math.min(100, cap ? used / cap * 100 : 0);
     const displayUsed = x.group ? amount : used;
-    const capLabel = x.group ? `Subhad ${taxMoney(x.cap)} · had gabungan RM10,000` : `Had ${taxMoney(x.cap)}`;
+    const receiptCount = receiptCountByRelief[x.id] || 0;
+    const capLabel = x.group ? `Subhad ${taxMoney(x.cap)} · had gabungan RM10,000` : `Had rujukan ${taxMoney(x.cap)}`;
+    const receiptLabel = receiptCount ? `${receiptCount} resit direkod` : 'Belum ada resit';
     return `<div class="tax-relief-card"><div class="tax-relief-head"><div class="tax-relief-name">${esc(x.name)}</div><div class="tax-cap">${capLabel}</div></div>
-      <div class="tax-relief-meta"><span>Resit dipadankan: ${taxMoney(displayUsed)}</span><span>${pct.toFixed(0)}% had ${x.group ? 'gabungan' : 'kategori'}</span></div>
+      <div class="tax-relief-meta"><span>${receiptLabel} · ${taxMoney(displayUsed)}</span><span>${pct.toFixed(0)}% had ${x.group ? 'gabungan' : 'kategori'}</span></div>
       <div class="tax-track"><span style="width:${pct.toFixed(1)}%"></span></div>
-      <div class="tax-note">${esc(x.note)}${x.expense === false ? ' Kategori ini bukan sasaran perbelanjaan resit.' : ' Nilai dipaparkan belum disahkan layak.'}</div></div>`;
-  }).join('');
+      <div class="tax-note">${esc(x.note)}${x.expense === false ? ' Pelepasan keluarga/individu; bukan sasaran perbelanjaan resit.' : ' Nilai resit belum disahkan layak. Semak dokumen dan syarat HASiL.'}</div></div>`;
+  }).join('') : '<div class="tax-filter-empty">Tiada kategori untuk tapisan ini.</div>';
+
   const receiptWrap = $('tax-receipt-list');
   const sorted = [...list].sort((a,b) => String(b.receipt_date).localeCompare(String(a.receipt_date)));
   if (!sorted.length) {
-    receiptWrap.innerHTML = '<div class="tax-empty">Belum ada resit perbelanjaan bagi tahun 2026. Tambah atau imbas resit menggunakan kategori cukai lalai untuk melihat ringkasan di sini.</div>';
+    receiptWrap.innerHTML = `<div class="tax-empty">Belum ada resit perbelanjaan bagi Tahun Taksiran ${esc(taxYear)}. Tambah atau imbas resit dan pilih kategori yang berkaitan untuk melihat padanan di sini.</div>`;
     return;
   }
   receiptWrap.innerHTML = sorted.map(r => {
