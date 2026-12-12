@@ -284,6 +284,33 @@ textarea { resize: none; }
 .toast.has-act { pointer-events: auto; }
 .toast-act { background: none; border: none; color: #8fc1ff; font-weight: 600; font-size: 14px; cursor: pointer; padding: 4px 6px; }
 
+
+/* ================= MODUL TAX ================= */
+.tax-year-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0 14px; color:var(--text-muted); font-size:13px; }
+.tax-year-row select { width:auto; min-width:110px; }
+.tax-summary { padding:18px; margin-bottom:16px; }
+.tax-summary-label { color:var(--text-muted); font-size:13px; }
+.tax-total { font-size:30px; line-height:1.2; font-weight:700; color:var(--primary); margin:7px 0; font-variant-numeric:tabular-nums; }
+.tax-summary-sub { color:var(--text-muted); font-size:12px; }
+.tax-disclaimer { border-top:1px solid var(--border-color); margin-top:13px; padding-top:11px; font-size:12px; line-height:1.5; color:var(--text-muted); }
+.tax-relief-card { background:var(--bg-card); border:1px solid var(--border-color); border-radius:12px; padding:13px; margin-bottom:9px; }
+.tax-relief-head { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.tax-relief-name { font-size:14px; font-weight:600; color:var(--text-main); line-height:1.35; }
+.tax-cap { font-size:12px; color:var(--text-muted); white-space:nowrap; text-align:right; }
+.tax-relief-meta { display:flex; justify-content:space-between; gap:8px; margin-top:8px; color:var(--text-muted); font-size:12px; }
+.tax-track { height:7px; border-radius:99px; background:var(--bg-card-light); overflow:hidden; margin-top:7px; }
+.tax-track > span { display:block; height:100%; background:var(--primary); border-radius:99px; }
+.tax-note { color:var(--text-muted); font-size:11px; line-height:1.4; margin-top:7px; }
+.tax-help { font-size:12px; line-height:1.5; margin:-4px 0 10px; }
+.tax-receipt-row { border:1px solid var(--border-color); border-radius:10px; background:var(--bg-card); padding:11px; margin-bottom:8px; }
+.tax-receipt-top { display:flex; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.tax-receipt-name { font-size:13px; font-weight:600; color:var(--text-main); }
+.tax-receipt-sub { color:var(--text-muted); font-size:11px; margin-top:3px; }
+.tax-receipt-amount { font-size:13px; font-weight:600; white-space:nowrap; }
+.tax-source { font-size:11px; color:var(--text-muted); line-height:1.5; margin:16px 2px 6px; }
+.tax-source a { color:var(--primary); }
+.tax-empty { padding:16px; text-align:center; color:var(--text-muted); font-size:13px; background:var(--bg-card); border:1px dashed var(--border-color); border-radius:10px; }
+
 /* ================= BOTTOM NAV ================= */
 .bottom-nav {
   flex-shrink: 0; width: 100%; background-color: var(--bg-card); border-top: 1px solid var(--border-color);
@@ -958,6 +985,28 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
           <input type="file" id="file-ai" accept="image/*,.heic,.heif" hidden />
         </main>
 
+        <!-- ===== MODUL TAX ===== -->
+        <main id="view-tax" class="view">
+          <h1>Modul TAX</h1>
+          <p class="subtitle">Pelepasan cukai individu pemastautin · Tahun Taksiran 2026</p>
+          <div class="tax-year-row">
+            <label for="tax-year">Tahun Taksiran</label>
+            <select id="tax-year" onchange="setTaxYear(this.value)"><option value="2026" selected>2026</option></select>
+          </div>
+          <div class="card tax-summary">
+            <div class="tax-summary-label">Jumlah perbelanjaan resit yang dipadankan</div>
+            <div class="tax-total" id="tax-total">RM0.00</div>
+            <div class="tax-summary-sub" id="tax-summary-sub">Had rujukan kategori: berdasarkan senarai rasmi HASiL</div>
+            <div class="tax-disclaimer">Angka ini ialah jumlah resit yang direkod dan dipadankan, bukan jumlah pelepasan yang telah disahkan atau tuntutan cukai. Semak syarat dan dokumen sokongan sebelum e-Filing.</div>
+          </div>
+          <div class="section-title">Pelepasan mengikut kategori</div>
+          <div id="tax-relief-list"></div>
+          <div class="section-title">Padankan resit perbelanjaan</div>
+          <p class="muted tax-help">Pilih kategori pelepasan yang paling sesuai untuk setiap resit. Tiada resit akan dianggap layak secara automatik. Resit pendapatan tidak dipaparkan.</p>
+          <div id="tax-receipt-list"></div>
+          <div class="tax-source">Rujukan: HASiL, “Pelepasan Cukai Individu Pemastautin Tahun Taksiran 2026” (dikemas kini 1 Disember 2026). <a href="https://www.hasil.gov.my/wp-content/uploads/Pelepasan-Cukai-TT2026.pdf" target="_blank" rel="noopener">Lihat dokumen rasmi</a>.</div>
+        </main>
+
         <!-- ===== SETTINGS ===== -->
         <main id="view-settings" class="view">
           <h1 data-i18n="title_settings"></h1>
@@ -1264,6 +1313,9 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
         </button>
         <button class="nav-item" onclick="openSheet()">
           <svg class="ic"><use href="#i-plus" /></svg><span data-i18n="add"></span>
+        </button>
+        <button class="nav-item" data-view="tax" onclick="switchView('tax')">
+          <svg class="ic"><use href="#i-wallet" /></svg><span>Cukai</span>
         </button>
         <button class="nav-item" data-view="settings" onclick="switchView('settings')">
           <svg class="ic"><use href="#i-sliders" /></svg><span data-i18n="title_settings"></span>
@@ -2397,10 +2449,99 @@ function switchView(viewName) {
   document.querySelectorAll('.nav-item[data-view]').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === viewName));
   $('app-content').scrollTop = 0;
   if (viewName === 'dashboard') renderDashboard();
+  if (viewName === 'tax') renderTax();
   if (viewName === 'settings') {
     renderCategorySettings(); renderPaymentSettings(); renderIconPicker();
   }
 }
+
+
+// ==========================================
+// MODUL TAX · TAHUN TAKSIRAN 2026
+// Padanan manual sahaja; resit bukan bukti kelayakan cukai.
+// ==========================================
+const TAX_YEAR_KEY = 'receiptTrackerTaxYear';
+let taxYear = localStorage.getItem(TAX_YEAR_KEY) || '2026';
+let taxReceiptMap = loadJSON('taxReceiptMap2026', {});
+const TAX_RELIEFS = [
+  {id:'individual', name:'Individu dan saudara tanggungan', cap:9000, note:'Pelepasan automatik mengikut ringkasan HASiL; bukan sasaran perbelanjaan resit.', expense:false},
+  {id:'spouse', name:'Suami / isteri atau bayaran alimoni', cap:4000, note:'Tertakluk kepada syarat pendapatan pasangan / taksiran bersama.'},
+  {id:'education', name:'Yuran pengajian sendiri', cap:7000, note:'Bidang dan tahap pengajian tertakluk kepada syarat HASiL.'},
+  {id:'spouse_disabled', name:'Suami / isteri kurang upaya', cap:6000, note:'Pelepasan keluarga; bukan perbelanjaan resit biasa.', expense:false},
+  {id:'home_loan_500', name:'Faedah pinjaman rumah pertama (harga rumah sehingga RM500,000)', cap:7000, note:'SPA 1 Jan 2025–31 Dis 2027; tertakluk syarat.'},
+  {id:'home_loan_750', name:'Faedah pinjaman rumah pertama (harga rumah RM500,000–RM750,000)', cap:5000, note:'SPA 1 Jan 2025–31 Dis 2027; tertakluk syarat.'},
+  {id:'medical', name:'Perbelanjaan perubatan', cap:10000, group:'health', note:'Penyakit serius, rawatan kesuburan, vaksinasi (subhad RM1,000), pergigian (subhad RM1,000). Had gabungan kesihatan RM10,000.'},
+  {id:'health_check', name:'Pemeriksaan kesihatan', cap:1000, group:'health', note:'Pemeriksaan penuh, kesihatan mental, ujian pengesanan penyakit dan peralatan pemeriksaan kendiri. Subhad dalam had gabungan RM10,000.'},
+  {id:'learning_disability', name:'Anak kurang upaya pembelajaran', cap:10000, note:'Penilaian diagnosis, intervensi awal atau rawatan pemulihan; tertakluk syarat.'},
+  {id:'assistive', name:'Alatan sokongan OKU', cap:6000, note:'Untuk diri sendiri, pasangan, anak atau ibu bapa kurang upaya.'},
+  {id:'parents_medical', name:'Rawatan perubatan ibu bapa dan datuk nenek', cap:8000, note:'Termasuk rawatan, pergigian, keperluan khas dan penjaga; subhad pemeriksaan penuh RM1,000.'},
+  {id:'lifestyle', name:'Gaya hidup umum', cap:2500, note:'Buku, komputer, telefon pintar, tablet, internet dan kursus kemahiran; syarat penggunaan terpakai.'},
+  {id:'tourism', name:'Pelancongan domestik', cap:1000, note:'Fi kemasukan pelancongan, kebudayaan dan kesenian yang layak.'},
+  {id:'sports', name:'Gaya hidup berkaitan sukan', cap:1000, note:'Peralatan, sewaan/fi kemasukan fasiliti, fi pertandingan dan keahlian gimnasium/latihan sukan.'},
+  {id:'ev_home', name:'Pengecas EV, CCTV, mesin kompos dan mesin rincik sisa makanan', cap:2500, note:'Kegunaan domestik; CCTV/mesin rincik setiap 2 tahun taksiran, mesin kompos setiap 3 tahun taksiran.'},
+  {id:'life_epf', name:'Insurans hayat / takaful keluarga dan KWSP', cap:7000, note:'Had gabungan mengikut pecahan dan syarat caruman yang ditetapkan HASiL.'},
+  {id:'prs', name:'Skim Persaraan Swasta (PRS)', cap:3000, note:'Pelepasan dilanjutkan sehingga 2030.'},
+  {id:'sspn', name:'Simpanan bersih SSPN', cap:8000, note:'Deposit ditolak pengeluaran dalam tahun semasa.'},
+  {id:'perkeso', name:'Caruman PERKESO', cap:350, note:'Caruman yang layak.'},
+  {id:'insurance_med', name:'Insurans / takaful pendidikan dan perubatan', cap:4000, note:'Tertakluk kepada syarat polisi dan individu yang dilindungi.'},
+  {id:'child_under18', name:'Anak bawah 18 tahun', cap:2000, note:'Setiap anak; pelepasan keluarga, bukan perbelanjaan resit biasa.', expense:false},
+  {id:'child_tertiary', name:'Anak 18 tahun ke atas – Diploma / Ijazah', cap:8000, note:'Setiap anak; syarat umur, status belum berkahwin dan pengajian terpakai.', expense:false},
+  {id:'child_disabled', name:'Anak kurang upaya', cap:8000, note:'Tambahan RM8,000 jika memenuhi syarat pengajian Diploma ke atas.', expense:false},
+  {id:'childcare', name:'Yuran pusat jagaan / taska / tadika', cap:3000, note:'Pusat berdaftar; termasuk pusat jagaan harian/transit berdaftar sehingga umur 12 tahun. Tuntutan salah seorang ibu/bapa.'},
+  {id:'breastfeeding', name:'Alatan penyusuan ibu', cap:1000, note:'Pembayar cukai wanita; anak berumur 2 tahun ke bawah; sekali setiap 2 tahun taksiran.'}
+];
+const taxMoney = (n) => money(Number(n) || 0);
+function setTaxYear(v) {
+  taxYear = String(v || '2026');
+  localStorage.setItem(TAX_YEAR_KEY, taxYear);
+  renderTax();
+}
+function setTaxReceipt(id, reliefId) {
+  if (reliefId) taxReceiptMap[id] = reliefId; else delete taxReceiptMap[id];
+  saveSetting('taxReceiptMap2026', taxReceiptMap);
+  renderTax();
+}
+function taxYearReceipts() {
+  return receipts.filter(r => (r.type || 'expense') === 'expense' && String(r.receipt_date || '').startsWith('2026'));
+}
+function renderTax() {
+  const yearEl = $('tax-year');
+  if (!yearEl) return;
+  yearEl.value = taxYear;
+  const list = taxYearReceipts();
+  const mappedTotal = list.reduce((sum, r) => taxReceiptMap[r.id] ? sum + (Number(r.total_amount) || 0) : sum, 0);
+  $('tax-total').textContent = taxMoney(mappedTotal);
+  $('tax-summary-sub').textContent = `${list.filter(r => taxReceiptMap[r.id]).length} resit dipadankan · ${list.length} resit perbelanjaan dalam tahun 2026`;
+  const reliefWrap = $('tax-relief-list');
+  const sums = {};
+  list.forEach(r => { const id = taxReceiptMap[r.id]; if (id) sums[id] = (sums[id] || 0) + (Number(r.total_amount) || 0); });
+  const poolSums = {};
+  TAX_RELIEFS.filter(x => x.group).forEach(x => poolSums[x.group] = Object.keys(sums).reduce((n,id) => {
+    const relief = TAX_RELIEFS.find(y => y.id === id);
+    return n + (relief && relief.group === x.group ? sums[id] : 0);
+  }, 0));
+  reliefWrap.innerHTML = TAX_RELIEFS.map(x => {
+    const amount = sums[x.id] || 0;
+    const used = x.group ? poolSums[x.group] : amount;
+    const cap = x.group ? 10000 : x.cap;
+    const pct = Math.min(100, cap ? used / cap * 100 : 0);
+    const displayUsed = x.group ? amount : used;
+    const capLabel = x.group ? `Subhad ${taxMoney(x.cap)} · had gabungan RM10,000` : `Had ${taxMoney(x.cap)}`;
+    return `<div class="tax-relief-card"><div class="tax-relief-head"><div class="tax-relief-name">${esc(x.name)}</div><div class="tax-cap">${capLabel}</div></div>
+      <div class="tax-relief-meta"><span>Resit dipadankan: ${taxMoney(displayUsed)}</span><span>${pct.toFixed(0)}% had ${x.group ? 'gabungan' : 'kategori'}</span></div>
+      <div class="tax-track"><span style="width:${pct.toFixed(1)}%"></span></div>
+      <div class="tax-note">${esc(x.note)}${x.expense === false ? ' Kategori ini bukan sasaran perbelanjaan resit.' : ' Nilai dipaparkan belum disahkan layak.'}</div></div>`;
+  }).join('');
+  const receiptWrap = $('tax-receipt-list');
+  const sorted = [...list].sort((a,b) => String(b.receipt_date).localeCompare(String(a.receipt_date)));
+  if (!sorted.length) {
+    receiptWrap.innerHTML = '<div class="tax-empty">Belum ada resit perbelanjaan bagi tahun 2026. Tambah atau imbas resit seperti biasa untuk mula memadankan.</div>';
+    return;
+  }
+  const opts = `<option value="">Tidak dipadankan</option>` + TAX_RELIEFS.filter(x => x.expense !== false).map(x => `<option value="${x.id}">${esc(x.name)} · Had ${taxMoney(x.cap)}</option>`).join('');
+  receiptWrap.innerHTML = sorted.map(r => `<div class="tax-receipt-row"><div class="tax-receipt-top"><div><div class="tax-receipt-name">${esc(r.merchant_name || 'Perbelanjaan')}</div><div class="tax-receipt-sub">${esc(formatDate(r.receipt_date))} · ${esc(catLabel(r.category || ''))}</div></div><div class="tax-receipt-amount">${taxMoney(r.total_amount)}</div></div><select aria-label="Padanan pelepasan cukai" onchange="setTaxReceipt('${String(r.id).replace(/'/g, '&#39;')}', this.value)">${opts.replace(`value="${taxReceiptMap[r.id] || ''}"`, `value="${taxReceiptMap[r.id] || ''}" selected`)}</select></div>`).join('');
+}
+
 
 const sortReceipts = () =>
   receipts.sort((a, b) => String(b.receipt_date).localeCompare(String(a.receipt_date)) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
