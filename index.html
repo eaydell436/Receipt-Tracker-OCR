@@ -1155,10 +1155,12 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
             </div>
           </div>
 
-          <div class="section-title">Pasang Aplikasi</div>
-          <div class="card" style="padding:14px">
-            <p class="muted" style="font-size:12px;margin-bottom:10px">Pasang di Skrin Utama iPhone / iPad supaya dibuka seperti aplikasi biasa.</p>
-            <button type="button" class="btn btn-block" onclick="openInstallGuide()">Cara pasang di iPhone / iPad</button>
+          <div id="install-section">
+            <div class="section-title">Pasang Aplikasi</div>
+            <div class="card" style="padding:14px">
+              <p class="muted" id="install-hint" style="font-size:12px;margin-bottom:10px"></p>
+              <button type="button" class="btn btn-primary btn-block" id="install-btn" onclick="installApp()">Pasang Aplikasi</button>
+            </div>
           </div>
 
           <div class="section-title" data-i18n="sec_payment"></div>
@@ -1227,19 +1229,11 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
         <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="install-guide-title">
           <div class="sheet-grip" aria-hidden="true"></div>
           <div class="sheet-head">
-            <h2 id="install-guide-title">Pasang Aplikasi di iPhone / iPad</h2>
+            <h2 id="install-guide-title"></h2>
             <button type="button" onclick="closeInstallGuide()" aria-label="Tutup"><svg class="ic"><use href="#i-x" /></svg></button>
           </div>
-          <ol class="install-steps">
-            <li><span>Buka aplikasi ini dalam <strong>Safari</strong>.</span></li>
-            <li><span>Tekan butang <strong>Kongsi</strong>
-              <svg class="install-share" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
-              (iPhone: di bahagian bawah skrin; iPad: di bahagian atas).</span></li>
-            <li><span>Skrol ke bawah dan tekan <strong>Tambah ke Skrin Utama</strong> (Add to Home Screen).</span></li>
-            <li><span>Tukar nama jika perlu, kemudian tekan <strong>Tambah</strong> di penjuru atas kanan.</span></li>
-            <li><span>Buka aplikasi melalui <strong>ikon di Skrin Utama</strong>. Ia akan terbuka skrin penuh tanpa bar Safari.</span></li>
-          </ol>
-          <div class="install-note"><strong>Penting:</strong> data resit disimpan dalam peranti. Aplikasi di Skrin Utama menggunakan simpanan berasingan daripada Safari, jadi data yang sudah ada dalam Safari tidak akan muncul secara automatik. Eksport sandaran (CSV) dahulu dan import semula selepas memasang.</div>
+          <ol class="install-steps" id="install-guide-steps"></ol>
+          <div class="install-note" id="install-guide-note"></div>
           <div class="sheet-actions">
             <button type="button" class="btn btn-primary btn-block" onclick="closeInstallGuide()">Faham</button>
           </div>
@@ -2715,6 +2709,7 @@ function switchView(viewName) {
   if (viewName === 'tax') renderTax();
   if (viewName === 'settings') {
     renderCategorySettings(); renderPaymentSettings(); renderIconPicker(); renderPersonalExpenseCategorySettings();
+    safe(renderInstallCard);
   }
 }
 
@@ -4521,21 +4516,86 @@ $('onb-skip').onclick = closeOnboarding;
 // ==========================================
 // 8. MULA APLIKASI & EVENT LISTENERS
 // ==========================================
-const IOS_GUIDE_KEY = 'iosInstallGuideSeen_v1';
-function openInstallGuide() { $('install-guide').classList.add('open'); }
-function closeInstallGuide() {
-  $('install-guide').classList.remove('open');
-  try { localStorage.setItem(IOS_GUIDE_KEY, '1'); } catch {}
+/* ===== Pasang aplikasi (standalone) - kesan peranti secara automatik ===== */
+let deferredInstallPrompt = null;
+const isStandalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const detectPlatform = () => {
+  const ua = navigator.userAgent || '';
+  if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/Android/i.test(ua)) return 'android';
+  return 'other';
+};
+const SHARE_ICON = '<svg class="install-share" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+const INSTALL_DATA_NOTE = '<strong>Penting:</strong> data resit disimpan dalam peranti. Aplikasi yang dipasang mungkin menggunakan simpanan berasingan daripada pelayar, jadi data sedia ada tidak semestinya muncul. Eksport sandaran (CSV) dahulu dan import semula selepas memasang.';
+const INSTALL_GUIDES = {
+  ios: {
+    title: 'Pasang di iPhone / iPad',
+    steps: [
+      'Buka aplikasi ini dalam <strong>Safari</strong>.',
+      `Tekan butang <strong>Kongsi</strong> ${SHARE_ICON} (iPhone: di bawah skrin; iPad: di atas).`,
+      'Skrol ke bawah dan tekan <strong>Tambah ke Skrin Utama</strong> (Add to Home Screen).',
+      'Tukar nama jika perlu, kemudian tekan <strong>Tambah</strong> di penjuru atas kanan.',
+      'Buka aplikasi melalui <strong>ikon di Skrin Utama</strong>. Ia terbuka skrin penuh tanpa bar Safari.'
+    ],
+    note: INSTALL_DATA_NOTE
+  },
+  android: {
+    title: 'Pasang di Android',
+    steps: [
+      'Buka aplikasi ini dalam <strong>Chrome</strong> (atau Edge / Samsung Internet).',
+      'Tekan menu <strong>&#8942;</strong> di penjuru atas kanan.',
+      'Pilih <strong>Pasang aplikasi</strong> (Install app) atau <strong>Tambah ke skrin utama</strong>.',
+      'Tekan <strong>Pasang</strong> untuk mengesahkan.',
+      'Buka aplikasi melalui <strong>ikon di skrin utama</strong> atau senarai aplikasi.'
+    ],
+    note: INSTALL_DATA_NOTE
+  },
+  other: {
+    title: 'Pasang Aplikasi',
+    steps: [
+      'Dalam Chrome atau Edge, klik <strong>ikon pasang</strong> di hujung bar alamat, atau buka menu pelayar.',
+      'Pilih <strong>Pasang aplikasi</strong> (Install app).',
+      'Tekan <strong>Pasang</strong> untuk mengesahkan.'
+    ],
+    note: INSTALL_DATA_NOTE
+  }
+};
+function openInstallGuide(platform) {
+  const g = INSTALL_GUIDES[platform] || INSTALL_GUIDES.other;
+  $('install-guide-title').textContent = g.title;
+  $('install-guide-steps').innerHTML = g.steps.map((x) => `<li><span>${x}</span></li>`).join('');
+  $('install-guide-note').innerHTML = g.note || '';
+  $('install-guide-note').style.display = g.note ? '' : 'none';
+  $('install-guide').classList.add('open');
 }
-function maybeShowInstallGuide() {
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-  let seen = false; try { seen = localStorage.getItem(IOS_GUIDE_KEY) === '1'; } catch {}
-  if (isIOS && !standalone && !seen) openInstallGuide();
+function closeInstallGuide() { $('install-guide').classList.remove('open'); }
+function renderInstallCard() {
+  const sec = $('install-section');
+  if (!sec) return;
+  if (isStandalone()) { sec.style.display = 'none'; return; }
+  sec.style.display = '';
+  const pf = detectPlatform();
+  $('install-hint').textContent = deferredInstallPrompt
+    ? 'Pasang terus dengan satu ketukan. Aplikasi akan dibuka skrin penuh dari skrin utama.'
+    : pf === 'ios' ? 'Terdapat panduan langkah demi langkah untuk iPhone / iPad (guna Safari).'
+    : pf === 'android' ? 'Pasang aplikasi ke skrin utama Android anda.'
+    : 'Pasang aplikasi ini pada peranti anda.';
 }
+async function installApp() {
+  if (deferredInstallPrompt) {            // Android / Chrome / Edge: dialog pemasangan asal
+    const ev = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    try { ev.prompt(); await ev.userChoice; } catch {}
+    renderInstallCard();
+    return;
+  }
+  openInstallGuide(detectPlatform());      // iOS (tiada API) atau pelayar tanpa dialog asal: panduan manual
+}
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; renderInstallCard(); });
+window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; renderInstallCard(); toast('Aplikasi berjaya dipasang.'); });
 
 function init() {
-  setTimeout(() => safe(maybeShowInstallGuide), 1500);
+  safe(renderInstallCard);
   applyTheme(effectiveTheme());
 
   $('currency-select').value = currency;
