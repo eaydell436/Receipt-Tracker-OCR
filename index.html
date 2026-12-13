@@ -587,6 +587,21 @@ html[data-glass] .toast { background: rgba(20,28,54,.82); border: 1px solid rgba
 .pal-row:last-child { border-bottom: none; }
 .pal-row > span { font-size: 14px; display: flex; align-items: center; gap: 10px; }
 .pal-row > span .ic { color: var(--text-muted); }
+.pal-drawer { gap: 0; }
+.pal-head { display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: 0; padding: 0; color: var(--text-main); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.pal-head:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 6px; }
+.pal-title { flex: 1; min-width: 0; }
+.pal-cur { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; color: var(--text-muted); }
+.pal-cur b { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.pal-cur em { font-style: normal; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pal-chev { color: var(--text-muted); transition: transform .25s ease; }
+.pal-drawer.open .pal-chev { transform: rotate(180deg); }
+.pal-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s ease; }
+.pal-drawer.open .pal-body { grid-template-rows: 1fr; }
+.pal-body-in { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s linear .28s; }
+.pal-drawer.open .pal-body-in { visibility: visible; transition-delay: 0s; }
+.pal-body-in .pal-grid { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .pal-body, .pal-chev { transition: none; } .pal-body-in { transition: none; } }
 .pal-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .pal-opt { display: grid; justify-items: center; gap: 6px; padding: 8px 2px; border: 1.5px solid var(--border-color); border-radius: 12px; background: var(--bg-card); color: var(--text-muted); font-size: 11px; font-weight: 500; cursor: pointer; min-width: 0; }
 .pal-opt b { width: 30px; height: 30px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
@@ -1201,13 +1216,25 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
                 <option value="night" data-i18n="theme_night"></option>
               </select>
             </div>
-            <div class="pal-row">
-              <span data-i18n="palette_day"></span>
-              <div class="pal-grid" id="pal-light" role="radiogroup"></div>
+            <div class="pal-row pal-drawer" id="pal-drawer-light">
+              <button type="button" class="pal-head" id="pal-head-light" aria-expanded="false" aria-controls="pal-light" onclick="togglePalDrawer('light')">
+                <span class="pal-title" data-i18n="palette_day"></span>
+                <span class="pal-cur"><b id="pal-cur-dot-light"></b><em id="pal-cur-name-light"></em></span>
+                <svg class="ic ic-sm pal-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="pal-body"><div class="pal-body-in">
+                <div class="pal-grid" id="pal-light" role="radiogroup"></div>
+              </div></div>
             </div>
-            <div class="pal-row">
-              <span data-i18n="palette_night"></span>
-              <div class="pal-grid" id="pal-dark" role="radiogroup"></div>
+            <div class="pal-row pal-drawer" id="pal-drawer-dark">
+              <button type="button" class="pal-head" id="pal-head-dark" aria-expanded="false" aria-controls="pal-dark" onclick="togglePalDrawer('dark')">
+                <span class="pal-title" data-i18n="palette_night"></span>
+                <span class="pal-cur"><b id="pal-cur-dot-dark"></b><em id="pal-cur-name-dark"></em></span>
+                <svg class="ic ic-sm pal-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="pal-body"><div class="pal-body-in">
+                <div class="pal-grid" id="pal-dark" role="radiogroup"></div>
+              </div></div>
             </div>
             <div class="bg-row">
               <span data-i18n="bg_image"></span>
@@ -2784,7 +2811,20 @@ function renderPalettePickers() {
       const p = PALETTES[k], c = p[mode], name = p[currentLang] || p.ms;
       return `<button type="button" class="pal-opt${k === cur ? ' active' : ''}" role="radio" aria-checked="${k === cur}" aria-label="${name}" onclick="setPalette('${mode}','${k}')"><b style="background:linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)"></b><em>${name}</em></button>`;
     }).join('');
+    const cp = PALETTES[cur];
+    const dot = document.getElementById('pal-cur-dot-' + mode), nm = document.getElementById('pal-cur-name-' + mode);
+    if (cp && dot && nm) {
+      dot.style.background = `linear-gradient(135deg,${cp[mode][0]} 50%,${cp[mode][1]} 50%)`;
+      nm.textContent = cp[currentLang] || cp.ms;
+    }
   });
+}
+function togglePalDrawer(mode) {
+  const box = document.getElementById('pal-drawer-' + mode), head = document.getElementById('pal-head-' + mode);
+  if (!box || !head) return;
+  const open = !box.classList.contains('open');
+  box.classList.toggle('open', open);
+  head.setAttribute('aria-expanded', String(open));
 }
 function setPalette(mode, key) {
   if (!PALETTES[key]) return;
@@ -4939,7 +4979,7 @@ function sendContactEmail() {
 // atau jika fungsi my_account_expiry belum dibuat di Supabase.
 // ---------- Kod pendaftaran (komen di Threads) ----------
 // TUKAR kepada pautan post Threads anda. Selagi bukan pautan http(s), butang "Buka post Threads" disembunyikan.
-const THREADS_POST_URL = 'https://www.threads.com/share/_n5uUG7Ns';
+const THREADS_POST_URL = 'PAUTAN_POST_THREADS';
 let regInfo = null, regFetchedAt = 0;
 async function refreshRegistration(force) {
   const box = $('reg-banner');
