@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e4ecff">
 <title>Dasar Privasi - Receipt Tracker</title>
-
 <style>
 :root{color-scheme:light dark;--bg:#f4f6fb;--card:#fff;--ink:#172033;--muted:#596579;--accent:#315fce;--line:#dce2ec}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1420;--card:#172131;--ink:#edf2fb;--muted:#aab5c6;--accent:#8eafff;--line:#2d3a4e}}
@@ -30,7 +29,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   setLanguage(saved==='en'?'en':'ms');
 });
 </script>
-
 </head>
 <body><main>
 <nav class="lang-switch" aria-label="Language selection">
@@ -40,122 +38,138 @@ document.addEventListener('DOMContentLoaded',()=>{
 <section data-language="ms">
 
 <h1>Dasar Privasi</h1>
-<p class="meta">Receipt Tracker · Berkuat kuasa: 12 Disember 2026</p>
-<p>Dasar Privasi ini menerangkan cara Receipt Tracker (“Aplikasi”) mengendalikan maklumat apabila anda log masuk, merekod transaksi, melampirkan resit dan menggunakan fungsi Aplikasi.</p>
+<p class="meta">Receipt Tracker · Berkuat kuasa: 13 Disember 2026</p>
+<p>Dasar Privasi ini menerangkan maklumat yang dikendalikan oleh Receipt Tracker (“Aplikasi”), tujuan penggunaannya, lokasi penyimpanan dan keadaan maklumat boleh diproses oleh penyedia perkhidmatan atau pentadbir.</p>
 
 <h2>1. Maklumat yang dikendalikan</h2>
 <ul>
-<li><strong>Maklumat akaun:</strong> alamat e-mel, ID pengguna dan maklumat asas akaun yang diterima daripada Google atau Supabase Auth apabila anda log masuk.</li>
-<li><strong>Maklumat pengurusan akaun:</strong> status akaun, status pengesahan, tarikh pendaftaran/rekod, tempoh atau tarikh tamat akses dan bilangan log masuk. Maklumat ini digunakan untuk menyemak dan mengurus akses.</li>
-<li><strong>Rekod transaksi:</strong> nama kedai/keterangan, tarikh, amaun, pendapatan/perbelanjaan, kategori, kaedah pembayaran dan nota yang anda masukkan.</li>
-<li><strong>Lampiran:</strong> imej atau PDF resit yang anda pilih untuk dilampirkan. Fail yang dipilih boleh diproses atau ditukar format sebelum disimpan.</li>
-<li><strong>Tetapan setempat:</strong> pilihan bahasa, tema, warna, latar belakang, zum paparan, kategori, kaedah pembayaran, bajet, susunan dan tetapan paparan lain.</li>
+<li><strong>Maklumat akaun:</strong> alamat e-mel, ID pengguna dan maklumat asas akaun yang diterima melalui Google atau Supabase Auth apabila anda log masuk.</li>
+<li><strong>Maklumat akses dan pentadbiran:</strong> status akaun, status pengesahan, tarikh pendaftaran atau tarikh efektif, tempoh/tarikh tamat akses, bilangan log masuk dan rekod tindakan pentadbir.</li>
+<li><strong>Rekod transaksi setempat:</strong> jenis transaksi, nama kedai/keterangan, tarikh, amaun, kategori cukai/peribadi, kaedah pembayaran dan nota yang anda masukkan.</li>
+<li><strong>Lampiran:</strong> imej atau PDF resit yang anda pilih untuk dilampirkan. Fail boleh diproses atau ditukar format sebelum disimpan.</li>
+<li><strong>Tetapan dan pilihan:</strong> bahasa, mata wang, tema, palet warna, latar belakang aplikasi dan kad, tahap tindihan, zum paparan, kategori, bajet, kaedah pembayaran dan susunan paparan.</li>
+<li><strong>Maklumat penggunaan:</strong> maklumat penggunaan seperti bilangan resit atau imbasan OCR dan ringkasan kategori mungkin dipaparkan dalam panel pentadbir jika data berkaitan tersedia dalam jadual atau fungsi Supabase yang dikonfigurasikan.</li>
 <li><strong>Maklumat teknikal:</strong> maklumat yang diperlukan oleh pelayar, peranti, rangkaian, storan setempat dan perkhidmatan pihak ketiga untuk menjalankan Aplikasi.</li>
 </ul>
 
-<h2>2. Cara maklumat digunakan</h2>
-<p>Maklumat digunakan untuk mengesahkan identiti dan sesi, membenarkan atau menyekat akses, menyimpan dan memaparkan rekod, menyediakan carian/sejarah/analitik/kalendar/bajet, memproses lampiran dan imbasan resit, menyelenggara keselamatan serta mengurus pertanyaan pengguna.</p>
+<h2>2. Tujuan penggunaan maklumat</h2>
+<p>Maklumat digunakan untuk mengesahkan identiti dan sesi, menyemak kelayakan akses, mengurus akaun, menyimpan dan memaparkan rekod, menyediakan sejarah/carian/ringkasan/analitik/kalendar/bajet, mengelaskan transaksi, memproses lampiran dan imbasan resit, menyelenggara keselamatan serta mengendalikan pertanyaan pengguna.</p>
 
-<h2>3. Lokasi dan kaedah penyimpanan</h2>
-<p><strong>Rekod resit dan lampiran:</strong> dalam operasi semasa, rekod transaksi dan fail lampiran disimpan secara setempat dalam IndexedDB pada pelayar/peranti yang anda gunakan. Ia tidak disegerakkan secara automatik ke pangkalan data awan Supabase. Rekod mungkin hanya tersedia pada pelayar dan peranti tempat ia dicipta.</p>
-<p><strong>Tetapan:</strong> pilihan dan tetapan tertentu disimpan dalam localStorage pada pelayar/peranti.</p>
-<p><strong>Akaun dan pemantauan akses:</strong> Supabase digunakan untuk pengesahan akaun dan fungsi pengurusan akses. Maklumat pemantauan yang berkaitan boleh merangkumi e-mel, status aktif/disekat, status pengesahan, tempoh akses, tarikh pendaftaran dan bilangan log masuk. Panel pentadbir juga merekod tindakan pentadbiran seperti log masuk/keluar, sekatan atau pengaktifan, perubahan pengesahan, pelarasan tempoh dan pemadaman akaun.</p>
+<h2>3. Penyimpanan rekod dan tetapan</h2>
+<p><strong>Rekod transaksi dan lampiran:</strong> dalam versi Aplikasi yang dibekalkan, rekod transaksi dan fail lampiran disimpan secara setempat dalam IndexedDB pada pelayar/peranti yang digunakan. Rekod dan lampiran ini tidak disegerakkan secara automatik ke pangkalan data Supabase. Ia mungkin hanya tersedia pada profil pelayar/peranti tempat ia dicipta.</p>
+<p><strong>Tetapan setempat:</strong> pilihan tertentu seperti bahasa, tema, warna, imej latar, zum, kategori, kaedah pembayaran dan sejarah pilihan pengelasan disimpan dalam localStorage atau storan setempat pelayar. Imej latar aplikasi dan kad juga tertakluk kepada had storan pelayar/peranti.</p>
+<p><strong>Akaun dan pengurusan akses:</strong> Supabase digunakan untuk pengesahan akaun dan fungsi pengurusan akses. Maklumat berkaitan boleh merangkumi e-mel, ID pengguna, status aktif/disekat, status pengesahan, tarikh pendaftaran, tempoh akses dan bilangan log masuk.</p>
+<p><strong>Maklumat pemantauan pentadbir:</strong> panel pentadbir membaca maklumat akaun daripada jadual pemantauan pengguna, log tindakan pentadbir dan jadual berkaitan status/pengesahan/tempoh akses. Kod panel juga menyediakan paparan bilangan resit, bilangan OCR dan ringkasan kategori daripada jadual statistik/ringkasan Supabase apabila jadual tersebut mengandungi data. Paparan ini tidak bermaksud fail imej/PDF resit setempat disegerakkan ke Supabase.</p>
 <p>Lokasi fizikal pelayan, tempoh penyimpanan, jadual sandaran dan tetapan pemadaman Supabase bergantung pada konfigurasi projek dan penyedia. Dasar ini tidak menetapkan tempoh tertentu yang belum disahkan.</p>
 
-<h2>4. OCR dan pengimbas AI</h2>
+<h2>4. OCR dan Pengimbas AI</h2>
 <ul>
-<li><strong>OCR biasa:</strong> menggunakan Tesseract.js untuk mengenal pasti teks daripada imej dalam pelayar/peranti. Pemprosesan OCR biasa dijalankan pada bahagian pelayar.</li>
-<li><strong>Pengimbas AI:</strong> apabila anda memilih fungsi AI, imej resit dihantar melalui fungsi Supabase Edge Function kepada perkhidmatan Gemini untuk mendapatkan butiran seperti nama kedai, jumlah, tarikh dan nota. Imej dihantar untuk tujuan imbasan tersebut. Fungsi AI semasa tidak menerima PDF.</li>
-<li>Hasil automatik dimasukkan ke borang untuk semakan anda. Ia mungkin tidak tepat. Anda boleh membetulkan maklumat sebelum menyimpan rekod.</li>
+<li><strong>OCR biasa:</strong> menggunakan Tesseract.js untuk mengenal pasti teks daripada imej dalam pelayar/peranti. Pemprosesan OCR biasa dijalankan di bahagian pelayar.</li>
+<li><strong>Pengimbas AI:</strong> apabila anda memilih fungsi AI, imej resit ditukar kepada data imej dan dihantar melalui Supabase Edge Function bernama <code>receipt-scanner-ai</code> kepada perkhidmatan Gemini. Maklumat seperti nama kedai, jumlah, tarikh dan nota boleh dipulangkan untuk mengisi borang. Fungsi AI semasa menerima imej, bukan PDF.</li>
+<li>Hasil automatik dipaparkan untuk semakan anda. Ia mungkin tidak tepat atau tidak lengkap dan anda boleh membetulkannya sebelum menyimpan rekod.</li>
 </ul>
-<p>Jangan gunakan pengimbas AI jika anda tidak bersetuju imej yang dipilih dihantar kepada perkhidmatan pemprosesan tersebut. Elakkan memuat naik dokumen yang mengandungi maklumat sensitif yang tidak diperlukan.</p>
+<p>Penggunaan Pengimbas AI menyebabkan imej yang dipilih dihantar kepada perkhidmatan pemprosesan AI melalui fungsi pelayan. Jangan gunakan fungsi ini jika anda tidak bersetuju dengan penghantaran tersebut. Elakkan mengimbas dokumen yang mengandungi maklumat sensitif yang tidak diperlukan.</p>
 
 <h2>5. Penyedia perkhidmatan dan sumber luaran</h2>
-<p>Aplikasi menggunakan Google apabila anda memilih log masuk Google, Supabase untuk pengesahan dan fungsi pelayan, serta Gemini apabila anda menggunakan pengimbas AI. Aplikasi turut memuatkan perpustakaan/perkhidmatan web yang diperlukan untuk paparan carta, OCR, penukaran imej dan fon. Penyedia berkenaan mungkin memproses maklumat teknikal seperti alamat IP, maklumat pelayar atau permintaan rangkaian mengikut fungsi dan dasar mereka sendiri.</p>
-<p>Permintaan log masuk melalui e-mel menggunakan pautan pengesahan Supabase. E-mel laporan masalah atau permohonan akses/unblock dibuka melalui aplikasi e-mel pada peranti anda; kandungan e-mel hanya dihantar apabila anda sendiri menekan butang hantar dalam aplikasi e-mel tersebut.</p>
+<p>Aplikasi menggunakan Google apabila anda memilih log masuk Google, Supabase untuk pengesahan akaun dan fungsi pelayan, serta Gemini apabila anda menggunakan Pengimbas AI. Aplikasi turut memuatkan perpustakaan atau perkhidmatan web yang diperlukan untuk carta, OCR, pemprosesan imej, fon dan fungsi lain. Penyedia berkenaan mungkin memproses maklumat teknikal seperti alamat IP, maklumat pelayar atau permintaan rangkaian mengikut fungsi dan dasar privasi mereka sendiri.</p>
+<p>Log masuk e-mel menggunakan pautan pengesahan Supabase. Laporan masalah dan permohonan semakan akses membuka aplikasi e-mel pada peranti anda; kandungan e-mel hanya dihantar apabila anda sendiri menekan butang hantar.</p>
+<p>Aplikasi mendaftarkan service worker dan menyediakan fungsi pemasangan PWA. Pemasangan atau cache aplikasi tidak bermaksud rekod transaksi setempat disimpan di awan. Fungsi log masuk, pengesahan akaun dan imbasan AI mungkin memerlukan sambungan internet.</p>
 
-<h2>6. Hubungan dengan pentadbir dan pendedahan</h2>
-<p>Maklumat akaun dan status akses boleh dilihat oleh pentadbir yang diberi kuasa untuk mengurus akaun. Laporan masalah boleh mengandungi e-mel akaun, penerangan masalah dan maklumat pelayar/peranti. Permohonan akses boleh mengandungi e-mel akaun, pilihan pembelian sekali sahaja (RM5) dan bukti bayaran yang anda lampirkan sendiri.</p>
-<p>Maklumat juga boleh diproses oleh penyedia teknikal yang diperlukan untuk menjalankan fungsi Aplikasi atau didedahkan apabila diwajibkan oleh undang-undang. Aplikasi tidak sepatutnya digunakan untuk memasukkan atau berkongsi rekod orang lain tanpa kebenaran yang sesuai.</p>
+<h2>6. Akses pentadbir dan pendedahan</h2>
+<p>Pentadbir yang diberi kuasa boleh melihat maklumat akaun dan status akses untuk tujuan pengurusan akaun. Panel pentadbir turut menyediakan rekod tindakan seperti log masuk/keluar, sekatan/pengaktifan semula, perubahan pengesahan, pelarasan tempoh akses dan pemadaman akaun.</p>
+<p>Panel pentadbir boleh memaparkan bilangan resit, bilangan OCR dan pecahan kategori daripada jadual statistik/ringkasan Supabase jika data tersebut tersedia. Rekod transaksi penuh dan lampiran yang disimpan secara setempat tidak dihantar secara automatik melalui fungsi penyimpanan resit biasa. Walau bagaimanapun, maklumat yang dihantar secara berasingan melalui laporan e-mel atau fungsi AI akan diproses seperti yang diterangkan dalam dasar ini.</p>
+<p>Maklumat juga boleh diproses oleh penyedia teknikal yang diperlukan untuk menjalankan Aplikasi atau didedahkan apabila diwajibkan oleh undang-undang. Jangan masukkan atau berkongsi rekod orang lain tanpa kebenaran dan tujuan yang sesuai.</p>
 
 <h2>7. Keselamatan dan tanggungjawab peranti</h2>
-<p>Kawalan akses akaun dan langkah teknikal digunakan mengikut konfigurasi Aplikasi dan penyedia. Walau bagaimanapun, tiada kaedah elektronik yang boleh dijamin 100% selamat. Anda bertanggungjawab melindungi peranti, akaun dan pelayar anda. Sesiapa yang mendapat akses kepada profil pelayar/peranti yang sama mungkin berupaya mengakses data setempat yang tersimpan di situ.</p>
-<p>Membersihkan data pelayar, menyahpasang atau menukar peranti, menggunakan mod peribadi atau menghadapi kerosakan peranti boleh menyebabkan rekod setempat hilang. Eksport CSV tidak merangkumi lampiran imej/PDF.</p>
+<p>Kawalan akses akaun dan langkah teknikal digunakan mengikut konfigurasi Aplikasi dan penyedia. Walau bagaimanapun, tiada kaedah elektronik yang boleh dijamin 100% selamat. Anda bertanggungjawab melindungi peranti, akaun dan profil pelayar. Sesiapa yang mendapat akses kepada profil pelayar/peranti yang sama mungkin berupaya mengakses data setempat yang tersimpan di situ.</p>
+<p>Membersihkan data pelayar, menukar atau kehilangan peranti, menggunakan mod peribadi, had storan atau kerosakan peranti boleh menyebabkan rekod setempat hilang. Eksport CSV tidak merangkumi lampiran imej/PDF.</p>
 
 <h2>8. Pilihan dan permintaan pengguna</h2>
 <ul>
-<li>Anda boleh melihat, mengubah, mengeksport atau memadam rekod setempat melalui fungsi Aplikasi yang tersedia.</li>
+<li>Anda boleh melihat, mengubah, mengimport, mengeksport atau memadam rekod setempat melalui fungsi Aplikasi yang tersedia.</li>
 <li>Untuk memadam rekod dan lampiran setempat, gunakan fungsi pemadaman dalam Aplikasi. Anda juga boleh mengurus data pelayar melalui tetapan peranti.</li>
-<li>Untuk pertanyaan, pembetulan maklumat akaun atau permintaan pemadaman akaun Supabase, hubungi pentadbir melalui <a href="mailto:eaydellira@gmail.com">eaydellira@gmail.com</a>. Pemadaman akaun log masuk tidak secara automatik memadam salinan data setempat pada peranti anda.</li>
+<li>Untuk pertanyaan, pembetulan maklumat akaun atau permintaan pemadaman akaun log masuk Supabase, hubungi pentadbir melalui <a href="mailto:eaydellira@gmail.com">eaydellira@gmail.com</a>.</li>
+<li>Pemadaman akaun log masuk tidak secara automatik memadam salinan data setempat pada peranti anda. Data setempat perlu dipadam secara berasingan.</li>
 </ul>
 
 <h2>9. Kanak-kanak dan maklumat pihak lain</h2>
-<p>Aplikasi ialah alat rekod peribadi dan tidak direka khusus untuk kanak-kanak. Jangan masukkan maklumat peribadi orang lain melainkan anda mempunyai kebenaran dan tujuan yang sah untuk berbuat demikian.</p>
+<p>Aplikasi ialah alat rekod kewangan peribadi dan tidak direka khusus untuk kanak-kanak. Jangan masukkan maklumat peribadi orang lain melainkan anda mempunyai kebenaran dan tujuan yang sah untuk berbuat demikian.</p>
 
-<h2>10. Perubahan dasar dan persetujuan</h2>
+<h2>10. Sumbangan pilihan</h2>
+<p>Aplikasi boleh memaparkan kod QR untuk sumbangan sukarela. Jika anda memilih untuk membuat sumbangan, transaksi itu diuruskan melalui aplikasi atau penyedia pembayaran yang anda pilih, bukan diproses oleh fungsi pembayaran dalaman Aplikasi. Jangan hantar maklumat perbankan atau kata laluan kepada pentadbir.</p>
+
+<h2>11. Perubahan dasar dan persetujuan</h2>
 <p>Dasar ini boleh dikemas kini apabila fungsi, penyedia atau operasi Aplikasi berubah. Versi terkini akan dipaparkan melalui pautan Dasar Privasi pada halaman log masuk. Dengan menandakan kotak pengesahan dan meneruskan penggunaan Aplikasi, anda mengesahkan bahawa anda telah membaca dan memahami Dasar Privasi ini.</p>
-<p class="notice"><strong>Makluman:</strong> Rekod resit dan lampiran disimpan pada peranti/pelayar anda, bukan disegerakkan secara automatik ke awan. Penggunaan pengimbas AI pula menghantar imej yang dipilih kepada perkhidmatan pemprosesan AI. Sila buat pilihan berdasarkan perkara ini.</p>
+<p class="notice"><strong>Makluman penting:</strong> Rekod transaksi dan lampiran disimpan pada pelayar/peranti dan tidak disegerakkan secara automatik ke awan. Penggunaan Pengimbas AI menghantar imej yang dipilih kepada perkhidmatan Gemini melalui Supabase Edge Function. Sila buat pilihan berdasarkan perkara ini dan simpan sandaran sendiri.</p>
 
 <p><a href="javascript:window.close()">Tutup halaman</a> · <a href="term.html">Baca Terma &amp; Syarat</a></p>
 </section>
 <section data-language="en" hidden>
 
 <h1>Privacy Policy</h1>
-<p class="meta">Receipt Tracker · Effective date: 12 December 2026</p>
-<p>This Privacy Policy explains how Receipt Tracker (the “Application”) handles information when you sign in, record transactions, attach receipts and use the Application's features.</p>
+<p class="meta">Receipt Tracker · Effective date: 13 December 2026</p>
+<p>This Privacy Policy explains the information handled by Receipt Tracker (the “Application”), why it is used, where it is stored and when it may be processed by service providers or the administrator.</p>
 
 <h2>1. Information handled</h2>
 <ul>
-<li><strong>Account information:</strong> email address, user ID and basic account information received from Google or Supabase Auth when you sign in.</li>
-<li><strong>Account administration information:</strong> account status, verification status, registration/record date, access period or expiry date and login count. This information is used to review and manage access.</li>
-<li><strong>Transaction records:</strong> store name/description, date, amount, income/expense type, category, payment method and notes that you enter.</li>
-<li><strong>Attachments:</strong> receipt images or PDFs that you choose to attach. Selected files may be processed or converted before storage.</li>
-<li><strong>Local settings:</strong> language, theme, colours, background, display zoom, categories, payment methods, budgets, ordering and other display preferences.</li>
+<li><strong>Account information:</strong> email address, user ID and basic account information received through Google or Supabase Auth when you sign in.</li>
+<li><strong>Access and administration information:</strong> account status, verification status, registration or effective date, access period/expiry date, login count and administrator action records.</li>
+<li><strong>Local transaction records:</strong> transaction type, store name/description, date, amount, tax/personal categories, payment method and notes that you enter.</li>
+<li><strong>Attachments:</strong> receipt images or PDFs that you choose to attach. Files may be processed or converted before storage.</li>
+<li><strong>Settings and preferences:</strong> language, currency, theme, colour palette, application and card backgrounds, overlay strength, display zoom, categories, budgets, payment methods and display ordering.</li>
+<li><strong>Usage information:</strong> usage information such as receipt counts or OCR counts and category summaries may be displayed in the administrator dashboard if the relevant data is available in the configured Supabase tables or functions.</li>
 <li><strong>Technical information:</strong> information required by the browser, device, network, local storage and third-party services to operate the Application.</li>
 </ul>
 
-<h2>2. How information is used</h2>
-<p>Information is used to verify identity and sessions, allow or restrict access, store and display records, provide search/history/analytics/calendar/budget features, process attachments and receipt scans, maintain security and handle user enquiries.</p>
+<h2>2. Purposes of use</h2>
+<p>Information is used to verify identity and sessions, check access eligibility, administer accounts, store and display records, provide history/search/summary/analytics/calendar/budget features, classify transactions, process attachments and receipt scans, maintain security and handle user enquiries.</p>
 
-<h2>3. Where and how information is stored</h2>
-<p><strong>Receipt records and attachments:</strong> under the current operation, transaction records and attachment files are stored locally in IndexedDB in the browser/device you use. They are not automatically synchronised to the Supabase cloud database. Records may only be available in the browser and on the device where they were created.</p>
-<p><strong>Settings:</strong> certain preferences and settings are stored in localStorage on the browser/device.</p>
-<p><strong>Accounts and access monitoring:</strong> Supabase is used for account authentication and access-management functions. Related monitoring information may include email, active/blocked status, verification status, access period, registration date and login count. The administrator dashboard also records administrative actions such as sign-in/sign-out, blocking or reactivation, verification changes, period adjustments and account deletion.</p>
+<h2>3. Storage of records and settings</h2>
+<p><strong>Transaction records and attachments:</strong> in the supplied version of the Application, transaction records and attachment files are stored locally in IndexedDB in the browser/device being used. These records and attachments are not automatically synchronised to the Supabase database. They may only be available in the browser/device profile where they were created.</p>
+<p><strong>Local settings:</strong> certain preferences such as language, theme, colours, background images, zoom, categories, payment methods and classification history are stored in localStorage or other browser-local storage. Application and card background images are also subject to browser/device storage limits.</p>
+<p><strong>Accounts and access management:</strong> Supabase is used for account authentication and access-management functions. Related information may include email, user ID, active/blocked status, verification status, registration date, access period and login count.</p>
+<p><strong>Administrator monitoring information:</strong> the administrator dashboard reads account information from user-monitoring tables, administrator action logs and related access/verification/expiry tables. The dashboard code also provides receipt-count, OCR-count and category-summary displays from Supabase statistics/summary tables when those tables contain data. These displays do not mean that locally stored receipt image/PDF files are synchronised to Supabase.</p>
 <p>The physical server location, retention period, backup schedule and deletion settings for Supabase depend on the project and provider configuration. This Policy does not state a specific period that has not been verified.</p>
 
-<h2>4. OCR and AI scanner</h2>
+<h2>4. OCR and AI Scanner</h2>
 <ul>
-<li><strong>Standard OCR:</strong> uses Tesseract.js to recognise text from images in the browser/device. Standard OCR processing runs on the browser side.</li>
-<li><strong>AI scanner:</strong> when you choose the AI feature, the receipt image is sent through a Supabase Edge Function to the Gemini service to obtain details such as store name, total amount, date and notes. The image is sent for that scanning purpose. The current AI feature does not accept PDFs.</li>
-<li>Automated results are placed in the form for your review. They may be inaccurate. You can correct the information before saving the record.</li>
+<li><strong>Standard OCR:</strong> uses Tesseract.js to recognise text from images in the browser/device. Standard OCR processing runs in the browser.</li>
+<li><strong>AI Scanner:</strong> when you choose the AI feature, the receipt image is converted to image data and sent through the Supabase Edge Function named <code>receipt-scanner-ai</code> to the Gemini service. Information such as store name, total amount, date and notes may be returned to populate the form. The current AI feature accepts images, not PDFs.</li>
+<li>Automated results are displayed for your review. They may be inaccurate or incomplete, and you can correct them before saving a record.</li>
 </ul>
-<p>Do not use the AI scanner if you do not agree to the selected image being sent to that processing service. Avoid uploading documents containing sensitive information that is not necessary.</p>
+<p>Using the AI Scanner sends the selected image to the AI processing service through a server function. Do not use this feature if you do not agree to that transmission. Avoid scanning documents containing unnecessary sensitive information.</p>
 
 <h2>5. Service providers and external resources</h2>
-<p>The Application uses Google when you choose Google sign-in, Supabase for authentication and server functions, and Gemini when you use the AI scanner. The Application also loads web libraries/services needed for charts, OCR, image conversion and fonts. Those providers may process technical information such as IP address, browser information or network requests according to their functions and their own policies.</p>
-<p>Email sign-in uses a Supabase verification link. Bug reports and access purchase requests open the email application on your device; the email content is sent only when you press Send in that email application.</p>
+<p>The Application uses Google when you choose Google sign-in, Supabase for account authentication and server functions, and Gemini when you use the AI Scanner. The Application also loads web libraries or services needed for charts, OCR, image processing, fonts and other functions. Those providers may process technical information such as IP address, browser information or network requests according to their functions and their own privacy policies.</p>
+<p>Email sign-in uses a Supabase verification link. Problem reports and access-review requests open the email application on your device; email content is sent only when you press Send yourself.</p>
+<p>The Application registers a service worker and provides PWA installation functionality. Installation or application caching does not mean that local transaction records are stored in the cloud. Sign-in, account verification and AI scanning may require an internet connection.</p>
 
 <h2>6. Administrator access and disclosure</h2>
-<p>Account information and access status may be viewed by an authorised administrator for account management. A problem report may contain your account email, problem description and browser/device information. An access request may contain your account email, the one-time purchase option (RM5) and payment proof that you attach yourself.</p>
-<p>Information may also be processed by technical providers needed to operate the Application or disclosed where required by law. The Application should not be used to enter or share another person's records without appropriate authorisation.</p>
+<p>An authorised administrator may view account information and access status for account-management purposes. The administrator dashboard also provides action records such as sign-in/sign-out, blocking/reactivation, verification changes, access-period adjustments and account deletion.</p>
+<p>The administrator dashboard may display receipt counts, OCR counts and category breakdowns from Supabase statistics/summary tables if that data is available. Full transaction records and attachments stored locally are not automatically transmitted by the normal receipt-storage function. However, information separately submitted through email reports or the AI feature will be processed as described in this Policy.</p>
+<p>Information may also be processed by technical providers needed to operate the Application or disclosed where required by law. Do not enter or share another person's records without appropriate permission and purpose.</p>
 
 <h2>7. Security and device responsibilities</h2>
-<p>Account access controls and technical measures are used according to the Application and provider configurations. However, no electronic method can be guaranteed to be 100% secure. You are responsible for protecting your device, account and browser. Anyone who gains access to the same browser/device profile may be able to access locally stored data there.</p>
-<p>Clearing browser data, uninstalling or changing devices, using private-browsing mode or device failure may result in loss of local records. CSV exports do not include image/PDF attachments.</p>
+<p>Account access controls and technical measures are used according to the Application and provider configurations. However, no electronic method can be guaranteed to be 100% secure. You are responsible for protecting your device, account and browser profile. Anyone who gains access to the same browser/device profile may be able to access locally stored data there.</p>
+<p>Clearing browser data, changing or losing a device, using private-browsing mode, storage limits or device failure may result in loss of local records. CSV exports do not include image/PDF attachments.</p>
 
 <h2>8. User choices and requests</h2>
 <ul>
-<li>You can view, edit, export or delete local records using the functions available in the Application.</li>
-<li>To delete locally stored records and attachments, use the deletion function in the Application. You may also manage browser data through your device settings.</li>
-<li>For enquiries, correction of account information or requests to delete a Supabase sign-in account, contact the administrator at <a href="mailto:eaydellira@gmail.com">eaydellira@gmail.com</a>. Deleting the sign-in account does not automatically delete local copies of data on your device.</li>
+<li>You can view, edit, import, export or delete local records using the functions available in the Application.</li>
+<li>To delete locally stored records and attachments, use the Application's deletion function. You may also manage browser data through your device settings.</li>
+<li>For enquiries, correction of account information or requests to delete a Supabase sign-in account, contact the administrator at <a href="mailto:eaydellira@gmail.com">eaydellira@gmail.com</a>.</li>
+<li>Deleting a sign-in account does not automatically delete local copies of data on your device. Local data must be deleted separately.</li>
 </ul>
 
 <h2>9. Children and other people's information</h2>
-<p>The Application is a personal record-keeping tool and is not specifically designed for children. Do not enter another person's personal information unless you have appropriate permission and a lawful purpose to do so.</p>
+<p>The Application is a personal financial record-keeping tool and is not specifically designed for children. Do not enter another person's personal information unless you have appropriate permission and a lawful purpose to do so.</p>
 
-<h2>10. Policy changes and acknowledgement</h2>
+<h2>10. Voluntary contributions</h2>
+<p>The Application may display a QR code for voluntary contributions. If you choose to contribute, the transaction is handled through the payment application or provider you select, not processed by the Application's internal payment function. Do not send banking information or passwords to the administrator.</p>
+
+<h2>11. Policy changes and acknowledgement</h2>
 <p>This Policy may be updated when the Application's features, providers or operations change. The latest version will be available through the Privacy Policy link on the sign-in page. By ticking the confirmation box and continuing to use the Application, you confirm that you have read and understood this Privacy Policy.</p>
-<p class="notice"><strong>Notice:</strong> Receipt records and attachments are stored on your device/browser and are not automatically synchronised to the cloud. Using the AI scanner sends the selected image to an AI processing service. Please make your choice with this in mind.</p>
+<p class="notice"><strong>Important notice:</strong> Transaction records and attachments are stored in the browser/device and are not automatically synchronised to the cloud. Using the AI Scanner sends the selected image to the Gemini service through a Supabase Edge Function. Please make your choice with this in mind and keep your own backups.</p>
 
 <p><a href="javascript:window.close()">Close page</a> · <a href="term.html">Read Terms &amp; Conditions</a></p>
 </section>
