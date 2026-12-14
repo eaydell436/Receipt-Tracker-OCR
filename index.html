@@ -412,9 +412,9 @@ input, select, textarea { min-width: 0; max-width: 100%; }
 
 /* ================= KAD VIRTUAL ================= */
 .vcard-wrap { margin: 2px 0 6px; }
-.vcard-stage { position: relative; height: 214px; touch-action: pan-y; user-select: none; -webkit-user-select: none; overflow: hidden; border-radius: 18px; }
+.vcard-stage { position: relative; width: 100%; height: auto; aspect-ratio: 16 / 9; touch-action: pan-y; user-select: none; -webkit-user-select: none; overflow: hidden; border-radius: 18px; }
 .vcard {
-  position: absolute; top: 0; left: 0; height: 172px; border-radius: 18px; padding: 16px 18px;
+  position: absolute; top: 0; left: 0; height: auto; aspect-ratio: 16 / 9; box-sizing: border-box; border-radius: 18px; padding: clamp(9px, 3.2%, 16px) clamp(10px, 3.8%, 18px);
   color: #fff; display: flex; flex-direction: column; justify-content: space-between;
   background: #2b3350;
   border: 1px solid rgba(255, 255, 255, 0.28);
