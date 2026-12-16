@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Receipt Tracker</title>
+    <title>Receipt Tracker · v24</title>
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
@@ -827,6 +827,61 @@ html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card :i
 html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .in .ic{color:#72f3be}
 html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .out .ic{color:#ffb8b8}
 #restore-photo[hidden]{display:none}
+</style><style>html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) {--primary:#006348;--primary-soft:#e4f5ec;--text-main:#101a2c;--text-muted:#566476;--bg-body:#fff;--bg-card:#fff;--border-color:#dce5e2}
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .mobile-wrapper{background:white}
+#view-home{padding:15px clamp(12px,4vw,22px) 24px}
+#view-home h1{display:flex;align-items:center;gap:8px;font-size:21px;letter-spacing:-.65px;margin:0 0 15px}
+#view-home h1 .ic{width:25px;height:25px}
+#view-home button,.bank-settings{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left;min-width:0}
+.bank-settings{display:grid;place-items:center;width:36px;height:42px;color:var(--text-main)}
+#view-home button:active,.bank-settings:active{opacity:.72}
+.ledger{background:radial-gradient(ellipse at 80% 115%,#15987580,transparent 65%),linear-gradient(112deg,#00644a,#002e27);isolation:isolate;overflow:hidden;position:relative;color:white;padding:14px 20px 18px;border-radius:20px;box-shadow:0 9px 18px #003c281a}
+.ledger:before,.ledger:after{content:'';z-index:-1;position:absolute;right:-28%;top:-64%;width:85%;height:210%;background:repeating-radial-gradient(ellipse at center,transparent 0 5px,#e4d89848 5.4px,transparent 6.2px);transform:rotate(42deg);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+.ledger:after{transform:rotate(-28deg);right:-38%}
+.ledger-head,.ledger-foot,.home-title,.home-title button,.home-due,.bank-row{display:flex;align-items:center;gap:10px}
+.ledger-head,.ledger-foot{justify-content:space-between;font-size:13px}
+.ledger-foot{margin-top:20px}
+#view-home .ledger-foot button{border-radius:20px;padding:7px 13px;background:#003f34b8;border:1px solid #ffffff61;font-weight:600}
+#home-net{display:block;font-size:clamp(24px,7.5vw,34px);letter-spacing:-1px;overflow-wrap:anywhere}
+#mask-balance{height:36px;width:36px;display:grid;place-items:center}
+#mask-balance[aria-pressed=false] .slash{display:none}
+.home-totals,.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}
+.home-totals>div,#view-home .home-actions button{background:var(--bg-card);border:1px solid var(--border-color);border-radius:15px}
+.home-totals>div{padding:13px 11px;font-size:12px}
+.home-totals .ic{vertical-align:middle;color:#139566;margin-right:5px;width:17px}
+.home-totals>div+div .ic{color:#e05455}
+.home-totals b{display:block;margin-top:5px;font-size:clamp(14px,4.3vw,21px);letter-spacing:-.5px;overflow-wrap:anywhere}
+.home-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#view-home .home-actions button{display:grid;justify-items:center;align-content:center;min-height:74px;gap:7px;font-size:clamp(10px,2.85vw,12px);font-weight:600;text-align:center;overflow-wrap:anywhere}
+.home-actions .ic{color:var(--primary);width:24px;height:24px}
+#view-home .home-due{background:var(--primary-soft);border-left:4px solid var(--primary);border-radius:13px;padding:13px 10px;color:var(--text-main);width:100%;font-size:14px}
+.home-due>svg{color:var(--primary)}
+.home-due b{color:var(--on-primary);background:var(--primary);border-radius:10px;padding:7px;font-size:12px}
+.home-title{margin:18px 0 4px;font-size:18px;font-weight:700}
+.home-title button:first-child{flex:1;justify-content:space-between}
+.home-title button{min-height:36px}
+#view-home .bank-row{width:100%;padding:12px 0;border-bottom:1px solid var(--border-color);font-size:14px}
+.bank-row>svg{background:#fceae8;color:#b84040;padding:8px;width:36px;height:36px;border-radius:50%}
+.bank-row.positive>svg{background:#dcf5e9;color:#06734d}
+.bank-row.positive b{color:var(--success)}
+.home-due span,.bank-row span{flex:1;min-width:0;font-weight:600}
+.bank-row span,.home-due span,.bank-row small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#view-home small{display:block;font-weight:400;color:var(--text-muted);font-size:11px;margin-top:3px}
+#main-nav .nav-item{position:relative;padding:6px 0}
+#main-nav .nav-item.active:before{content:'';position:absolute;top:-8px;width:68%;height:3px;border-radius:3px;background:var(--primary)}
+#main-nav .nav-item.active{font-weight:700}
+
+.account-top-panel{padding:14px 16px;border-bottom:none;gap:9px}
+.account-top-email{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.account-top-label{font-size:13px}
+.account-top-actions{float:right}
+#due-panel{padding:16px;display:grid;gap:12px}
+#due-form,#due-form label{display:grid;gap:8px;min-width:0;font-size:13px}
+#due-form input:not([type=hidden]){padding:11px;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-main);width:100%}
+.due-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid var(--border-color);padding:12px 0;font-size:13px}
+.due-row strong{width:100%;overflow-wrap:anywhere}.due-row input{width:auto}.due-row label{margin-right:auto}
+.cal-cell.has-due{box-shadow:inset 0 -3px #ea9d32}
+#view-home h1 small{display:inline}
 </style></head>
   <body>
     <!-- ===== PINTU LOG MASUK ===== -->
@@ -844,7 +899,7 @@ html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .o
           </div>
         </div>
       <div class="auth-card">
-        <h1>Receipt Tracker</h1>
+        <h1>Receipt Tracker <small style="font-size:12px;color:#006348;background:#e4f5ec;border-radius:12px;padding:3px 8px">v24</small></h1>
         <p class="auth-sub" data-i18n="auth_sub">Log masuk untuk meneruskan ke aplikasi. Data resit kekal disimpan dalam pelayar ini.</p>
         <button type="button" class="auth-google-btn auth-login-disabled" id="auth-google" disabled><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i18n="auth_google">Teruskan dengan Google</span></button>
         <div class="auth-or" data-i18n="auth_or">atau guna e-mel</div>
@@ -923,7 +978,9 @@ html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .o
     <!-- ===== SPRITE IKON (gaya Lucide, stroke) ===== -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
       <defs>
-        <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0v4l2 3H3l2-3zM10 20q2 2 4 0"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></symbol>
         <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
         <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></symbol>
         <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
@@ -985,18 +1042,50 @@ html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .o
           <input type="file" id="top-account-photo-input" accept="image/*" hidden />
         </div>
         <div class="account-top-info">
-          <div class="account-top-label">Akaun sedang log masuk</div>
+          <div class="account-top-label" id="bank-greet">Akaun sedang log masuk</div>
           <div class="account-top-email" id="top-account-email">-</div>
         </div>
-        <div class="account-top-actions">
-          <button type="button" class="btn btn-danger" id="top-account-logout">Log keluar</button>
-          <button type="button" class="btn btn-primary" id="top-account-login" hidden>Log masuk</button>
-        </div>
+        <button type="button" class="bank-settings" onclick="openDue()" data-i18n-aria="quick_due"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></button><button type="button" class="bank-settings" onclick="switchView('settings')" data-i18n-aria="title_settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
       </section>
       <div class="ptr" id="ptr" aria-hidden="true"></div>
       <div class="app-content" id="app-content">
         <!-- ===== HISTORY ===== -->
-        <main id="view-history" class="view active">
+        <main id="view-home" class="view active">
+<h1><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg> Receipt Tracker <small style="margin-left:auto;font-size:11px;color:var(--text-muted)">v24</small></h1>
+<section class="ledger">
+<div class="ledger-head"><span data-i18n="balance_month"></span><button id="mask-balance" onclick="toggleBalance()" data-i18n-aria="hide_amount" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/></svg></button></div>
+<strong id="home-net"></strong>
+<div class="ledger-foot"><span id="home-month"></span><button onclick="switchView('dashboard')" data-i18n="cards_open"></button></div>
+</section>
+<div class="home-totals"><div><svg class="ic" aria-hidden="true"><use href="#i-trend-up"/></svg><span data-i18n="income"></span><b id="home-income"></b></div><div><svg class="ic" aria-hidden="true"><use href="#i-trend-down"/></svg><span data-i18n="expense"></span><b id="home-expense"></b></div></div>
+<div class="home-actions"><button type="button" onclick="pickHomeScan('ocr')"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span data-i18n="quick_ocr"></span></button><button type="button" onclick="pickHomeScan('ai')"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg><span data-i18n="quick_ai"></span></button><button type="button" onclick="openSheet()"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg><span data-i18n="manual"></span></button><button type="button" onclick="openDue()"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span data-i18n="quick_due"></span></button></div>
+
+
+<button class="home-due" id="home-due" onclick="openDue()"></button>
+<div class="home-title"><button onclick="switchView('history')"><span data-i18n="recent_title"></span><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button><button onclick="switchView('upload')" data-i18n-aria="scan_title"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></button></div>
+<div id="home-rows"></div></main>
+<main id="view-calendar" class="view"><h1 data-i18n="calendar_nav"></h1><!-- ===== KALENDAR KEWANGAN (pendapatan + perbelanjaan) ===== -->
+          <div class="section-title" data-i18n="sec_heat"></div>
+          <div class="card chart-card">
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="cal-prev" data-i18n-aria="cal_prev"><svg class="ic"><use href="#i-chevron-left" /></svg></button>
+              <button type="button" class="cal-title" id="cal-title"></button>
+              <button type="button" class="cal-nav" id="cal-next" data-i18n-aria="cal_next"><svg class="ic"><use href="#i-chevron-right" /></svg></button>
+            </div>
+            <div class="cal-sum" id="cal-sum"></div>
+            <div id="heatmap"></div>
+            <div class="cal-day" id="cal-day"></div>
+          </div>
+
+          <section id="due-panel" class="card"><h3><span data-i18n="quick_due"></span> · <span id="due-month"></span></h3>
+<p class="muted" data-i18n="due_local"></p><div id="due-list"></div>
+<form id="due-form" onsubmit="saveDue(event)">
+<input type="hidden" id="due-key">
+<label><span data-i18n="due_title"></span><input id="due-name" required maxlength="100"></label>
+<label><span data-i18n="due_date"></span><input id="due-date" type="date" required></label>
+<label><span data-i18n="due_amount"></span><input id="due-amount" type="number" min="0" step=".01"></label>
+<div><button type="submit" class="btn btn-primary" data-i18n="due_save"></button> <button type="button" class="btn" onclick="clearDue()" data-i18n="due_cancel"></button></div>
+</form></section></main><main id="view-history" class="view">
           <h1 data-i18n="title_history"></h1>
           <div class="card reg-banner" id="reg-banner" hidden>
             <div class="reg-title" data-i18n="reg_title">Satu langkah lagi untuk percubaan 30 hari</div>
@@ -1098,19 +1187,6 @@ html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .o
               </div>
             </div>
           </header>
-
-          <!-- ===== KALENDAR KEWANGAN (pendapatan + perbelanjaan) ===== -->
-          <div class="section-title" data-i18n="sec_heat"></div>
-          <div class="card chart-card">
-            <div class="cal-head">
-              <button type="button" class="cal-nav" id="cal-prev" data-i18n-aria="cal_prev"><svg class="ic"><use href="#i-chevron-left" /></svg></button>
-              <button type="button" class="cal-title" id="cal-title"></button>
-              <button type="button" class="cal-nav" id="cal-next" data-i18n-aria="cal_next"><svg class="ic"><use href="#i-chevron-right" /></svg></button>
-            </div>
-            <div class="cal-sum" id="cal-sum"></div>
-            <div id="heatmap"></div>
-            <div class="cal-day" id="cal-day"></div>
-          </div>
 
           <div class="section-title">Ringkasan Mengikut Jenis Kategori</div>
           <div id="dash-classify"></div>
@@ -1239,7 +1315,10 @@ html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .o
         </main>
 
         <!-- ===== SETTINGS ===== -->
-        <main id="view-settings" class="view">
+        <main id="view-settings" class="view"><div class="account-top-actions">
+          <button type="button" class="btn btn-danger" id="top-account-logout" data-i18n="bank_out">Log keluar</button>
+          <button type="button" class="btn btn-primary" id="top-account-login" data-i18n="bank_in" hidden>Log masuk</button>
+        </div>
           <h1 data-i18n="title_settings"></h1>
           <p class="subtitle" data-i18n="settings_sub"></p>
 
@@ -1612,23 +1691,7 @@ html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .o
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
       <!-- ===== BOTTOM NAV ===== -->
-      <nav class="bottom-nav" id="main-nav">
-        <button class="nav-item" data-view="history" onclick="switchView('history')">
-          <svg class="ic"><use href="#i-list" /></svg><span data-i18n="title_history"></span>
-        </button>
-        <button class="nav-item" data-view="dashboard" onclick="switchView('dashboard')">
-          <svg class="ic"><use href="#i-chart" /></svg><span data-i18n="title_dashboard"></span>
-        </button>
-        <button class="nav-item" data-view="upload" onclick="switchView('upload')" data-i18n-aria="scan_title">
-          <div class="scan-icon-wrapper"><svg class="ic ic-lg"><use href="#i-camera" /></svg></div>
-        </button>
-        <button class="nav-item" data-view="tax" onclick="switchView('tax')">
-          <svg class="ic"><use href="#i-wallet" /></svg><span>Cukai</span>
-        </button>
-        <button class="nav-item" data-view="settings" onclick="switchView('settings')">
-          <svg class="ic"><use href="#i-sliders" /></svg><span data-i18n="title_settings"></span>
-        </button>
-      </nav>
+      <nav class="bottom-nav" id="main-nav"><button class="nav-item" data-view="home" onclick="switchView('home')"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span data-i18n="home_nav"></span></button><button class="nav-item" data-view="history" onclick="switchView('history')"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span data-i18n="title_history"></span></button><button class="nav-item" data-view="dashboard" onclick="switchView('dashboard')"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span data-i18n="analysis_nav"></span></button><button class="nav-item" data-view="calendar" onclick="switchView('calendar')"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="calendar_nav"></span></button><button class="nav-item" data-view="tax" onclick="switchView('tax')"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><span data-i18n="ui_33"></span></button></nav>
     </div>
 
     <script>
@@ -2925,7 +2988,96 @@ function applyLang(lang) {
 }
 const setLang = applyLang;
 
+Object.assign(I18N.ms,{home_nav:'Utama',analysis_nav:'Analisis',calendar_nav:'Kalendar',quick_due:'Peringatan',quick_ocr:'OCR',quick_ai:'Imbas AI',recent_title:'Transaksi terkini',cards_open:'Kad saya ›',balance_month:'Baki bulan ini',hide_amount:'Sembunyikan baki',show_amount:'Paparkan baki',no_due:'Tambah peringatan',ai_notice:'Hantar gambar resit ini untuk diimbas oleh AI?'});
+Object.assign(I18N.en,{home_nav:'Home',analysis_nav:'Insights',calendar_nav:'Calendar',quick_due:'Reminders',quick_ocr:'OCR',quick_ai:'AI scan',recent_title:'Latest transactions',cards_open:'My cards ›',balance_month:'Monthly balance',hide_amount:'Hide balance',show_amount:'Show balance',no_due:'Add reminder',ai_notice:'Send this receipt image for AI scanning?'});
+let balanceHidden = false;
+function toggleBalance(){balanceHidden=!balanceHidden;renderHome()}
+Object.assign(I18N.ms,{ui_33:'Cukai',due_local:'Peringatan disimpan pada peranti ini sahaja.',due_date:'Tarikh',due_title:'Nama peringatan',due_amount:'Amaun (pilihan)',due_done:'Selesai',due_edit:'Sunting',due_remove:'Padam peringatan ini?',due_pending:'Belum selesai',due_late:'Tertunggak',due_fail:'Peringatan tidak dapat disimpan.',due_cancel:'Batal',due_save:'Simpan',morning:'Selamat pagi',afternoon:'Selamat petang',night:'Selamat malam',bank_out:'Log keluar',bank_in:'Log masuk'});
+Object.assign(I18N.en,{ui_33:'Tax',due_local:'Reminders are saved only on this device.',due_date:'Date',due_title:'Reminder name',due_amount:'Amount (optional)',due_done:'Done',due_edit:'Edit',due_remove:'Delete this reminder?',due_pending:'Pending',due_late:'Overdue',due_fail:'Could not save reminder.',due_cancel:'Cancel',due_save:'Save',morning:'Good morning',afternoon:'Good afternoon',night:'Good evening',bank_out:'Sign out',bank_in:'Sign in'});
+function pickHomeScan(mode){$('file-'+mode).click()}
+function dueKey(){return 'rt:due:'+currentAuthUser.id}
+function dueList(){
+ if(!currentAuthUser)return [];
+ try{return JSON.parse(localStorage.getItem(dueKey())||'[]').sort((a,b)=>a.due_date.localeCompare(b.due_date))}catch{return []}
+}
+function nextDue(){return dueList().find(x=>!x.done)}
+function reminderStatus(r){return {label:t(r.done?'due_done':r.due_date<todayStr()?'due_late':'due_pending')}}
+function setDueMonth(date){calY=+date.slice(0,4);calM=+date.slice(5,7)-1;calSel=date}
+function openDue(){
+ if(!$('due-key').value)setDueMonth(nextDue()?.due_date||todayStr());
+ switchView('calendar');
+ requestAnimationFrame(()=>$('due-panel').scrollIntoView({block:'start'}));
+}
+function clearDue(){
+ $('due-form').reset();$('due-key').value='';$('due-date').value=calSel||todayStr();
+}
+function writeDue(rows,date){
+ if(!currentAuthUser)return;
+ try{localStorage.setItem(dueKey(),JSON.stringify(rows))}catch{toast(t('due_fail'));return}
+ if(date){setDueMonth(date);clearDue()}
+ renderCalendar();renderHome();
+}
+function saveDue(e){
+ e.preventDefault();
+ const title=$('due-name').value.trim(),due_date=$('due-date').value,rows=dueList(),id=$('due-key').value||String(Date.now());
+ if(!title){$('due-name').focus();return}
+ const amount=$('due-amount').value;
+ const row={id,title,due_date,amount:amount===''?null:Number(amount),done:rows.find(x=>x.id===id)?.done||false};
+ writeDue([...rows.filter(x=>x.id!==id),row],due_date);
+}
+function drawDue(){
+ const rows=dueList(),month=calY+'-'+pad2(calM+1);
+ if(!$('due-key').value&&!$('due-name').value)$('due-date').value=calSel?.startsWith(month)?calSel:month+'-01';
+ $('due-month').textContent=$('cal-title').textContent;
+ const list=$('due-list');list.replaceChildren();
+ for(const r of rows.filter(x=>x.due_date.startsWith(month))){
+  const item=document.createElement('div');item.className='due-row';
+  const desc=document.createElement('strong');desc.textContent=r.title+' · '+formatDate(r.due_date)+(r.amount==null?'':' · '+money(r.amount));item.append(desc);
+  const check=document.createElement('input');check.type='checkbox';check.checked=r.done;check.onchange=()=>{r.done=check.checked;writeDue(rows)};
+  const label=document.createElement('label');label.append(check,' '+t('due_done'));item.append(label);
+  for(const [key,fn] of [['due_edit',()=>{$('due-key').value=r.id;$('due-name').value=r.title;$('due-date').value=r.due_date;$('due-amount').value=r.amount??'';$('due-name').focus()}],['delete',()=>{if(confirm(t('due_remove'))){if($('due-key').value===r.id)clearDue();writeDue(rows.filter(x=>x.id!==r.id))}}]]){
+   const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=t(key);b.onclick=fn;item.append(b)
+  }
+  list.append(item)
+ }
+}
+function renderHome(){
+  const hour=new Date().getHours();
+  $('bank-greet').textContent=t(hour<12?'morning':hour<19?'afternoon':'night');
+  if(currentAuthUser){
+    const u=currentAuthUser;
+    $('top-account-email').textContent=u.user_metadata?.full_name||u.user_metadata?.name||u.email;
+    $('top-account-email').title=u.email||'';
+  }
+  const rows=currentAuthUser ? [...receipts].sort((a,b)=>String(b.receipt_date).localeCompare(String(a.receipt_date)) || String(b.created_at).localeCompare(String(a.created_at))) : [];
+  let inc=0,out=0;
+  for(const r of rows){
+    if(!String(r.receipt_date).startsWith(monthKey()))continue;
+    if(r.type==='income')inc+=Number(r.total_amount)||0;else out+=Number(r.total_amount)||0;
+  }
+  const amount=n=>balanceHidden?'••••••':money(n);
+  $('home-net').textContent=amount(inc-out);
+  $('home-income').textContent=amount(inc);
+  $('home-expense').textContent=amount(out);
+  $('home-month').textContent=new Date().toLocaleDateString(locale(),{month:'long',year:'numeric'});
+  $('mask-balance').setAttribute('aria-pressed',String(balanceHidden));
+  $('mask-balance').setAttribute('aria-label',t(balanceHidden?'show_amount':'hide_amount'));
+  const due=nextDue();
+  $('home-due').innerHTML=ico('calendar')+(due?`<span>${esc(due.title)}<small>${esc(formatDate(due.due_date))} · ${esc(reminderStatus(due).label)}</small></span>${due.amount!=null?'<b>'+esc(amount(due.amount))+'</b>':''}`:`<span>${esc(t('no_due'))}</span>`)+ico('chevron-right');
+  const list=$('home-rows');
+  list.innerHTML=rows.length?'':'<p class="empty-msg">'+esc(t('empty_none'))+'</p>';
+  rows.slice(0,5).forEach(r=>{
+    const b=document.createElement('button'),plus=r.type==='income';
+    b.type='button';b.className='bank-row'+(plus?' positive':'');
+    b.onclick=()=>openSheet(r.id);
+    b.innerHTML=ico(plus?'wallet':catIcon(r.category||FALLBACK_CAT))+`<span>${esc(r.merchant_name||t(plus?'income':'expense'))}<small>${esc(formatDate(r.receipt_date))} · ${esc(receiptCatText(r))}</small></span><b>${balanceHidden?'':plus?'+':'−'}${esc(amount(r.total_amount))}</b>`;
+    list.appendChild(b);
+  });
+}
+
 function switchView(viewName) {
+  if(viewName==='home')renderHome();
+  if(viewName==='calendar'){receiptsInScope=receipts;renderCalendar()}
   document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
   $(`view-${viewName}`).classList.add('active');
   document.querySelectorAll('.nav-item[data-view]').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === viewName));
@@ -3801,6 +3953,7 @@ function emptyState(msg, cta, onclick) {
 }
 
 function renderHistory() {
+  safe(renderHome);
   const q = $('search-input').value.trim().toLowerCase();
   const cat = $('filter-cat').value;
   const typeF = $('f-type').value;
@@ -4066,6 +4219,7 @@ function calToday() {
 }
 
 function renderCalendar() {
+  const pendingDates=new Set(dueList().filter(x=>!x.done).map(x=>x.due_date));
   const box = $('heatmap');
   if (!box) return;
   const pre = `${calY}-${pad2(calM + 1)}`;
@@ -4092,7 +4246,7 @@ function renderCalendar() {
   for (let i = 0; i < (first.getDay() + 6) % 7; i++) h += '<span class="cal-cell blank" aria-hidden="true"></span>';
   for (let d = 1; d <= dim; d++) {
     const ds = `${pre}-${pad2(d)}`, v = days[d];
-    const cls = ['cal-cell'];
+    const cls = ['cal-cell']; if(pendingDates.has(ds))cls.push('has-due');
     if (v) cls.push('has');
     if (ds === today) cls.push('today');
     if (ds === calSel) cls.push('sel');
@@ -4106,6 +4260,7 @@ function renderCalendar() {
 }
 
 function renderCalendarDay() {
+  safe(drawDue);
   const box = $('cal-day');
   if (!box) return;
   if (!calSel) { box.innerHTML = `<p class="muted" style="padding:10px 0">${esc(t('cal_hint'))}</p>`; return; }
@@ -4193,7 +4348,7 @@ function renderAnalytics(list, from, to) {
 
 function renderDashboard() {
   const from = $('date-from').value, to = $('date-to').value;
-  receiptsInScope = cardScope(receipts);
+  receiptsInScope = $('view-calendar').classList.contains('active') ? receipts : cardScope(receipts);
   const list = receiptsInScope.filter((r) => (!from || r.receipt_date >= from) && (!to || r.receipt_date <= to));
 
   let income = 0, expense = 0;
@@ -4696,6 +4851,61 @@ html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card :i
 html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .in .ic{color:#72f3be}
 html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .out .ic{color:#ffb8b8}
 #restore-photo[hidden]{display:none}
+</style><style>html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) {--primary:#006348;--primary-soft:#e4f5ec;--text-main:#101a2c;--text-muted:#566476;--bg-body:#fff;--bg-card:#fff;--border-color:#dce5e2}
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .mobile-wrapper{background:white}
+#view-home{padding:15px clamp(12px,4vw,22px) 24px}
+#view-home h1{display:flex;align-items:center;gap:8px;font-size:21px;letter-spacing:-.65px;margin:0 0 15px}
+#view-home h1 .ic{width:25px;height:25px}
+#view-home button,.bank-settings{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left;min-width:0}
+.bank-settings{display:grid;place-items:center;width:36px;height:42px;color:var(--text-main)}
+#view-home button:active,.bank-settings:active{opacity:.72}
+.ledger{background:radial-gradient(ellipse at 80% 115%,#15987580,transparent 65%),linear-gradient(112deg,#00644a,#002e27);isolation:isolate;overflow:hidden;position:relative;color:white;padding:14px 20px 18px;border-radius:20px;box-shadow:0 9px 18px #003c281a}
+.ledger:before,.ledger:after{content:'';z-index:-1;position:absolute;right:-28%;top:-64%;width:85%;height:210%;background:repeating-radial-gradient(ellipse at center,transparent 0 5px,#e4d89848 5.4px,transparent 6.2px);transform:rotate(42deg);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+.ledger:after{transform:rotate(-28deg);right:-38%}
+.ledger-head,.ledger-foot,.home-title,.home-title button,.home-due,.bank-row{display:flex;align-items:center;gap:10px}
+.ledger-head,.ledger-foot{justify-content:space-between;font-size:13px}
+.ledger-foot{margin-top:20px}
+#view-home .ledger-foot button{border-radius:20px;padding:7px 13px;background:#003f34b8;border:1px solid #ffffff61;font-weight:600}
+#home-net{display:block;font-size:clamp(24px,7.5vw,34px);letter-spacing:-1px;overflow-wrap:anywhere}
+#mask-balance{height:36px;width:36px;display:grid;place-items:center}
+#mask-balance[aria-pressed=false] .slash{display:none}
+.home-totals,.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}
+.home-totals>div,#view-home .home-actions button{background:var(--bg-card);border:1px solid var(--border-color);border-radius:15px}
+.home-totals>div{padding:13px 11px;font-size:12px}
+.home-totals .ic{vertical-align:middle;color:#139566;margin-right:5px;width:17px}
+.home-totals>div+div .ic{color:#e05455}
+.home-totals b{display:block;margin-top:5px;font-size:clamp(14px,4.3vw,21px);letter-spacing:-.5px;overflow-wrap:anywhere}
+.home-actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#view-home .home-actions button{display:grid;justify-items:center;align-content:center;min-height:74px;gap:7px;font-size:clamp(10px,2.85vw,12px);font-weight:600;text-align:center;overflow-wrap:anywhere}
+.home-actions .ic{color:var(--primary);width:24px;height:24px}
+#view-home .home-due{background:var(--primary-soft);border-left:4px solid var(--primary);border-radius:13px;padding:13px 10px;color:var(--text-main);width:100%;font-size:14px}
+.home-due>svg{color:var(--primary)}
+.home-due b{color:var(--on-primary);background:var(--primary);border-radius:10px;padding:7px;font-size:12px}
+.home-title{margin:18px 0 4px;font-size:18px;font-weight:700}
+.home-title button:first-child{flex:1;justify-content:space-between}
+.home-title button{min-height:36px}
+#view-home .bank-row{width:100%;padding:12px 0;border-bottom:1px solid var(--border-color);font-size:14px}
+.bank-row>svg{background:#fceae8;color:#b84040;padding:8px;width:36px;height:36px;border-radius:50%}
+.bank-row.positive>svg{background:#dcf5e9;color:#06734d}
+.bank-row.positive b{color:var(--success)}
+.home-due span,.bank-row span{flex:1;min-width:0;font-weight:600}
+.bank-row span,.home-due span,.bank-row small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#view-home small{display:block;font-weight:400;color:var(--text-muted);font-size:11px;margin-top:3px}
+#main-nav .nav-item{position:relative;padding:6px 0}
+#main-nav .nav-item.active:before{content:'';position:absolute;top:-8px;width:68%;height:3px;border-radius:3px;background:var(--primary)}
+#main-nav .nav-item.active{font-weight:700}
+
+.account-top-panel{padding:14px 16px;border-bottom:none;gap:9px}
+.account-top-email{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.account-top-label{font-size:13px}
+.account-top-actions{float:right}
+#due-panel{padding:16px;display:grid;gap:12px}
+#due-form,#due-form label{display:grid;gap:8px;min-width:0;font-size:13px}
+#due-form input:not([type=hidden]){padding:11px;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-main);width:100%}
+.due-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid var(--border-color);padding:12px 0;font-size:13px}
+.due-row strong{width:100%;overflow-wrap:anywhere}.due-row input{width:auto}.due-row label{margin-right:auto}
+.cal-cell.has-due{box-shadow:inset 0 -3px #ea9d32}
+#view-home h1 small{display:inline}
 </style></head><body><h1>${esc(t('report_title'))}</h1><div>${esc(rangeLabel(from, to))}</div><div class="sum"><div><b>${esc(t('income'))}:</b> ${money(inc)}</div><div><b>${esc(t('expense'))}:</b> ${money(exp)}</div><div><b>${esc(t('net_balance'))}:</b> ${money(inc - exp)}</div></div><h2>${esc(t('by_category'))}</h2><table>${rows}</table><h2>${esc(t('title_history'))}</h2><table>${txRows}</table><script>onload=()=>print()<\/script></body></html>`);
   w.document.close();
 }
@@ -4961,7 +5171,7 @@ function init() {
 
   sortReceipts();
   applyLang(currentLang);
-  switchView('history');
+  switchView('home');
   showOnboarding();
 }
 
