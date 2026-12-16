@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ms" data-theme="light" data-palette="glass" data-glass>
+<html lang="ms" data-theme="light" data-palette="asli">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Receipt Tracker</title>
-    <meta name="theme-color" content="#e4ecff" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png" />
@@ -18,12 +18,12 @@
       /* Elak kelipan: pasang tema simpanan sebelum paparan pertama */
       (function () {
         try {
-          var d = document.documentElement, m = localStorage.getItem('themeMode') || localStorage.getItem('theme') || 'light';
+          var d = document.documentElement, m = localStorage.getItem('trackerWhiteMode') || 'light';
           var dark = m === 'dark' || (m === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) || (m === 'night' && (new Date().getHours() >= 19 || new Date().getHours() < 7));
           var ok = ['asli', 'glass', 'senja', 'hutan', 'sakura', 'samudera', 'lavender', 'emas', 'pudina', 'arang', 'bomba', 'polis', 'tentera', 'maritim', 'imigresen'];
-          var p = localStorage.getItem(dark ? 'paletteDark' : 'paletteLight'); if (ok.indexOf(p) < 0) p = 'glass';
+          var p = localStorage.getItem(dark ? 'paletteDark' : 'trackerWhitePalette'); if (ok.indexOf(p) < 0) p = 'asli';
           d.setAttribute('data-theme', dark ? 'dark' : 'light'); d.setAttribute('data-palette', p);
-          var bg = localStorage.getItem('bgImage');
+          var bg = localStorage.getItem('trackerWhitePhoto') === '1' ? localStorage.getItem('bgImage') : null;
           if (bg) { d.setAttribute('data-bgimg', ''); d.style.setProperty('--user-bg', 'url("' + bg + '")'); d.style.setProperty('--dim', localStorage.getItem('bgDim') || '30'); }
           if (p === 'asli' && !bg) d.removeAttribute('data-glass'); else d.setAttribute('data-glass', '');
           var z = parseFloat(localStorage.getItem('uiZoom')); if (z >= 0.8 && z <= 1.5) d.style.setProperty('--ui-zoom', z);
@@ -817,7 +817,17 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
     <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  </head>
+  <style>
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]){--bg-outer:#fff;--bg-body:#fff;--bg-card:#fff;--primary:#006348;--primary-soft:#e4f5ec;--accent:#006348}
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) :is(body,.mobile-wrapper,.app-content,.top-account-bar,.bottom-nav){background:#fff}
+</style><style>
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) {--text-main:#101a2c;--text-muted:#566476;--border-color:#dce5e2}
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card{border:0;border-radius:20px;background:radial-gradient(ellipse at 85% 120%,#15987580,transparent 65%),linear-gradient(112deg,#00644a,#002e27);box-shadow:0 9px 18px #003c281a;--text-main:white;--text-muted:#e6fff5;--border-color:#ffffff42}
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card :is(h2,h4){color:white}
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .in .ic{color:#72f3be}
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .out .ic{color:#ffb8b8}
+#restore-photo[hidden]{display:none}
+</style></head>
   <body>
     <!-- ===== PINTU LOG MASUK ===== -->
     <section class="auth-gate" id="auth-gate" aria-label="Log masuk" data-i18n-aria="auth_aria">
@@ -1264,6 +1274,8 @@ html[data-glass] .auth-tools .seg { -webkit-backdrop-filter: var(--glass-blur); 
                 <div class="pal-grid" id="pal-dark" role="radiogroup"></div>
               </div></div>
             </div>
+            <button class="btn btn-block" type="button" onclick="whiteDefault()" data-i18n="white_default"></button>
+            <button class="btn btn-block" type="button" id="restore-photo" hidden onclick="restorePhoto()" data-i18n="restore_photo"></button>
             <div class="bg-row">
               <span data-i18n="bg_image"></span>
               <div class="bg-top">
@@ -2745,7 +2757,7 @@ function confirmDialog(msg, { ok, danger = true } = {}) {
 // 2. TEMA, BAHASA & NAVIGASI
 // ==========================================
 const htmlTag = document.documentElement;
-let themeMode = localStorage.getItem('themeMode') || localStorage.getItem('theme') || 'light';
+let themeMode = localStorage.getItem('trackerWhiteMode') || 'light';
 if (!['light', 'dark', 'auto', 'night'].includes(themeMode)) themeMode = 'light';
 const effectiveTheme = () => {
   if (themeMode === 'auto') return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -2754,7 +2766,7 @@ const effectiveTheme = () => {
 };
 
 const PALETTES = {
-  asli:     { ms: 'Asli',     en: 'Classic',  light: ['#1f4e79', '#e3ecf5'], dark: ['#6a9bd1', '#1b2b3f'], meta: { light: '#f4f5f7', dark: '#0e141b' } },
+  asli:     { ms: 'Asli',     en: 'Classic',  light: ['#006348', '#ffffff'], dark: ['#6a9bd1', '#1b2b3f'], meta: { light: '#ffffff', dark: '#0e141b' } },
   glass:    { ms: 'Kaca',     en: 'Glass',    light: ['#3b6cf0', '#d8a8ff'], dark: ['#7ea2ff', '#6a2fa8'], meta: { light: '#e4ecff', dark: '#0a0f20' } },
   senja:    { ms: 'Senja',    en: 'Sunset',   light: ['#d9480f', '#ff9fb8'], dark: ['#ff9a5c', '#a3204f'], meta: { light: '#fff0e4', dark: '#1a0c08' } },
   hutan:    { ms: 'Hutan',    en: 'Forest',   light: ['#12805c', '#8ad8e6'], dark: ['#4fd8a0', '#0c6a78'], meta: { light: '#e3f7ec', dark: '#06130e' } },
@@ -2770,13 +2782,26 @@ const PALETTES = {
   maritim:  { ms: 'Maritim',   en: 'Maritime',      light: ['#c8102e', '#0057b8'], dark: ['#ff5c74', '#5b9dff'], meta: { light: '#ffe9ec', dark: '#19060a' } },
   imigresen:{ ms: 'Imigresen', en: 'Immigration',   light: ['#0e3a5d', '#2bb5b5'], dark: ['#5bb8c9', '#7fe0d4'], meta: { light: '#e0f2f4', dark: '#04141a' } },
 };
-const pickPalette = (k) => (PALETTES[localStorage.getItem(k)] ? localStorage.getItem(k) : 'glass');
-let paletteLight = pickPalette('paletteLight');
+const pickPalette = (k) => (PALETTES[localStorage.getItem(k)] ? localStorage.getItem(k) : (k==='paletteDark'?'glass':'asli'));
+let paletteLight = pickPalette('trackerWhitePalette');
 let paletteDark = pickPalette('paletteDark');
 let bgImage = null;
-try { bgImage = localStorage.getItem('bgImage'); } catch {}
+try { bgImage = localStorage.getItem('trackerWhitePhoto') === '1' ? localStorage.getItem('bgImage') : null; } catch {}
 
+Object.assign(I18N.ms,{white_default:'Guna latar putih',restore_photo:'Guna semula gambar latar'});
+Object.assign(I18N.en,{white_default:'Use white background',restore_photo:'Restore background image'});
+function whiteDefault(){
+  localStorage.removeItem('trackerWhitePhoto');
+  localStorage.removeItem('trackerWhitePalette');
+  bgImage=null; paletteLight='asli'; $('theme-select').value='light'; setThemeMode('light');
+}
+function restorePhoto(){
+  bgImage=localStorage.getItem('bgImage');
+  if(bgImage) localStorage.setItem('trackerWhitePhoto','1');
+  applyTheme(effectiveTheme());
+}
 function applyBackground() {
+  $('restore-photo').hidden=!!bgImage || !localStorage.getItem('bgImage');
   if (bgImage) {
     htmlTag.setAttribute('data-bgimg', '');
     htmlTag.style.setProperty('--user-bg', 'url("' + bgImage + '")');
@@ -2806,7 +2831,7 @@ function loadBgFile(file) {
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       let data = c.toDataURL('image/jpeg', 0.82);
       if (data.length > 2400000) data = c.toDataURL('image/jpeg', 0.6);
-      localStorage.setItem('bgImage', data);
+      localStorage.setItem('bgImage', data); localStorage.setItem('trackerWhitePhoto','1');
       bgImage = data;
       applyTheme(effectiveTheme());
     } catch (e) { toast(t('bg_err')); }
@@ -2816,7 +2841,7 @@ function loadBgFile(file) {
   img.src = url;
 }
 function removeBg() {
-  try { localStorage.removeItem('bgImage'); } catch {}
+  try { localStorage.removeItem('bgImage'); localStorage.removeItem('trackerWhitePhoto'); } catch {}
   bgImage = null;
   applyTheme(effectiveTheme());
 }
@@ -2857,12 +2882,12 @@ function togglePalDrawer(mode) {
 function setPalette(mode, key) {
   if (!PALETTES[key]) return;
   if (mode === 'dark') { paletteDark = key; localStorage.setItem('paletteDark', key); }
-  else { paletteLight = key; localStorage.setItem('paletteLight', key); }
+  else { paletteLight = key; localStorage.setItem('trackerWhitePalette', key); }
   applyTheme(effectiveTheme());
 }
 function setThemeMode(mode) {
   themeMode = mode;
-  localStorage.setItem('themeMode', mode);
+  localStorage.setItem('trackerWhiteMode', mode);
   applyTheme(effectiveTheme());
 }
 setInterval(() => { if (themeMode === 'night' && effectiveTheme() !== htmlTag.getAttribute('data-theme')) applyTheme(effectiveTheme()); }, 60000);
@@ -4661,7 +4686,17 @@ function exportReport() {
   if (!w) return toast(t('popup_blocked'));
   const rows = Object.entries(byCat).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<tr><td>${esc(catLabel(c))}</td><td class="num">${money(v)}</td></tr>`).join('');
   const txRows = list.map((r) => `<tr><td>${esc(r.receipt_date)}</td><td>${esc(r.merchant_name)}</td><td>${esc(receiptCatText(r))}</td><td>${esc(payLabel(r.payment_method))}</td><td class="num">${r.type === 'income' ? '+' : '-'}${money(r.total_amount)}</td></tr>`).join('');
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(t('report_title'))}</title><style>body{font:13px/1.45 system-ui,sans-serif;padding:24px;color:#111}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:20px 0 8px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}.num{text-align:right;font-variant-numeric:tabular-nums}.sum{display:flex;gap:24px;margin:14px 0;padding:12px;background:#f4f5f7;border-radius:8px}</style></head><body><h1>${esc(t('report_title'))}</h1><div>${esc(rangeLabel(from, to))}</div><div class="sum"><div><b>${esc(t('income'))}:</b> ${money(inc)}</div><div><b>${esc(t('expense'))}:</b> ${money(exp)}</div><div><b>${esc(t('net_balance'))}:</b> ${money(inc - exp)}</div></div><h2>${esc(t('by_category'))}</h2><table>${rows}</table><h2>${esc(t('title_history'))}</h2><table>${txRows}</table><script>onload=()=>print()<\/script></body></html>`);
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(t('report_title'))}</title><style>body{font:13px/1.45 system-ui,sans-serif;padding:24px;color:#111}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:20px 0 8px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}.num{text-align:right;font-variant-numeric:tabular-nums}.sum{display:flex;gap:24px;margin:14px 0;padding:12px;background:#f4f5f7;border-radius:8px}</style><style>
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]){--bg-outer:#fff;--bg-body:#fff;--bg-card:#fff;--primary:#006348;--primary-soft:#e4f5ec;--accent:#006348}
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) :is(body,.mobile-wrapper,.app-content,.top-account-bar,.bottom-nav){background:#fff}
+</style><style>
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) {--text-main:#101a2c;--text-muted:#566476;--border-color:#dce5e2}
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card{border:0;border-radius:20px;background:radial-gradient(ellipse at 85% 120%,#15987580,transparent 65%),linear-gradient(112deg,#00644a,#002e27);box-shadow:0 9px 18px #003c281a;--text-main:white;--text-muted:#e6fff5;--border-color:#ffffff42}
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card :is(h2,h4){color:white}
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .in .ic{color:#72f3be}
+html[data-theme="light"][data-palette="asli"]:not([data-bgimg]) .balance-card .out .ic{color:#ffb8b8}
+#restore-photo[hidden]{display:none}
+</style></head><body><h1>${esc(t('report_title'))}</h1><div>${esc(rangeLabel(from, to))}</div><div class="sum"><div><b>${esc(t('income'))}:</b> ${money(inc)}</div><div><b>${esc(t('expense'))}:</b> ${money(exp)}</div><div><b>${esc(t('net_balance'))}:</b> ${money(inc - exp)}</div></div><h2>${esc(t('by_category'))}</h2><table>${rows}</table><h2>${esc(t('title_history'))}</h2><table>${txRows}</table><script>onload=()=>print()<\/script></body></html>`);
   w.document.close();
 }
 
